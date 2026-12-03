@@ -1,14 +1,14 @@
 # QB — Programming Question Bank
 
-A dark, multi-user coding practice tracker built with Next.js and Supabase.
+A dark, simple programming question bank with optional accounts for personal progress tracking.
 
 ## Features
-- Email/password accounts
-- Shared starter questions for LeetCode, Codeforces and CodeChef
-- Private custom questions per account
-- Per-user solved / attempted / unsolved tracking
-- Search and filters by platform, difficulty, status and topic
+- Browse the question bank without signing in
+- Optional email/password accounts
+- Signed-in users can save their own question progress
+- Search questions and topics
 - Responsive dark dashboard
+- Question creation is intentionally disabled for regular users; the workspace owner manages question records in Supabase
 
 ## Stack
 - Next.js 15 + React 19 + TypeScript
@@ -20,14 +20,16 @@ A dark, multi-user coding practice tracker built with Next.js and Supabase.
 2. Clone this repository and run `npm install`.
 3. Create a Supabase project.
 4. In Supabase SQL Editor, run the complete `supabase/schema.sql` file.
-5. Copy `.env.example` to `.env.local` and fill in your Supabase Project URL and anon/publishable key.
+5. Copy `.env.example` to `.env.local` and fill in your Supabase Project URL and publishable/anon key.
 6. Run `npm run dev` and open http://localhost:3000.
 
+If you are upgrading the original QB deployment, run `supabase/schema.sql` first, then run `supabase/remove-placeholder-questions.sql` once to clear the old sample rows.
+
 ## Supabase settings
-For email/password authentication, enable Email under Authentication > Providers. For a quick development test, you may disable email confirmation; enable confirmation for production. Add your deployed Vercel URL to Authentication > URL Configuration > Redirect URLs.
+For optional email/password accounts, enable Email under Authentication > Providers. Add your deployed Vercel URL to Authentication > URL Configuration > Redirect URLs. Users can browse without an account; signing in is only needed to save personal progress.
 
 ## Deploy to Vercel
 Import this GitHub repository into Vercel, add the two environment variables from `.env.example`, and deploy. Add the production URL to Supabase's Site URL and Redirect URLs.
 
 ## Security model
-Shared questions have `created_by = null`. User-created questions belong to their creator. RLS allows authenticated users to read shared questions and their own questions only. Progress and bookmarks are scoped to `auth.uid()`.
+The question bank is readable by visitors. Regular client users have no insert, update, or delete policy for questions. Personal progress and bookmarks are scoped to `auth.uid()`. Add or maintain question records from the Supabase dashboard as the workspace owner.
