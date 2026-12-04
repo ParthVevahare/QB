@@ -92,7 +92,7 @@ export default function Home() {
     setLoading(true);
     const { data, error } = await supabase
       .from("questions")
-      .select("id,title,source_tag,topics,url,user_progress(status)")
+      .select("id,title,source_tag,module,topics,url,user_progress(status)")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -124,7 +124,7 @@ export default function Home() {
         (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
         (statusFilter === ALL_STATUS || q.status === statusFilter) &&
         (moduleFilter === ALL_MODULES ||
-          (moduleFilter === "ESE" ? (q.source_tag ?? "").startsWith("ESE") : (q.source_tag ?? "").startsWith(`M${moduleFilter}`))) &&
+          String(q.module ?? "") === moduleFilter) &&
         (levelFilter === ALL_LEVELS ||
           (levelFilter === "ESE" ? (q.source_tag ?? "").startsWith("ESE") :
             levelFilter === "Easy" ? (q.source_tag ?? "").includes("E") && !(q.source_tag ?? "").startsWith("ESE") :
@@ -392,7 +392,6 @@ export default function Home() {
                   <option value="2">Module 2</option>
                   <option value="3">Module 3</option>
                   <option value="4">Module 4</option>
-                  <option value="ESE">ESE</option>
                 </select>
               </label>
               <label className="select-wrap">
