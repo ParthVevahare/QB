@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
-import { mapQuestion, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
+import { mapQuestion, getReadableSourceTag, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
 import { ANSWERS } from "@/lib/answers";
 import { ArrowLeft, ArrowUpRight, Check, Copy } from "lucide-react";
 
@@ -93,7 +93,7 @@ export default function QuestionPage() {
         <>
           <article className="detail-card">
             <div className="detail-meta">
-              {question.source_tag && <span className="source-tag">{question.source_tag}</span>}
+              {question.source_tag && <span className="source-tag">{getReadableSourceTag(question.source_tag)}</span>}
               {question.topics.map((t) => (
                 <span key={t} className="general-tag">{t}</span>
               ))}
