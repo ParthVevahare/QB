@@ -1,12 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import {
+  getShortTitle,
+  mapQuestion,
+  STATUS_LABEL,
+  type Question,
+  type Status,
+} from "@/lib/questions";
 import {
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
+  ChevronRight,
   Code2,
   LogIn,
   LogOut,
@@ -14,55 +23,11 @@ import {
   X,
 } from "lucide-react";
 
-type Question = {
-  id: string;
-  title: string;
-  source_tag: string | null;
-  topics: string[];
-  url: string | null;
-  status: "unsolved" | "attempted" | "solved";
-};
-
 type NoticeTone = "info" | "error";
 
-function getQuestionCopy(statement: string) {
-  const normalized = statement.trim().replace(/\s+/g, " ");
-  const task = normalized.replace(
-    /^(?:write|create|develop|implement)\s+(?:(?:a|an)\s+)?(?:(?:c\+\+|c#|c|java|python)\s+)?(?:program|algorithm)\s+(?:to|that|which|for)\s+/i,
-    "",
-  );
-  const boundary = /(?:[.!?]\s+(?=[A-Z])|\s+[—–]\s+|\s+\()/g;
-  let splitAt = -1;
-  let separatorLength = 0;
-
-  for (const match of task.matchAll(boundary)) {
-    const index = match.index ?? -1;
-    if (index >= 28) {
-      splitAt = index;
-      separatorLength = match[0].length;
-      break;
-    }
-  }
-
-  let title = splitAt >= 0 ? task.slice(0, splitAt) : task;
-  let detail = splitAt >= 0 ? task.slice(splitAt + separatorLength) : "";
-
-  if (title.length > 64) {
-    const cutAt = title.lastIndexOf(" ", 64);
-    if (cutAt > 28) {
-      detail = `${title.slice(cutAt + 1)} ${detail}`.trim();
-      title = title.slice(0, cutAt);
-    }
-  }
-
-  title = title.trim().replace(/[.,;:!?—–-]+$/, "");
-  detail = detail.trim().replace(/^[\s.,;:!?—–(-]+/, "").replace(/[)]$/, "");
-
-  if (!title) title = normalized || "Untitled question";
-  title = title[0].toUpperCase() + title.slice(1);
-
-  return { title, detail };
-}
+const ALL_TOPICS = "All topics";
+const ALL_STATUS = "all";
+const PAGE_SIZE = 25;
 
 export default function Home() {
   const [session, setSession] = useState<Session | null>(null);
@@ -72,12 +37,15 @@ export default function Home() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
+  const [authLoading, setAuthLoading] = useState(false);
   const [notice, setNotice] = useState("");
   const [noticeTone, setNoticeTone] = useState<NoticeTone>("info");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [query, setQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All questions");
+  const [statusFilter, setStatusFilter] = useState<Status | typeof ALL_STATUS>(ALL_STATUS);
+  const [topicFilter, setTopicFilter] = useState(ALL_TOPICS);
+  const [visible, setVisible] = useState(PAGE_SIZE);
   const [recentlyUpdated, setRecentlyUpdated] = useState<string | null>(null);
   const updateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -86,17 +54,14 @@ export default function Home() {
       setAuthReady(true);
       return;
     }
-
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
       setAuthReady(true);
     });
-
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
       setShowAuth(false);
     });
-
     return () => data.subscription.unsubscribe();
   }, []);
 
@@ -107,10 +72,17 @@ export default function Home() {
     [],
   );
 
+  // Close auth modal with Escape
+  useEffect(() => {
+    if (!showAuth) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setShowAuth(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showAuth]);
+
   const loadQuestions = useCallback(async () => {
     if (!supabase) return;
     setLoading(true);
-
     const { data, error } = await supabase
       .from("questions")
       .select("id,title,source_tag,topics,url,user_progress(status)")
@@ -120,18 +92,8 @@ export default function Home() {
       setNotice(error.message);
       setNoticeTone("error");
     } else {
-      setQuestions(
-        (data ?? []).map((question: any) => ({
-          id: question.id,
-          title: question.title,
-          source_tag: question.source_tag ?? null,
-          topics: question.topics ?? [],
-          url: question.url,
-          status: question.user_progress?.[0]?.status ?? "unsolved",
-        })),
-      );
+      setQuestions((data ?? []).map(mapQuestion));
     }
-
     setLoading(false);
   }, []);
 
@@ -139,20 +101,34 @@ export default function Home() {
     if (authReady && isSupabaseConfigured) loadQuestions();
   }, [authReady, session, loadQuestions]);
 
-  const filtered = questions.filter((question) => {
-    const searchable = `${question.title} ${question.source_tag ?? ""} ${question.topics.join(" ")}`.toLowerCase();
-    const matchesQuery = searchable.includes(query.toLowerCase());
-    const matchesStatus =
-      statusFilter === "All questions" ||
-      (statusFilter === "Solved" && question.status === "solved") ||
-      (statusFilter === "Attempted" && question.status === "attempted") ||
-      (statusFilter === "Unsolved" && question.status === "unsolved");
-    return matchesQuery && matchesStatus;
-  });
+  // Topic list with counts, most common first
+  const topics = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const q of questions) for (const t of q.topics) counts.set(t, (counts.get(t) ?? 0) + 1);
+    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }, [questions]);
 
-  const solved = questions.filter((question) => question.status === "solved").length;
-  const attempted = questions.filter((question) => question.status === "attempted").length;
-  const unsolved = questions.filter((question) => question.status === "unsolved").length;
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return questions.filter((q) => {
+      const searchable = `${q.title} ${q.source_tag ?? ""} ${q.topics.join(" ")}`.toLowerCase();
+      return (
+        searchable.includes(needle) &&
+        (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
+        (statusFilter === ALL_STATUS || q.status === statusFilter)
+      );
+    });
+  }, [questions, query, topicFilter, statusFilter]);
+
+  // Reset pagination whenever filters change
+  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter]);
+
+  const shown = filtered.slice(0, visible);
+  const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS;
+
+  const solved = questions.filter((q) => q.status === "solved").length;
+  const attempted = questions.filter((q) => q.status === "attempted").length;
+  const unsolved = questions.filter((q) => q.status === "unsolved").length;
   const total = questions.length;
   const percent = total ? Math.round((solved / total) * 100) : 0;
 
@@ -161,12 +137,23 @@ export default function Home() {
     setNoticeTone(tone);
   }
 
+  function openAuth(mode: "login" | "signup" = "login") {
+    setAuthMode(mode);
+    setAuthError("");
+    setShowAuth(true);
+  }
+
+  function clearFilters() {
+    setQuery("");
+    setTopicFilter(ALL_TOPICS);
+    setStatusFilter(ALL_STATUS);
+  }
+
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase) return;
-
     setAuthError("");
-    setLoading(true);
+    setAuthLoading(true);
     const result =
       authMode === "signup"
         ? await supabase.auth.signUp({ email, password })
@@ -175,18 +162,17 @@ export default function Home() {
     if (result.error) {
       setAuthError(result.error.message);
     } else if (authMode === "signup" && !result.data.session) {
+      setShowAuth(false);
       notify("Check your email to confirm your account, then sign in.");
     } else {
       setShowAuth(false);
     }
-
-    setLoading(false);
+    setAuthLoading(false);
   }
 
-  async function updateStatus(question: Question, next: Question["status"]) {
+  async function updateStatus(question: Question, next: Status) {
     if (!session) {
-      setAuthMode("login");
-      setShowAuth(true);
+      openAuth("login");
       notify("Sign in to save your personal progress.");
       return;
     }
@@ -205,9 +191,7 @@ export default function Home() {
     if (error) {
       notify(error.message, "error");
     } else {
-      setQuestions((current) =>
-        current.map((item) => (item.id === question.id ? { ...item, status: next } : item)),
-      );
+      setQuestions((current) => current.map((i) => (i.id === question.id ? { ...i, status: next } : i)));
       setRecentlyUpdated(question.id);
       if (updateTimer.current) clearTimeout(updateTimer.current);
       updateTimer.current = setTimeout(() => setRecentlyUpdated(null), 1100);
@@ -216,7 +200,8 @@ export default function Home() {
 
   async function signOut() {
     if (supabase) await supabase.auth.signOut();
-    setQuestions((current) => current.map((question) => ({ ...question, status: "unsolved" })));
+    setQuestions((current) => current.map((q) => ({ ...q, status: "unsolved" })));
+    setStatusFilter(ALL_STATUS);
     notify("You’ve signed out. You can still browse the question bank.");
   }
 
@@ -252,19 +237,15 @@ export default function Home() {
       <aside className="sidebar">
         <div className="side-brand">
           <div className="brand-mark" aria-hidden="true"><Code2 size={19} /></div>
-              <span className="brand-name">QB<span className="brand-dot">.</span></span>
+          <span className="brand-name">QB<span className="brand-dot">.</span></span>
         </div>
 
         <nav className="nav-stack" aria-label="Workspace navigation">
           <div className="nav-group">
-            <a
-              className="nav-item active"
-              aria-current="page"
-              href="#question-section-title"
-            >
+            <Link className="nav-item active" aria-current="page" href="/">
               <BookOpen size={17} />
               <span>SPM Question Bank</span>
-            </a>
+            </Link>
           </div>
         </nav>
 
@@ -309,14 +290,7 @@ export default function Home() {
                 Sign out
               </button>
             ) : (
-              <button
-                className="primary-btn add-top"
-                onClick={() => {
-                  setAuthMode("login");
-                  setAuthError("");
-                  setShowAuth(true);
-                }}
-              >
+              <button className="primary-btn add-top" onClick={() => openAuth("login")}>
                 <LogIn size={16} />
                 Sign in
               </button>
@@ -363,7 +337,7 @@ export default function Home() {
               <span className="summary-progress">
                 <span style={{ width: `${session ? percent : 0}%` }} />
               </span>
-            <small>{session ? `${percent}% completed` : "Sign in to save personal progress."}</small>
+              <small>{session ? `${percent}% completed` : "Sign in to save personal progress."}</small>
             </div>
           </div>
 
@@ -373,7 +347,7 @@ export default function Home() {
                 <h2 id="question-section-title">Questions</h2>
                 <p className="muted">
                   {session
-                    ? "Choose a status to keep your practice up to date."
+                    ? "Open a question to read it in full and update your status."
                     : "Browse freely. Sign in when you want to save your progress."}
                 </p>
               </div>
@@ -388,31 +362,60 @@ export default function Home() {
                   type="search"
                   aria-label="Search questions or topics"
                   value={query}
-                  onChange={(event) => setQuery(event.target.value)}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search questions or topics…"
                 />
               </label>
-              <label className="select-wrap">
-                <span className="filter-label">Status</span>
-                <select
-                  aria-label="Filter by progress status"
-                  value={statusFilter}
-                  onChange={(event) => setStatusFilter(event.target.value)}
-                >
-                  <option>All questions</option>
-                  <option>Solved</option>
-                  <option>Attempted</option>
-                  <option>Unsolved</option>
-                </select>
-              </label>
+              {session && (
+                <label className="select-wrap">
+                  <span className="filter-label">Status</span>
+                  <select
+                    aria-label="Filter by progress status"
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value as Status | typeof ALL_STATUS)}
+                  >
+                    <option value={ALL_STATUS}>All questions</option>
+                    <option value="solved">{STATUS_LABEL.solved}</option>
+                    <option value="attempted">{STATUS_LABEL.attempted}</option>
+                    <option value="unsolved">{STATUS_LABEL.unsolved}</option>
+                  </select>
+                </label>
+              )}
+              {hasFilters && (
+                <button className="secondary-btn" onClick={clearFilters}>
+                  <X size={14} /> Clear
+                </button>
+              )}
             </div>
+
+            {topics.length > 0 && (
+              <div className="topic-bar" role="group" aria-label="Filter by topic">
+                <button
+                  className={`topic-chip${topicFilter === ALL_TOPICS ? " active" : ""}`}
+                  aria-pressed={topicFilter === ALL_TOPICS}
+                  onClick={() => setTopicFilter(ALL_TOPICS)}
+                >
+                  All topics <em>{total}</em>
+                </button>
+                {topics.map(([topic, count]) => (
+                  <button
+                    key={topic}
+                    className={`topic-chip${topicFilter === topic ? " active" : ""}`}
+                    aria-pressed={topicFilter === topic}
+                    onClick={() => setTopicFilter(topicFilter === topic ? ALL_TOPICS : topic)}
+                  >
+                    {topic} <em>{count}</em>
+                  </button>
+                ))}
+              </div>
+            )}
 
             <div className="table-wrap" role="table" aria-label="Programming questions">
               <div className="table-head" role="row">
                 <span>Question</span>
                 <span>Topics</span>
                 <span>Your status</span>
-                <span className="open-heading">Open</span>
+                <span className="open-heading">Link</span>
               </div>
 
               {loading ? (
@@ -421,64 +424,67 @@ export default function Home() {
                   <b>Loading questions</b>
                   <span>Your question bank is on its way.</span>
                 </div>
-              ) : filtered.length ? (
-                filtered.map((question) => {
-                  const copy = getQuestionCopy(question.title);
-                  return (
-                    <div
-                      className={`question-row${recentlyUpdated === question.id ? " updated" : ""}`}
-                      key={question.id}
-                      role="row"
-                    >
+              ) : shown.length ? (
+                shown.map((question) => (
+                  <div
+                    className={`question-row${recentlyUpdated === question.id ? " updated" : ""}`}
+                    key={question.id}
+                    role="row"
+                  >
                     <div className="problem-cell" role="cell">
-                      <div className="problem-mark" aria-hidden="true"><Code2 size={15} /></div>
-                      <div className="problem-title">
-                        {question.source_tag ? <span className="source-tag">{question.source_tag}</span> : null}
-                        <b>{copy.title}</b>
-                        {copy.detail ? <span className="problem-description">{copy.detail}</span> : null}
-                      </div>
+                      <Link href={`/questions/${question.id}`} className="problem-link">
+                        <div className="problem-mark" aria-hidden="true"><Code2 size={15} /></div>
+                        <div className="problem-title">
+                          {question.source_tag ? <span className="source-tag">{question.source_tag}</span> : null}
+                          <b className="title-clamp">{getShortTitle(question.title)}</b>
+                        </div>
+                        <ChevronRight size={16} className="row-chevron" aria-hidden="true" />
+                      </Link>
                     </div>
+
                     <div className="tag-list" role="cell" aria-label="Topics">
                       {question.topics.length ? (
-                        question.topics
-                          .flatMap((topic) => topic.split(","))
-                          .map((topic) => topic.trim())
-                          .filter(Boolean)
-                          .slice(0, 4)
-                          .map((topic, index) => <span key={`${question.id}-topic-${index}`}>{topic}</span>)
+                        question.topics.slice(0, 3).map((topic) => (
+                          <button
+                            key={`${question.id}-${topic}`}
+                            className={`tag-btn${topicFilter === topic ? " active" : ""}`}
+                            onClick={() => setTopicFilter(topic)}
+                            title={`Filter by ${topic}`}
+                          >
+                            {topic}
+                          </button>
+                        ))
                       ) : (
                         <span className="general-tag">General</span>
                       )}
+                      {question.topics.length > 3 && (
+                        <span className="general-tag">+{question.topics.length - 3}</span>
+                      )}
                     </div>
+
                     <div className="status-cell" role="cell">
                       {session ? (
                         <label className="status-control">
-                          <span className="visually-hidden">Progress for {question.title}</span>
+                          <span className="visually-hidden">
+                            Progress for {getShortTitle(question.title)}
+                          </span>
                           <select
                             className={`status-select ${question.status}`}
                             value={question.status}
-                            onChange={(event) =>
-                              updateStatus(question, event.target.value as Question["status"])
-                            }
+                            onChange={(e) => updateStatus(question, e.target.value as Status)}
                           >
-                            <option value="unsolved">Not started</option>
-                            <option value="attempted">In progress</option>
-                            <option value="solved">Completed</option>
+                            <option value="unsolved">{STATUS_LABEL.unsolved}</option>
+                            <option value="attempted">{STATUS_LABEL.attempted}</option>
+                            <option value="solved">{STATUS_LABEL.solved}</option>
                           </select>
                         </label>
                       ) : (
-                        <button
-                          className="text-action"
-                          onClick={() => {
-                            setAuthMode("login");
-                            setAuthError("");
-                            setShowAuth(true);
-                          }}
-                        >
+                        <button className="text-action" onClick={() => openAuth("login")}>
                           Sign in to track
                         </button>
                       )}
                     </div>
+
                     <div className="open-cell" role="cell">
                       {question.url ? (
                         <a
@@ -486,43 +492,49 @@ export default function Home() {
                           href={question.url}
                           target="_blank"
                           rel="noreferrer"
-                          aria-label={`Open ${question.title}`}
+                          aria-label={`Open original link for ${getShortTitle(question.title)}`}
+                          title="Open original link"
                         >
                           <ArrowUpRight size={17} />
                         </a>
                       ) : (
-                        <span className="open-link disabled" aria-label="No problem link available">—</span>
+                        <span className="open-link disabled" aria-label="No link available">—</span>
                       )}
                     </div>
-                    </div>
-                  );
-                })
+                  </div>
+                ))
               ) : (
                 <div className="empty-state">
                   <div className="empty-icon" aria-hidden="true"><BookOpen size={20} /></div>
-                  <b>
-                    {query || statusFilter !== "All questions"
-                      ? "No matching questions"
-                      : "The question bank is empty"}
-                  </b>
+                  <b>{hasFilters ? "No matching questions" : "The question bank is empty"}</b>
                   <span>
-                    {query || statusFilter !== "All questions"
+                    {hasFilters
                       ? "Try another title, topic or status filter."
                       : "Questions will appear here when the workspace administrator adds them."}
                   </span>
+                  {hasFilters && (
+                    <button className="secondary-btn" onClick={clearFilters}>Clear filters</button>
+                  )}
                 </div>
               )}
             </div>
 
+            {filtered.length > shown.length && (
+              <div className="load-more">
+                <button className="secondary-btn" onClick={() => setVisible((v) => v + PAGE_SIZE)}>
+                  Show more ({filtered.length - shown.length} left)
+                </button>
+              </div>
+            )}
+
             <div className="table-footer">
-              <span>Showing {filtered.length} of {total} questions</span>
+              <span>Showing {shown.length} of {filtered.length} questions</span>
               <span className="footer-status">
                 <CheckCircle2 size={15} aria-hidden="true" />
                 {session ? "Progress is saved to your account" : "Sign-in is optional"}
               </span>
             </div>
           </section>
-
         </div>
       </section>
 
@@ -533,7 +545,7 @@ export default function Home() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="auth-title"
-            onClick={(event) => event.stopPropagation()}
+            onClick={(e) => e.stopPropagation()}
           >
             <div className="modal-heading">
               <div>
@@ -553,7 +565,7 @@ export default function Home() {
                 <input
                   type="email"
                   value={email}
-                  onChange={(event) => setEmail(event.target.value)}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   autoComplete="email"
                   required
@@ -564,7 +576,7 @@ export default function Home() {
                 <input
                   type="password"
                   value={password}
-                  onChange={(event) => setPassword(event.target.value)}
+                  onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
                   minLength={6}
                   autoComplete={authMode === "login" ? "current-password" : "new-password"}
@@ -572,14 +584,15 @@ export default function Home() {
                 />
               </label>
               {authError && <p className="error-text" role="alert">{authError}</p>}
-              <button className="primary-btn full-btn" disabled={loading}>
-                {loading ? "Please wait…" : authMode === "login" ? "Sign in" : "Create account"}
+              <button className="primary-btn full-btn" disabled={authLoading}>
+                {authLoading ? "Please wait…" : authMode === "login" ? "Sign in" : "Create account"}
                 <ArrowUpRight size={17} />
               </button>
             </form>
             <p className="auth-switch">
               {authMode === "login" ? "New to QB?" : "Already have an account?"}{" "}
               <button
+                type="button"
                 onClick={() => {
                   setAuthMode(authMode === "login" ? "signup" : "login");
                   setAuthError("");
