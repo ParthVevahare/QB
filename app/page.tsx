@@ -31,7 +31,6 @@ const ALL_STATUS = "all";
 const ALL_MODULES = "all";
 const ALL_LEVELS = "all";
 const ALL_ANSWERS = "all";
-const ALL_YEARS = "all";
 const PAGE_SIZE = 25;
 
 export default function Home() {
@@ -53,7 +52,6 @@ export default function Home() {
   const [moduleFilter, setModuleFilter] = useState(ALL_MODULES);
   const [levelFilter, setLevelFilter] = useState(ALL_LEVELS);
   const [answerFilter, setAnswerFilter] = useState(ALL_ANSWERS);
-  const [yearFilter, setYearFilter] = useState(ALL_YEARS);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [recentlyUpdated, setRecentlyUpdated] = useState<string | null>(null);
   const updateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -94,7 +92,7 @@ export default function Home() {
     setLoading(true);
     const { data, error } = await supabase
       .from("questions")
-      .select("id,title,source_tag,module,year,topics,url,user_progress(status)")
+      .select("id,title,source_tag,module,topics,url,user_progress(status)")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -117,11 +115,6 @@ export default function Home() {
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [questions]);
 
-  const years = useMemo(
-    () => [...new Set(questions.map((q) => q.year).filter((year): year is number => year !== null))].sort((a, b) => b - a),
-    [questions],
-  );
-
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return questions.filter((q) => {
@@ -137,18 +130,17 @@ export default function Home() {
             levelFilter === "Easy" ? (q.source_tag ?? "").includes("E") && !(q.source_tag ?? "").startsWith("ESE") :
             (q.source_tag ?? "").includes("D"))) &&
         (answerFilter === ALL_ANSWERS ||
-          (answerFilter === "with" ? Boolean(q.source_tag && ANSWERS[q.source_tag]) : !q.source_tag || !ANSWERS[q.source_tag])) &&
-        (yearFilter === ALL_YEARS || String(q.year ?? "") === yearFilter)
+          (answerFilter === "with" ? Boolean(q.source_tag && ANSWERS[q.source_tag]) : !q.source_tag || !ANSWERS[q.source_tag]))
       );
     });
-  }, [questions, query, topicFilter, statusFilter, moduleFilter, levelFilter, answerFilter, yearFilter]);
+  }, [questions, query, topicFilter, statusFilter, moduleFilter, levelFilter, answerFilter]);
 
   // Reset pagination whenever filters change
-  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, moduleFilter, levelFilter, answerFilter, yearFilter]);
+  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, moduleFilter, levelFilter, answerFilter]);
 
   const shown = filtered.slice(0, visible);
   const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS ||
-    moduleFilter !== ALL_MODULES || levelFilter !== ALL_LEVELS || answerFilter !== ALL_ANSWERS || yearFilter !== ALL_YEARS;
+    moduleFilter !== ALL_MODULES || levelFilter !== ALL_LEVELS || answerFilter !== ALL_ANSWERS;
 
   const solved = questions.filter((q) => q.status === "solved").length;
   const attempted = questions.filter((q) => q.status === "attempted").length;
@@ -174,7 +166,6 @@ export default function Home() {
     setModuleFilter(ALL_MODULES);
     setLevelFilter(ALL_LEVELS);
     setAnswerFilter(ALL_ANSWERS);
-    setYearFilter(ALL_YEARS);
   }
 
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
@@ -401,13 +392,6 @@ export default function Home() {
                   <option value="2">Module 2</option>
                   <option value="3">Module 3</option>
                   <option value="4">Module 4</option>
-                </select>
-              </label>
-              <label className="select-wrap">
-                <span className="filter-label">Year</span>
-                <select aria-label="Filter by year" value={yearFilter} onChange={(e) => setYearFilter(e.target.value)}>
-                  <option value={ALL_YEARS}>All years</option>
-                  {years.map((year) => <option key={year} value={String(year)}>{year}</option>)}
                 </select>
               </label>
               <label className="select-wrap">
