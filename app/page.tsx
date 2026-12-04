@@ -263,7 +263,7 @@ export default function Home() {
               href="#question-section-title"
             >
               <BookOpen size={17} />
-              <span>Question bank</span>
+              <span>SPM Question Bank</span>
             </a>
           </div>
         </nav>
@@ -296,7 +296,7 @@ export default function Home() {
           <div className="breadcrumb" aria-label="Breadcrumb">
             <span>Workspace</span>
             <span className="breadcrumb-separator" aria-hidden="true">/</span>
-            <b>Question bank</b>
+            <b>SPM Question Bank</b>
           </div>
           <div className="top-actions">
             <span className="live-indicator">
@@ -326,7 +326,7 @@ export default function Home() {
 
         <div className="page-content">
           <div className="welcome-row">
-            <h1>Question bank</h1>
+            <h1>SPM Question Bank</h1>
           </div>
 
           {notice && (

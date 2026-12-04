@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "QB — Question Bank",
+  title: "SPM Question Bank",
   description: "Your personal programming practice workspace."
 };
 
