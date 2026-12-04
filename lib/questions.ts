@@ -5,6 +5,7 @@ export type Question = {
   title: string; // full question statement as stored in DB
   source_tag: string | null;
   module: number | null;
+  year: number | null;
   topics: string[];
   url: string | null;
   status: Status;
@@ -33,6 +34,7 @@ export function mapQuestion(row: any): Question {
     title: row.title,
     source_tag: row.source_tag ?? null,
     module: row.module == null ? null : Number(row.module),
+    year: row.year == null ? null : Number(row.year),
     topics: normalizeTopics(row.topics),
     url: row.url ?? null,
     status: row.user_progress?.[0]?.status ?? "unsolved",
