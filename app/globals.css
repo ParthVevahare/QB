@@ -168,9 +168,9 @@ a { color: inherit; }
 .section-heading h2 { margin: 0 0 5px; color: var(--ink); font: 600 19px/1.2 var(--display); letter-spacing: -.025em; }
 .section-heading p { margin: 0; color: #52627a; font-size: 12px; line-height: 1.5; }
 .question-count { color: #43536a; font: 11px var(--mono); white-space: nowrap; }
-.filter-row { display: flex; gap: 9px; padding: 0 20px 16px; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 0 20px 16px; }
 .search-box {
-  display: flex; align-items: center; gap: 9px; width: 100%; max-width: 500px; height: 38px;
+  display: flex; align-items: center; gap: 9px; flex: 1 1 280px; width: 100%; max-width: 500px; height: 38px;
   padding: 0 11px; color: #52627a; background: #fff; border: 1px solid var(--line-strong); border-radius: 5px;
 }
 .search-box:focus-within, .select-wrap:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px #2458c61c; }
@@ -180,7 +180,7 @@ a { color: inherit; }
   display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px;
   color: #52627a; background: #fff; border: 1px solid var(--line-strong); border-radius: 5px;
 }
-.select-wrap select { min-width: 91px; color: #293a54; background: transparent; border: 0; outline: 0; font-size: 12px; }
+.select-wrap select { min-width: 91px; max-width: 150px; color: #293a54; background: transparent; border: 0; outline: 0; font-size: 12px; }
 .select-wrap option, .status-select option { color: var(--ink); background: #fff; }
 .filter-label { color: #52627a; font-size: 11px; }
 
