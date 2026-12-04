@@ -133,7 +133,7 @@ export default function Home() {
   }, [questions, query, topicFilter, statusFilter, moduleFilter, levelFilter]);
 
   // Reset pagination whenever filters change
-  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, moduleFilter, levelFilter, answerFilter]);
+  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, moduleFilter, levelFilter]);
 
   const shown = filtered.slice(0, visible);
   const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS ||
