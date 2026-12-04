@@ -28,6 +28,8 @@
   --blue: #2458c6;
   --blue-deep: #173f99;
   --blue-soft: #e6eefc;
+  --action-blue: #2458c6;
+  --action-blue-hover: #173f99;
   --orange: #e34e2f;
   --green: #18794e;
   --green-soft: #e5f4ec;
@@ -140,11 +142,19 @@ a { color: inherit; }
 }
 .secondary-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
 .secondary-btn:disabled { cursor: not-allowed; opacity: .55; }
-.primary-btn, .add-top { color: #fff; background: var(--blue); border: 1px solid var(--blue); }
-.primary-btn:hover, .add-top:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.primary-btn, .add-top { color: #fff; background: var(--action-blue); border: 1px solid var(--action-blue); }
+.primary-btn:hover, .add-top:hover { background: var(--action-blue-hover); border-color: var(--action-blue-hover); }
 .primary-btn:active, .add-top:active { transform: translateY(1px); }
 .account-top { color: #31435d; background: #fff; border: 1px solid var(--line-strong); }
 .account-top:hover { background: var(--surface-subtle); border-color: #9aabc2; }
+.theme-toggle {
+  display: grid; place-items: center; width: 36px; height: 36px; flex: none;
+  color: #40516b; background: #fff; border: 1px solid var(--line-strong); border-radius: 6px;
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease, transform .15s ease;
+}
+.theme-toggle:hover { color: var(--blue-deep); background: var(--surface-subtle); border-color: #9aabc2; }
+.theme-toggle:active { transform: translateY(1px); }
+.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .page-content { width: min(100%, 1360px); margin: 0 auto; padding: 39px clamp(24px, 4.2vw, 62px) 32px; }
 .welcome-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 25px; }
@@ -464,8 +474,8 @@ a { color: inherit; }
   font-size: 12px; font-weight: 600;
 }
 .copy-code-btn:hover, .show-answer-btn:hover { border-color: var(--blue); color: var(--blue-deep); }
-.show-answer-btn { margin-top: 18px; color: #fff; background: var(--blue); border-color: var(--blue); }
-.show-answer-btn:hover { color: #fff; background: var(--blue-deep); border-color: var(--blue-deep); }
+.show-answer-btn { margin-top: 18px; color: #fff; background: var(--action-blue); border-color: var(--action-blue); }
+.show-answer-btn:hover { color: #fff; background: var(--action-blue-hover); border-color: var(--action-blue-hover); }
 .answer-code {
   max-height: 620px; overflow: auto; margin: 14px 0 0; padding: 18px;
   color: #e5edf8; background: #111b2d; border: 1px solid #26344a;
@@ -478,3 +488,129 @@ a { color: inherit; }
   .answer-heading-row { flex-direction: column; }
   .answer-code { padding: 13px; font-size: 11px; }
 }
+
+/* ---- Dark theme ---- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0f141d;
+  --surface: #171e29;
+  --surface-subtle: #1d2633;
+  --ink: #edf2f8;
+  --muted: #aab6c7;
+  --quiet: #95a3b6;
+  --line: #2a3545;
+  --line-strong: #3b485c;
+  --rail: #141b26;
+  --blue: #8fb2ff;
+  --blue-deep: #b2c9ff;
+  --blue-soft: #263b5b;
+  --action-blue: #3569bd;
+  --action-blue-hover: #457bd2;
+  --green: #70d0a4;
+  --green-soft: #19392f;
+  --amber: #edc86f;
+  --amber-soft: #41351d;
+  --red: #ff958b;
+}
+:root[data-theme="dark"] ::selection { background: #30466b; color: var(--ink); }
+:root[data-theme="dark"] .brand-mark { background: #3768bf; }
+:root[data-theme="dark"] .nav-label,
+:root[data-theme="dark"] .sidebar-note,
+:root[data-theme="dark"] .user-meta span,
+:root[data-theme="dark"] .breadcrumb,
+:root[data-theme="dark"] .live-indicator,
+:root[data-theme="dark"] .summary-item span,
+:root[data-theme="dark"] .summary-context small,
+:root[data-theme="dark"] .section-heading p,
+:root[data-theme="dark"] .question-count,
+:root[data-theme="dark"] .filter-label,
+:root[data-theme="dark"] .search-box,
+:root[data-theme="dark"] .select-wrap,
+:root[data-theme="dark"] .table-footer,
+:root[data-theme="dark"] .page-footer,
+:root[data-theme="dark"] .empty-state,
+:root[data-theme="dark"] .loading-screen,
+:root[data-theme="dark"] .modal-context,
+:root[data-theme="dark"] .auth-modal-copy,
+:root[data-theme="dark"] .auth-switch,
+:root[data-theme="dark"] .problem-description,
+:root[data-theme="dark"] .source-tag,
+:root[data-theme="dark"] .open-link,
+:root[data-theme="dark"] .tag-list span,
+:root[data-theme="dark"] .detail-page,
+:root[data-theme="dark"] .back-link { color: var(--muted); }
+:root[data-theme="dark"] .nav-item { color: #b5c1d1; }
+:root[data-theme="dark"] .nav-item:hover,
+:root[data-theme="dark"] .icon-btn:hover { color: var(--blue-deep); background: #202c3d; }
+:root[data-theme="dark"] .nav-item.active { color: #d8e5ff; background: #22334d; }
+:root[data-theme="dark"] .avatar { color: #d8e5ff; background: #263954; }
+:root[data-theme="dark"] .icon-btn,
+:root[data-theme="dark"] .theme-toggle { color: #b4c1d2; background: var(--surface); border-color: var(--line-strong); }
+:root[data-theme="dark"] .theme-toggle:hover { color: var(--blue-deep); background: #202b3b; border-color: #60728d; }
+:root[data-theme="dark"] .secondary-btn,
+:root[data-theme="dark"] .account-top,
+:root[data-theme="dark"] .search-box,
+:root[data-theme="dark"] .select-wrap,
+:root[data-theme="dark"] .auth-form input { color: var(--ink); background: var(--surface); border-color: var(--line-strong); }
+:root[data-theme="dark"] .secondary-btn:hover:not(:disabled),
+:root[data-theme="dark"] .account-top:hover { color: #dce7ff; background: #202b3b; border-color: #637893; }
+:root[data-theme="dark"] .search-box input::placeholder { color: #8f9db0; }
+:root[data-theme="dark"] .select-wrap select { color: var(--ink); }
+:root[data-theme="dark"] .select-wrap option,
+:root[data-theme="dark"] .status-select option { color: var(--ink); background: var(--surface); }
+:root[data-theme="dark"] .summary-item span,
+:root[data-theme="dark"] .section-heading p,
+:root[data-theme="dark"] .question-count,
+:root[data-theme="dark"] .text-action { color: var(--muted); }
+:root[data-theme="dark"] .summary-progress { background: #2c3748; }
+:root[data-theme="dark"] .table-head { color: #aebbd0; background: #1c2532; }
+:root[data-theme="dark"] .question-row { border-color: #293546; }
+:root[data-theme="dark"] .question-row:hover { background: #1b2532; }
+:root[data-theme="dark"] .problem-mark,
+:root[data-theme="dark"] .empty-icon { color: var(--blue); background: #202f48; border-color: #334867; }
+:root[data-theme="dark"] .problem-title b,
+:root[data-theme="dark"] .detail-statement,
+:root[data-theme="dark"] .setup-card h1,
+:root[data-theme="dark"] .empty-state b { color: var(--ink); }
+:root[data-theme="dark"] .tag-list span,
+:root[data-theme="dark"] .tag-btn { color: #b9c6d8; background: #222c3a; border-color: #354255; }
+:root[data-theme="dark"] .tag-list .general-tag { color: var(--muted); background: transparent; border-color: transparent; }
+:root[data-theme="dark"] .tag-btn:hover { color: #dce7ff; background: #2a3a53; border-color: #536b8f; }
+:root[data-theme="dark"] .tag-btn.active { color: #dce7ff; background: #2a4266; border-color: #5775a3; }
+:root[data-theme="dark"] .status-select.solved { color: #8fe0b7; background: #19392f; border-color: #32674f; }
+:root[data-theme="dark"] .status-select.attempted { color: #c2d5ff; background: #263b5b; border-color: #4b6391; }
+:root[data-theme="dark"] .status-select.unsolved { color: #c2ccda; background: #222c39; border-color: #3a475a; }
+:root[data-theme="dark"] .text-action:hover,
+:root[data-theme="dark"] .open-link:hover { color: var(--blue-deep); background: #202f48; }
+:root[data-theme="dark"] .table-footer { background: #151c27; }
+:root[data-theme="dark"] .table-footer .footer-status { color: #78d4a8; }
+:root[data-theme="dark"] .notice-banner { color: #a6e0bd; background: #183329; border-color: #2e5c46; }
+:root[data-theme="dark"] .notice-banner.error { color: #ffc0b9; background: #3a2326; border-color: #684044; }
+:root[data-theme="dark"] .setup-card,
+:root[data-theme="dark"] .detail-card,
+:root[data-theme="dark"] .answer-card { background: var(--surface); border-color: var(--line); }
+:root[data-theme="dark"] .code-panel { color: #d2dbea; background: #202a38; border-color: var(--line-strong); }
+:root[data-theme="dark"] .auth-form label { color: #c3cedc; }
+:root[data-theme="dark"] .error-text { color: #ffaaa1; }
+:root[data-theme="dark"] .loader { border-color: #344155; border-top-color: var(--blue); }
+:root[data-theme="dark"] .modal-backdrop { background: #070b12c9; }
+:root[data-theme="dark"] .modal-card { background: var(--surface); border-color: var(--line-strong); box-shadow: 0 22px 60px #0008; }
+:root[data-theme="dark"] .topic-chip { color: #c3cedc; background: #1b2431; border-color: #354255; }
+:root[data-theme="dark"] .topic-chip:hover { color: #dce7ff; background: #202e42; border-color: #506789; }
+:root[data-theme="dark"] .topic-chip.active { color: #fff; background: var(--action-blue); border-color: var(--action-blue); }
+:root[data-theme="dark"] .topic-chip.active:hover { background: var(--action-blue-hover); border-color: var(--action-blue-hover); }
+:root[data-theme="dark"] .topic-chip em { color: #c2ccda; background: #293545; }
+:root[data-theme="dark"] .topic-chip.active em { color: #fff; background: #ffffff2b; }
+:root[data-theme="dark"] .detail-meta .general-tag { color: #c3cedc; background: #222c3a; }
+:root[data-theme="dark"] .saved-flag { color: #78d4a8; }
+:root[data-theme="dark"] .copy-code-btn { color: var(--ink); background: #202a38; border-color: var(--line-strong); }
+:root[data-theme="dark"] .copy-code-btn:hover { color: var(--blue-deep); border-color: #647b9f; }
+:root[data-theme="dark"] .show-answer-btn { color: #fff; background: var(--action-blue); border-color: var(--action-blue); }
+:root[data-theme="dark"] .show-answer-btn:hover { color: #fff; background: var(--action-blue-hover); border-color: var(--action-blue-hover); }
+:root[data-theme="dark"] .answer-code { background: #0c111a; border-color: #2b394d; }
+
+@keyframes row-flash-dark {
+  0%, 45% { background: #3c321d; }
+  100% { background: transparent; }
+}
+:root[data-theme="dark"] .question-row.updated { animation-name: row-flash-dark; }

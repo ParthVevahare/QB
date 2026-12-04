@@ -51,9 +51,25 @@ export default function Home() {
   const [topicFilter, setTopicFilter] = useState(ALL_TOPICS);
   const [moduleFilter, setModuleFilter] = useState(ALL_MODULES);
   const [levelFilter, setLevelFilter] = useState(ALL_LEVELS);
+  const [sortOrder, setSortOrder] = useState<"recent" | "section">("recent");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [recentlyUpdated, setRecentlyUpdated] = useState<string | null>(null);
   const updateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    let preferredTheme: "light" | "dark" = "light";
+    try {
+      const savedTheme = window.localStorage.getItem("qb-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        preferredTheme = savedTheme;
+      }
+    } catch {
+      // Keep the default theme when storage is unavailable.
+    }
+    document.documentElement.dataset.theme = preferredTheme;
+    setTheme(preferredTheme);
+  }, []);
 
   useEffect(() => {
     if (!supabase) {
@@ -132,10 +148,28 @@ export default function Home() {
     });
   }, [questions, query, topicFilter, statusFilter, moduleFilter, levelFilter]);
 
-  // Reset pagination whenever filters change
-  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, moduleFilter, levelFilter]);
+  const sorted = useMemo(() => {
+    if (sortOrder !== "section") return filtered;
+    const questionOrder = (sourceTag: string | null) => {
+      const match = sourceTag?.match(/^M\d+([ED])-(\d+)$/i);
+      return {
+        level: match?.[1].toUpperCase() === "E" ? 0 : match ? 1 : 2,
+        number: match ? Number(match[2]) : Number.MAX_SAFE_INTEGER,
+      };
+    };
+    return [...filtered].sort((a, b) => {
+      const sectionDifference = (a.module ?? Number.MAX_SAFE_INTEGER) - (b.module ?? Number.MAX_SAFE_INTEGER);
+      if (sectionDifference) return sectionDifference;
+      const orderA = questionOrder(a.source_tag);
+      const orderB = questionOrder(b.source_tag);
+      return orderA.level - orderB.level || orderA.number - orderB.number;
+    });
+  }, [filtered, sortOrder]);
 
-  const shown = filtered.slice(0, visible);
+  // Reset pagination whenever filters change
+  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, moduleFilter, levelFilter, sortOrder]);
+
+  const shown = sorted.slice(0, visible);
   const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS ||
     moduleFilter !== ALL_MODULES || levelFilter !== ALL_LEVELS;
 
@@ -162,6 +196,17 @@ export default function Home() {
     setStatusFilter(ALL_STATUS);
     setModuleFilter(ALL_MODULES);
     setLevelFilter(ALL_LEVELS);
+  }
+
+  function toggleTheme() {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    setTheme(nextTheme);
+    try {
+      window.localStorage.setItem("qb-theme", nextTheme);
+    } catch {
+      // The selected theme still applies for this page view.
+    }
   }
 
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
@@ -310,6 +355,25 @@ export default function Home() {
                 Sign in
               </button>
             )}
+            <button
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={theme === "dark"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {theme === "dark" ? (
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="3.7" />
+                  <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2.5 12h2m15 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z" />
+                  <path d="M16.7 4.5v3.2m-1.6-1.6h3.2" />
+                </svg>
+              )}
+            </button>
           </div>
         </header>
 
@@ -397,6 +461,17 @@ export default function Home() {
                   <option value="Easy">Easy</option>
                   <option value="Developed">Developed</option>
                   <option value="ESE">ESE</option>
+                </select>
+              </label>
+              <label className="select-wrap">
+                <span className="filter-label">Sort</span>
+                <select
+                  aria-label="Sort questions"
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(e.target.value as "recent" | "section")}
+                >
+                  <option value="recent">Recently added</option>
+                  <option value="section">By section</option>
                 </select>
               </label>
               {session && (
