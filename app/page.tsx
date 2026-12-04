@@ -7,6 +7,7 @@ import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { ANSWERS } from "@/lib/answers";
 import {
   getShortTitle,
+  getReadableSourceTag,
   mapQuestion,
   STATUS_LABEL,
   type Question,
@@ -467,7 +468,7 @@ export default function Home() {
                       <Link href={`/questions/${question.id}`} className="problem-link">
                         <div className="problem-mark" aria-hidden="true"><Code2 size={15} /></div>
                         <div className="problem-title">
-                          {question.source_tag ? <span className="source-tag">{question.source_tag}</span> : null}
+                          {question.source_tag ? <span className="source-tag">{getReadableSourceTag(question.source_tag)}</span> : null}
                           <b className="title-clamp">{getShortTitle(question.title)}</b>
                         </div>
                         <ChevronRight size={16} className="row-chevron" aria-hidden="true" />
