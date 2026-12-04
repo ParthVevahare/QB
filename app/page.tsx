@@ -30,7 +30,6 @@ const ALL_TOPICS = "All topics";
 const ALL_STATUS = "all";
 const ALL_MODULES = "all";
 const ALL_LEVELS = "all";
-const ALL_ANSWERS = "all";
 const PAGE_SIZE = 25;
 
 export default function Home() {
@@ -51,7 +50,6 @@ export default function Home() {
   const [topicFilter, setTopicFilter] = useState(ALL_TOPICS);
   const [moduleFilter, setModuleFilter] = useState(ALL_MODULES);
   const [levelFilter, setLevelFilter] = useState(ALL_LEVELS);
-  const [answerFilter, setAnswerFilter] = useState(ALL_ANSWERS);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [recentlyUpdated, setRecentlyUpdated] = useState<string | null>(null);
   const updateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -129,18 +127,16 @@ export default function Home() {
           (levelFilter === "ESE" ? (q.source_tag ?? "").startsWith("ESE") :
             levelFilter === "Easy" ? (q.source_tag ?? "").includes("E") && !(q.source_tag ?? "").startsWith("ESE") :
             (q.source_tag ?? "").includes("D"))) &&
-        (answerFilter === ALL_ANSWERS ||
-          (answerFilter === "with" ? Boolean(q.source_tag && ANSWERS[q.source_tag]) : !q.source_tag || !ANSWERS[q.source_tag]))
       );
     });
-  }, [questions, query, topicFilter, statusFilter, moduleFilter, levelFilter, answerFilter]);
+  }, [questions, query, topicFilter, statusFilter, moduleFilter, levelFilter]);
 
   // Reset pagination whenever filters change
   useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, moduleFilter, levelFilter, answerFilter]);
 
   const shown = filtered.slice(0, visible);
   const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS ||
-    moduleFilter !== ALL_MODULES || levelFilter !== ALL_LEVELS || answerFilter !== ALL_ANSWERS;
+    moduleFilter !== ALL_MODULES || levelFilter !== ALL_LEVELS;
 
   const solved = questions.filter((q) => q.status === "solved").length;
   const attempted = questions.filter((q) => q.status === "attempted").length;
@@ -165,7 +161,6 @@ export default function Home() {
     setStatusFilter(ALL_STATUS);
     setModuleFilter(ALL_MODULES);
     setLevelFilter(ALL_LEVELS);
-    setAnswerFilter(ALL_ANSWERS);
   }
 
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
@@ -401,14 +396,6 @@ export default function Home() {
                   <option value="Easy">Easy</option>
                   <option value="Developed">Developed</option>
                   <option value="ESE">ESE</option>
-                </select>
-              </label>
-              <label className="select-wrap">
-                <span className="filter-label">Answer</span>
-                <select aria-label="Filter by answer availability" value={answerFilter} onChange={(e) => setAnswerFilter(e.target.value)}>
-                  <option value={ALL_ANSWERS}>All answers</option>
-                  <option value="with">With code</option>
-                  <option value="without">Without code</option>
                 </select>
               </label>
               {session && (
