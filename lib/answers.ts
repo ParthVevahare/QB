@@ -1,259 +1,110 @@
 export const ANSWERS: Record<string, string> = {
-  "M2E-1": `#include <stdio.h>
-int main() {
-    int n;
-    scanf("%d", &n);
-    if (n % 5 == 0) printf("Divisible by 5");
-    else printf("Not divisible by 5");
-    return 0;
-}`,
-  "M2E-2": `#include <stdio.h>
-int main() {
-    char ch;
-    scanf("%c", &ch);
-    if (ch >= 'A' && ch <= 'Z') printf("Uppercase");
-    else printf("Not uppercase");
-    return 0;
-}`,
-  "M2E-3": `#include <stdio.h>
-int main() {
-    float price;
-    scanf("%f", &price);
-    if (price > 500) price = price - price * 0.10;
-    printf("Final price = %.2f", price);
-    return 0;
-}`,
-  "M2E-4": `#include <stdio.h>
-int main() {
-    int age;
-    scanf("%d", &age);
-    if (age >= 60) printf("Eligible for discount");
-    else printf("Not eligible");
-    return 0;
-}`,
-  "M2E-5": `#include <stdio.h>
-int main() {
-    int a, b;
-    scanf("%d%d", &a, &b);
-    if (a < b) printf("Smaller = %d", a);
-    else printf("Smaller = %d", b);
-    return 0;
-}`,
-  "M2E-6": `#include <stdio.h>
-int main() {
-    int n;
-    scanf("%d", &n);
-    if (n % 3 == 0) printf("Multiple of 3");
-    else printf("Not a multiple of 3");
-    return 0;
-}`,
-  "M2E-7": `#include <stdio.h>
-int main() {
-    int marks;
-    scanf("%d", &marks);
-    if (marks >= 35) printf("Pass");
-    else printf("Fail");
-    return 0;
-}`,
-  "M2E-8": `#include <stdio.h>
-int main() {
-    int n;
-    scanf("%d", &n);
-    if (n > 100) printf("Greater than 100");
-    else if (n < 100) printf("Less than 100");
-    else printf("Equal to 100");
-    return 0;
-}`,
-  "M2E-9": `#include <stdio.h>
-int main() {
-    int i;
-    for (i = 2; i <= 20; i += 2) printf("%d ", i);
-    return 0;
-}`,
-  "M2E-10": `#include <stdio.h>
-int main() {
-    int i = 10;
-    while (i >= 1) { printf("%d ", i); i--; }
-    return 0;
-}`,
-  "M2E-11": `#include <stdio.h>
-int main() {
-    int i, sum = 0;
-    for (i = 2; i <= 20; i += 2) sum += i;
-    printf("Sum = %d", sum);
-    return 0;
-}`,
-  "M2E-12": `#include <stdio.h>
-int main() {
-    int i;
-    for (i = 1; i <= 5; i++) printf("%d ", i * i);
-    return 0;
-}`,
-  "M2E-13": `#include <stdio.h>
-int main() {
-    int i = 1;
-    do { printf("Welcome\\n"); i++; } while (i <= 3);
-    return 0;
-}`,
-  "M2E-14": `#include <stdio.h>
-int main() {
-    int i, count = 0;
-    for (i = 1; i <= 50; i++)
-        if (i % 6 == 0) count++;
-    printf("Count = %d", count);
-    return 0;
-}`,
-  "M2E-15": `#include <stdio.h>
-int main() {
-    int i, marks, total = 0;
-    for (i = 1; i <= 5; i++) {
-        scanf("%d", &marks);
-        total += marks;
-    }
-    printf("Total = %d", total);
-    return 0;
-}`,
-  "M3E-1": `#include <stdio.h>
-int main() {
-    int a[5], i;
-    for (i = 0; i < 5; i++) scanf("%d", &a[i]);
-    for (i = 4; i >= 0; i--) printf("%d ", a[i]);
-    return 0;
-}`,
-  "M3E-2": `#include <stdio.h>
-int main() {
-    int a[100], n, x, i, count = 0;
-    scanf("%d", &n);
-    for (i = 0; i < n; i++) scanf("%d", &a[i]);
-    scanf("%d", &x);
-    for (i = 0; i < n; i++) if (a[i] == x) count++;
-    printf("Frequency = %d", count);
-    return 0;
-}`,
-  "M3E-3": `#include <stdio.h>
-int main() {
-    int a[5], i, sum = 0;
-    for (i = 0; i < 5; i++) { scanf("%d", &a[i]); sum += a[i]; }
-    printf("Sum = %d", sum);
-    return 0;
-}`,
-  "M3E-4": `#include <stdio.h>
-int main() {
-    int a[5], b[5], i;
-    for (i = 0; i < 5; i++) scanf("%d", &a[i]);
-    for (i = 0; i < 5; i++) b[i] = a[i];
-    for (i = 0; i < 5; i++) printf("%d ", b[i]);
-    return 0;
-}`,
-  "M3E-5": `#include <stdio.h>
-int main() {
-    int a[5], i;
-    for (i = 0; i < 5; i++) scanf("%d", &a[i]);
-    printf("First = %d\\nLast = %d", a[0], a[4]);
-    return 0;
-}`,
-  "M3E-6": `#include <stdio.h>
-int main() {
-    int a[100], n, i, sorted = 1;
-    scanf("%d", &n);
-    for (i = 0; i < n; i++) scanf("%d", &a[i]);
-    for (i = 1; i < n; i++) if (a[i] < a[i-1]) sorted = 0;
-    if (sorted) printf("Sorted");
-    else printf("Not sorted");
-    return 0;
-}`,
-  "M3E-7": `#include <stdio.h>
-int main() {
-    int a[5], i, sum = 0;
-    for (i = 0; i < 5; i++) { scanf("%d", &a[i]); sum += a[i]; }
-    printf("Average = %.2f", sum / 5.0);
-    return 0;
-}`,
-  "M3E-8": `#include <stdio.h>
-int main() {
-    int a[2][2], i, j;
-    for (i = 0; i < 2; i++)
-        for (j = 0; j < 2; j++) scanf("%d", &a[i][j]);
-    for (i = 0; i < 2; i++) {
-        for (j = 0; j < 2; j++) printf("%d ", a[i][j]);
-        printf("\\n");
-    }
-    return 0;
-}`,
-  "M4E-1": `#include <stdio.h>
-int square(int n) { return n * n; }
-int main() {
-    int n;
-    scanf("%d", &n);
-    printf("Square = %d", square(n));
-    return 0;
-}`,
-  "M4E-2": `#include <stdio.h>
-int isEven(int n) { return n % 2 == 0; }
-int main() {
-    int n;
-    scanf("%d", &n);
-    if (isEven(n)) printf("Even");
-    else printf("Odd");
-    return 0;
-}`,
-  "M4E-3": `#include <stdio.h>
-void greet() { printf("Hello, welcome!"); }
-int main() {
-    greet();
-    return 0;
-}`,
-  "M4E-4": `#include <stdio.h>
-int multiply(int a, int b) { return a * b; }
-int main() {
-    int a, b;
-    scanf("%d%d", &a, &b);
-    printf("Product = %d", multiply(a, b));
-    return 0;
-}`,
-  "M4E-5": `#include <stdio.h>
-int maxOfThree(int a, int b, int c) {
-    int max = a;
-    if (b > max) max = b;
-    if (c > max) max = c;
-    return max;
-}
-int main() {
-    int a, b, c;
-    scanf("%d%d%d", &a, &b, &c);
-    printf("Largest = %d", maxOfThree(a, b, c));
-    return 0;
-}`,
-  "M4E-6": `#include <stdio.h>
-void printTable(int n) {
-    int i;
-    for (i = 1; i <= 10; i++) printf("%d x %d = %d\\n", n, i, n*i);
-}
-int main() {
-    int n;
-    scanf("%d", &n);
-    printTable(n);
-    return 0;
-}`,
-  "M4E-7": `#include <stdio.h>
-float celsiusToFahrenheit(float c) { return (c * 9 / 5) + 32; }
-int main() {
-    float c;
-    scanf("%f", &c);
-    printf("Fahrenheit = %.2f", celsiusToFahrenheit(c));
-    return 0;
-}`,
-  "M4E-8": `#include <stdio.h>
-int isVowel(char ch) {
-    if (ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u'||
-        ch=='A'||ch=='E'||ch=='I'||ch=='O'||ch=='U') return 1;
-    return 0;
-}
-int main() {
-    char ch;
-    scanf(" %c", &ch);
-    if (isVowel(ch)) printf("Vowel");
-    else printf("Not a vowel");
-    return 0;
-}`,
+  "M2D-1": "#include <stdio.h>\nint main() {\n    float x, y;\n    scanf(\"%f%f\", &x, &y);\n    if (x == 0 && y == 0) printf(\"Origin\");\n    else if (x == 0) printf(\"Y-axis\");\n    else if (y == 0) printf(\"X-axis\");\n    else if (x > 0 && y > 0) printf(\"First quadrant\");\n    else if (x < 0 && y > 0) printf(\"Second quadrant\");\n    else if (x < 0 && y < 0) printf(\"Third quadrant\");\n    else printf(\"Fourth quadrant\");\n    return 0;\n}",
+  "M2D-2": "#include <stdio.h>\nint main() {\n    char ch;\n    scanf(\"%c\", &ch);\n    if (ch >= 'A' && ch <= 'Z') printf(\"Uppercase letter\");\n    else if (ch >= 'a' && ch <= 'z') printf(\"Lowercase letter\");\n    else if (ch >= '0' && ch <= '9') printf(\"Digit\");\n    else printf(\"Special character\");\n    return 0;\n}",
+  "M2D-3": "#include <stdio.h>\nint main() {\n    float cgpa;\n    scanf(\"%f\", &cgpa);\n    if (cgpa < 0 || cgpa > 10) printf(\"Invalid CGPA\");\n    else if (cgpa >= 9) printf(\"Distinction\");\n    else if (cgpa >= 7.5) printf(\"First Class\");\n    else if (cgpa >= 6) printf(\"Second Class\");\n    else if (cgpa >= 5) printf(\"Pass Class\");\n    else printf(\"Fail\");\n    return 0;\n}",
+  "M2D-4": "#include <stdio.h>\nint main() {\n    int limit, speed, seatbelt;\n    float fineA, fineB, fineC, seatPenalty, total = 0;\n    scanf(\"%d%d\", &limit, &speed);\n    scanf(\"%f%f%f%f\", &fineA, &fineB, &fineC, &seatPenalty);\n    scanf(\"%d\", &seatbelt); /* 1 = wearing seatbelt, 0 = not wearing */\n    if (speed > limit) {\n        int over = speed - limit;\n        if (over <= 10) total += fineA;\n        else if (over <= 25) total += fineB;\n        else total += fineC;\n    }\n    if (seatbelt == 0) total += seatPenalty;\n    printf(\"Total fine = %.2f\", total);\n    return 0;\n}",
+  "M2D-5": "#include <stdio.h>\nint main() {\n    float amount, discount = 0, finalPrice;\n    int member;\n    scanf(\"%f%d\", &amount, &member);\n    if (amount >= 5000) discount = 15;\n    else if (amount >= 2000) discount = 10;\n    finalPrice = amount - amount * discount / 100;\n    if (member == 1) finalPrice = finalPrice - finalPrice * 5 / 100;\n    printf(\"Final price = %.2f\", finalPrice);\n    return 0;\n}",
+  "M2D-6": "#include <stdio.h>\nint main() {\n    int a, b, c, t;\n    scanf(\"%d%d%d\", &a, &b, &c);\n    if (a <= 0 || b <= 0 || c <= 0 || a+b <= c || a+c <= b || b+c <= a)\n        printf(\"Invalid triangle\");\n    else {\n        if (a > b) { t=a; a=b; b=t; }\n        if (b > c) { t=b; b=c; c=t; }\n        if (a*a + b*b == c*c) printf(\"Right triangle\");\n        else if (a*a + b*b > c*c) printf(\"Acute triangle\");\n        else printf(\"Obtuse triangle\");\n    }\n    return 0;\n}",
+  "M2D-7": "#include <stdio.h>\nint main() {\n    float weight, distance, baseRate, extraRate, longFee, total;\n    scanf(\"%f%f\", &weight, &distance);\n    scanf(\"%f%f%f\", &baseRate, &extraRate, &longFee);\n    if (weight <= 0 || distance < 0) printf(\"Invalid input\");\n    else {\n        total = baseRate;\n        if (weight > 5) total += (weight - 5) * extraRate;\n        if (distance > 500) total += longFee;\n        printf(\"Total charge = %.2f\", total);\n    }\n    return 0;\n}",
+  "M2D-8": "#include <stdio.h>\nint main() {\n    int a, b, c, d;\n    int p=4, q=2, r=7, s=1; /* Stored combination */\n    scanf(\"%d%d%d%d\", &a, &b, &c, &d);\n    if (a == p) {\n        if (b == q) {\n            if (c == r) {\n                if (d == s) printf(\"Correct combination\");\n                else printf(\"Incorrect digit 4\");\n            } else {\n                if (d == s) printf(\"Incorrect digit 3\");\n                else printf(\"Incorrect digits 3 and 4\");\n            }\n        } else {\n            if (c == r) {\n                if (d == s) printf(\"Incorrect digit 2\");\n                else printf(\"Incorrect digits 2 and 4\");\n            } else {\n                if (d == s) printf(\"Incorrect digits 2 and 3\");\n                else printf(\"Incorrect digits 2, 3 and 4\");\n            }\n        }\n    } else {\n        if (b == q) {\n            if (c == r) {\n                if (d == s) printf(\"Incorrect digit 1\");\n                else printf(\"Incorrect digits 1 and 4\");\n            } else {\n                if (d == s) printf(\"Incorrect digits 1 and 3\");\n                else printf(\"Incorrect digits 1, 3 and 4\");\n            }\n        } else {\n            if (c == r) {\n                if (d == s) printf(\"Incorrect digits 1 and 2\");\n                else printf(\"Incorrect digits 1, 2 and 4\");\n            } else {\n                if (d == s) printf(\"Incorrect digits 1, 2 and 3\");\n                else printf(\"All four digits are incorrect\");\n            }\n        }\n    }\n    return 0;\n}",
+  "ESE-A-Q2.1": "#include <stdio.h>\nint main() {\n    int a, b, c, d, largest, second;\n    scanf(\"%d%d%d%d\", &a, &b, &c, &d);\n    largest = a;\n    second = -2147483647 - 1;\n    if (b > largest) { second = largest; largest = b; }\n    else if (b > second && b != largest) second = b;\n    if (c > largest) { second = largest; largest = c; }\n    else if (c > second && c != largest) second = c;\n    if (d > largest) { second = largest; largest = d; }\n    else if (d > second && d != largest) second = d;\n    if (second == -2147483647 - 1) printf(\"No second distinct largest value\");\n    else printf(\"Second largest = %d\", second);\n    return 0;\n}",
+  "M2D-9": "#include <stdio.h>\nint main() {\n    int n, i, j;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++) {\n            if (j == 1 || j == i || i == n) printf(\"*\");\n            else printf(\" \");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+  "M2D-10": "#include <stdio.h>\nint main() {\n    int n, i, sign = 1, sum = 0;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) {\n        sum += sign * i;\n        sign = -sign;\n    }\n    printf(\"Sum = %d\", sum);\n    return 0;\n}",
+  "M2D-11": "#include <stdio.h>\nint main() {\n    int a, b, i, gcd = 1, small;\n    scanf(\"%d%d\", &a, &b);\n    if (a < 0) a = -a;\n    if (b < 0) b = -b;\n    small = (a < b) ? a : b;\n    for (i = small; i >= 1; i--) {\n        if (a % i == 0 && b % i == 0) { gcd = i; break; }\n    }\n    printf(\"GCD = %d\", gcd);\n    return 0;\n}",
+  "M2D-12": "#include <stdio.h>\nint main() {\n    int n, x, i, largest, second, haveSecond = 0;\n    scanf(\"%d\", &n);\n    if (n < 2) { printf(\"Enter at least two values\"); return 0; }\n    scanf(\"%d\", &x);\n    largest = x;\n    for (i = 2; i <= n; i++) {\n        scanf(\"%d\", &x);\n        if (x > largest) { second = largest; largest = x; haveSecond = 1; }\n        else if (x < largest && (!haveSecond || x > second)) {\n            second = x; haveSecond = 1;\n        }\n    }\n    if (haveSecond) printf(\"Second largest = %d\", second);\n    else printf(\"No second distinct largest value\");\n    return 0;\n}",
+  "M2D-13": "#include <stdio.h>\nint main() {\n    int n, a, b, c;\n    scanf(\"%d\", &n);\n    for (a = 1; a <= n; a++)\n        for (b = a; b <= n; b++)\n            for (c = b; c <= n; c++)\n                if (a*a + b*b == c*c) printf(\"%d %d %d\\n\", a, b, c);\n    return 0;\n}",
+  "M2D-14": "#include <stdio.h>\nint main() {\n    double x, term = 1, sum = 1;\n    int n, i;\n    scanf(\"%lf%d\", &x, &n);\n    for (i = 1; i < n; i++) {\n        term = term * x / i;\n        sum += term;\n    }\n    printf(\"e^x = %.6f\", sum);\n    return 0;\n}",
+  "M2D-15": "#include <stdio.h>\nint main() {\n    int n, temp, digits = 0, divisor = 1, position, digit, sum = 0, power, i;\n    scanf(\"%d\", &n);\n    if (n < 0) { printf(\"Not a Disarium number\"); return 0; }\n    temp = n;\n    do { digits++; temp /= 10; } while (temp > 0);\n    for (i = 1; i < digits; i++) divisor *= 10;\n    temp = n; position = 1;\n    while (divisor > 0) {\n        digit = temp / divisor;\n        power = 1;\n        for (i = 1; i <= position; i++) power *= digit;\n        sum += power;\n        temp %= divisor;\n        divisor /= 10;\n        position++;\n    }\n    if (sum == n) printf(\"Disarium number\");\n    else printf(\"Not a Disarium number\");\n    return 0;\n}",
+  "ESE-B-Q2.1": "#include <stdio.h>\nint main() {\n    int n, even = 0, odd = 0;\n    while (1) {\n        scanf(\"%d\", &n);\n        if (n == -1) break;\n        if (n % 2 == 0) even++;\n        else odd++;\n    }\n    printf(\"Even numbers = %d\\nOdd numbers = %d\", even, odd);\n    return 0;\n}",
+  "M3D-1": "#include <stdio.h>\nint main() {\n    int a[100], n, i, j, count, seen;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (i = 0; i < n; i++) {\n        seen = 0;\n        for (j = 0; j < i; j++) if (a[j] == a[i]) seen = 1;\n        if (!seen) {\n            count = 0;\n            for (j = 0; j < n; j++) if (a[j] == a[i]) count++;\n            printf(\"%d occurs %d times\\n\", a[i], count);\n        }\n    }\n    return 0;\n}",
+  "M3D-2": "#include <stdio.h>\nint main() {\n    int a[100], n, i, palindrome = 1;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (i = 0; i < n/2; i++)\n        if (a[i] != a[n-1-i]) palindrome = 0;\n    if (palindrome) printf(\"Palindrome array\");\n    else printf(\"Not a palindrome array\");\n    return 0;\n}",
+  "M3D-3": "#include <stdio.h>\nint main() {\n    int a[100], n, k, i;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    scanf(\"%d\", &k);\n    if (n > 0) k = k % n;\n    for (i = 0; i < n; i++) printf(\"%d \", a[(i - k + n) % n]);\n    return 0;\n}",
+  "M3D-4": "#include <stdio.h>\nint main() {\n    int a[100], n, i, largest, second, found = 0;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    largest = a[0];\n    for (i = 1; i < n; i++) if (a[i] > largest) largest = a[i];\n    for (i = 0; i < n; i++)\n        if (a[i] < largest && (!found || a[i] > second)) { second = a[i]; found = 1; }\n    if (found) printf(\"Second largest = %d\", second);\n    else printf(\"No second distinct largest value\");\n    return 0;\n}",
+  "M3D-5": "#include <stdio.h>\nint main() {\n    int a[100], n, i, j, temp;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    i = 0; j = n - 1;\n    while (i < j) {\n        while (i < j && a[i] < 0) i++;\n        while (i < j && a[j] >= 0) j--;\n        if (i < j) { temp = a[i]; a[i] = a[j]; a[j] = temp; }\n    }\n    for (i = 0; i < n; i++) printf(\"%d \", a[i]);\n    return 0;\n}",
+  "M3D-6": "#include <stdio.h>\nint main() {\n    int a[20][20], r, c, i, j, sum, maxSum, maxRow = 0;\n    scanf(\"%d%d\", &r, &c);\n    for (i = 0; i < r; i++)\n        for (j = 0; j < c; j++) scanf(\"%d\", &a[i][j]);\n    for (j = 0; j < c; j++) maxSum += a[0][j];\n    maxSum = 0;\n    for (j = 0; j < c; j++) maxSum += a[0][j];\n    for (i = 1; i < r; i++) {\n        sum = 0;\n        for (j = 0; j < c; j++) sum += a[i][j];\n        if (sum > maxSum) { maxSum = sum; maxRow = i; }\n    }\n    printf(\"Row %d has maximum sum %d\", maxRow + 1, maxSum);\n    return 0;\n}",
+  "M3D-7": "#include <stdio.h>\nint main() {\n    int a[20][20], n, i, j, valid = 1;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++) scanf(\"%d\", &a[i][j]);\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++)\n            if ((i == j && a[i][j] != 1) || (i != j && a[i][j] != 0)) valid = 0;\n    if (valid) printf(\"Identity matrix\");\n    else printf(\"Not an identity matrix\");\n    return 0;\n}",
+  "M3D-8": "#include <stdio.h>\nint main() {\n    int a[20][20], n, i, j, mainSum = 0, antiSum = 0;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++) scanf(\"%d\", &a[i][j]);\n    for (i = 0; i < n; i++) {\n        mainSum += a[i][i];\n        antiSum += a[i][n-1-i];\n    }\n    printf(\"Main diagonal = %d\\nAnti-diagonal = %d\", mainSum, antiSum);\n    return 0;\n}",
+  "M3E-9": "#include <stdio.h>\nint main() {\n    char str[100], ch;\n    int i, found = 0;\n    fgets(str, sizeof(str), stdin);\n    scanf(\" %c\", &ch);\n    for (i = 0; str[i] != '\\0'; i++) if (str[i] == ch) found = 1;\n    if (found) printf(\"Character found\");\n    else printf(\"Character not found\");\n    return 0;\n}",
+  "M3E-10": "#include <stdio.h>\n#include <ctype.h>\nint main() {\n    char str[100];\n    int i;\n    fgets(str, sizeof(str), stdin);\n    for (i = 0; str[i] != '\\0'; i++) str[i] = toupper((unsigned char)str[i]);\n    printf(\"%s\", str);\n    return 0;\n}",
+  "M3E-11": "#include <stdio.h>\nint main() {\n    char str[100];\n    fgets(str, sizeof(str), stdin);\n    if (str[0] == '\\0' || (str[0] == '\\n' && str[1] == '\\0')) printf(\"Empty string\");\n    else printf(\"String is not empty\");\n    return 0;\n}",
+  "M3E-12": "#include <stdio.h>\n#include <string.h>\nint main() {\n    char source[100], copy[100];\n    fgets(source, sizeof(source), stdin);\n    strcpy(copy, source);\n    printf(\"%s\", copy);\n    return 0;\n}",
+  "M3E-13": "#include <stdio.h>\nint main() {\n    char str[100];\n    int i, count = 0;\n    fgets(str, sizeof(str), stdin);\n    for (i = 0; str[i] != '\\0'; i++)\n        if (str[i] >= '0' && str[i] <= '9') count++;\n    printf(\"Digit count = %d\", count);\n    return 0;\n}",
+  "M3E-14": "#include <stdio.h>\n#include <string.h>\nint main() {\n    char str[100];\n    int i;\n    fgets(str, sizeof(str), stdin);\n    for (i = (int)strlen(str) - 1; i >= 0; i--)\n        if (str[i] != '\\n') printf(\"%c\", str[i]);\n    return 0;\n}",
+  "M3E-15": "#include <stdio.h>\n#include <string.h>\nint main() {\n    char a[100], b[100];\n    fgets(a, sizeof(a), stdin);\n    fgets(b, sizeof(b), stdin);\n    if (strcmp(a, b) == 0) printf(\"Strings are equal\");\n    else printf(\"Strings are not equal\");\n    return 0;\n}",
+  "M3D-9": "#include <stdio.h>\nint main() {\n    char s[200];\n    int i, len = 0, start = 0, bestLen = 0, bestStart = 0;\n    fgets(s, sizeof(s), stdin);\n    for (i = 0; ; i++) {\n        if (s[i] != ' ' && s[i] != '\\n' && s[i] != '\\0') {\n            if (len == 0) start = i;\n            len++;\n        } else {\n            if (len > bestLen) { bestLen = len; bestStart = start; }\n            len = 0;\n            if (s[i] == '\\0') break;\n        }\n    }\n    printf(\"Longest word: \");\n    for (i = bestStart; i < bestStart + bestLen; i++) printf(\"%c\", s[i]);\n    return 0;\n}",
+  "M3D-10": "#include <stdio.h>\nint main() {\n    char s[200];\n    int i;\n    fgets(s, sizeof(s), stdin);\n    for (i = 0; s[i] != '\\0'; i++) {\n        char ch = s[i];\n        if (ch!='a' && ch!='e' && ch!='i' && ch!='o' && ch!='u' &&\n            ch!='A' && ch!='E' && ch!='I' && ch!='O' && ch!='U')\n            printf(\"%c\", ch);\n    }\n    return 0;\n}",
+  "M3D-11": "#include <stdio.h>\nint main() {\n    char s[300];\n    int i = 0, j, left, right, count = 0, palindrome;\n    fgets(s, sizeof(s), stdin);\n    while (s[i] != '\\0') {\n        while (s[i] == ' ' || s[i] == '\\n') i++;\n        if (s[i] == '\\0') break;\n        left = i;\n        while (s[i] != ' ' && s[i] != '\\n' && s[i] != '\\0') i++;\n        right = i - 1; palindrome = 1;\n        for (j = 0; left + j < right - j; j++)\n            if (s[left+j] != s[right-j]) palindrome = 0;\n        if (palindrome) count++;\n    }\n    printf(\"Palindrome words = %d\", count);\n    return 0;\n}",
+  "M3D-12": "#include <stdio.h>\nint main() {\n    char s[200];\n    int i, j, count, found = 0;\n    fgets(s, sizeof(s), stdin);\n    for (i = 0; s[i] != '\\0' && s[i] != '\\n'; i++) {\n        count = 0;\n        for (j = 0; s[j] != '\\0' && s[j] != '\\n'; j++)\n            if (s[i] == s[j]) count++;\n        if (count == 1) { printf(\"First non-repeating character = %c\", s[i]); found = 1; break; }\n    }\n    if (!found) printf(\"No non-repeating character\");\n    return 0;\n}",
+  "M3D-13": "#include <stdio.h>\n#include <string.h>\nint main() {\n    char a[100], b[100], joined[200];\n    int i, found = 0;\n    scanf(\"%99s%99s\", a, b);\n    if (strlen(a) == strlen(b)) {\n        strcpy(joined, a);\n        strcat(joined, a);\n        for (i = 0; i <= (int)strlen(joined) - (int)strlen(b); i++)\n            if (strncmp(joined + i, b, strlen(b)) == 0) found = 1;\n    }\n    if (found) printf(\"Rotation\");\n    else printf(\"Not a rotation\");\n    return 0;\n}",
+  "M3D-14": "#include <stdio.h>\nint main() {\n    char s[200];\n    int i, count;\n    fgets(s, sizeof(s), stdin);\n    for (i = 0; s[i] != '\\0' && s[i] != '\\n'; i += count) {\n        count = 1;\n        while (s[i] == s[i+count] && s[i+count] != '\\0' && s[i+count] != '\\n') count++;\n        printf(\"%c%d\", s[i], count);\n    }\n    return 0;\n}",
+  "M3D-15": "#include <stdio.h>\nint main() {\n    char s[200];\n    int i, newWord = 1;\n    fgets(s, sizeof(s), stdin);\n    for (i = 0; s[i] != '\\0'; i++) {\n        if (s[i] == ' ') newWord = 1;\n        else {\n            if (newWord && s[i] >= 'a' && s[i] <= 'z') s[i] -= 32;\n            else if (!newWord && s[i] >= 'A' && s[i] <= 'Z') s[i] += 32;\n            newWord = 0;\n        }\n    }\n    printf(\"%s\", s);\n    return 0;\n}",
+  "ESE-A-Q1": "#include <stdio.h>\nchar *my_strrchr(char *str, char ch) {\n    int i, last = -1;\n    for (i = 0; str[i] != '\\0'; i++)\n        if (str[i] == ch) last = i;\n    if (last == -1) return NULL;\n    return &str[last];\n}\nint main() {\n    char str[100], ch, *result;\n    printf(\"Enter a string: \");\n    fgets(str, sizeof(str), stdin);\n    printf(\"Enter character: \");\n    scanf(\" %c\", &ch);\n    result = my_strrchr(str, ch);\n    if (result != NULL) printf(\"Last occurrence at position: %ld\", (long)(result - str));\n    else printf(\"Character not found\");\n    return 0;\n}",
+  "ESE-B-Q1": "#include <stdio.h>\nint my_strncmp(const char *str1, const char *str2, int n) {\n    int i;\n    for (i = 0; i < n; i++) {\n        if (str1[i] != str2[i] || str1[i] == '\\0' || str2[i] == '\\0')\n            return (unsigned char)str1[i] - (unsigned char)str2[i];\n    }\n    return 0;\n}\nint main() {\n    char s1[100], s2[100];\n    int n, result;\n    scanf(\"%99s%99s\", s1, s2);\n    scanf(\"%d\", &n);\n    if (n < 0) { printf(\"Invalid n\"); return 0; }\n    result = my_strncmp(s1, s2, n);\n    if (result == 0) printf(\"Strings are equal up to %d characters\", n);\n    else if (result < 0) printf(\"First string is smaller\");\n    else printf(\"First string is greater\");\n    return 0;\n}",
+  "ESE-A-Q2.2": "#include <stdio.h>\nvoid copyString(char source[], char destination[]) {\n    int i = 0;\n    while (source[i] != '\\0') { destination[i] = source[i]; i++; }\n    destination[i] = '\\0';\n}\nvoid copyFirstN(char source[], char destination[], int n) {\n    int i = 0;\n    while (i < n && source[i] != '\\0') { destination[i] = source[i]; i++; }\n    destination[i] = '\\0';\n}\nint main() {\n    char source[100], full[100], first[100];\n    int n;\n    fgets(source, sizeof(source), stdin);\n    scanf(\"%d\", &n);\n    copyString(source, full);\n    copyFirstN(source, first, n);\n    printf(\"Full copy: %sFirst n characters: %s\", full, first);\n    return 0;\n}",
+  "ESE-B-Q2.2": "#include <stdio.h>\nint lengthIncludingSpaces(char s[]) {\n    int i = 0;\n    while (s[i] != '\\0' && s[i] != '\\n') i++;\n    return i;\n}\nint lengthExcludingSpaces(char s[]) {\n    int i = 0, count = 0;\n    while (s[i] != '\\0' && s[i] != '\\n') {\n        if (s[i] != ' ') count++;\n        i++;\n    }\n    return count;\n}\nint main() {\n    char s[200];\n    fgets(s, sizeof(s), stdin);\n    printf(\"Including spaces = %d\\n\", lengthIncludingSpaces(s));\n    printf(\"Excluding spaces = %d\", lengthExcludingSpaces(s));\n    return 0;\n}",
+  "M4D-1": "#include <stdio.h>\nint isPalindromeNum(int n) {\n    int original = n, reverse = 0;\n    if (n < 0) return 0;\n    while (n > 0) { reverse = reverse * 10 + n % 10; n /= 10; }\n    return original == reverse;\n}\nint countPalindromesInRange(int low, int high) {\n    int i, count = 0;\n    for (i = low; i <= high; i++) if (isPalindromeNum(i)) count++;\n    return count;\n}\nint main() {\n    int low, high;\n    scanf(\"%d%d\", &low, &high);\n    printf(\"Count = %d\", countPalindromesInRange(low, high));\n    return 0;\n}",
+  "M4D-2": "#include <stdio.h>\ndouble power(double base, int exp) {\n    int i, negative = exp < 0;\n    double result = 1;\n    if (negative) exp = -exp;\n    for (i = 1; i <= exp; i++) result *= base;\n    if (negative) result = 1 / result;\n    return result;\n}\nint main() {\n    double base;\n    int exp;\n    scanf(\"%lf%d\", &base, &exp);\n    printf(\"Result = %.6f\", power(base, exp));\n    return 0;\n}",
+  "M4D-3": "#include <stdio.h>\nint sumDigits(int n) {\n    if (n < 0) n = -n;\n    if (n == 0) return 0;\n    return n % 10 + sumDigits(n / 10);\n}\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"Sum of digits = %d\", sumDigits(n));\n    return 0;\n}",
+  "M4D-4": "#include <stdio.h>\nint isAbundant(int n) {\n    int i, sum = 0;\n    for (i = 1; i <= n/2; i++) if (n % i == 0) sum += i;\n    return sum > n;\n}\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (isAbundant(n)) printf(\"Abundant number\");\n    else printf(\"Not an abundant number\");\n    return 0;\n}",
+  "M4D-5": "#include <stdio.h>\nfloat toFahrenheit(float c) { return c * 9 / 5 + 32; }\nfloat toCelsius(float f) { return (f - 32) * 5 / 9; }\nint main() {\n    float c, f, back;\n    scanf(\"%f\", &c);\n    f = toFahrenheit(c);\n    back = toCelsius(f);\n    printf(\"Fahrenheit = %.2f\\nBack to Celsius = %.2f\", f, back);\n    return 0;\n}",
+  "M4D-6": "#include <stdio.h>\nlong long sumOfSquares(int n) {\n    int i; long long sum = 0;\n    for (i = 1; i <= n; i++) sum += (long long)i * i;\n    return sum;\n}\nlong long sumOfCubes(int n) {\n    int i; long long sum = 0;\n    for (i = 1; i <= n; i++) sum += (long long)i * i * i;\n    return sum;\n}\nint main() {\n    int n; long long s;\n    scanf(\"%d\", &n);\n    s = (long long)n * (n + 1) / 2;\n    printf(\"Sum of squares = %lld\\nSum of cubes = %lld\\nSquare of sum = %lld\",\n           sumOfSquares(n), sumOfCubes(n), s*s);\n    return 0;\n}",
+  "M4D-7": "#include <stdio.h>\nint isHappy(int n) {\n    int sum, digit;\n    while (n != 1 && n != 4) {\n        sum = 0;\n        while (n > 0) { digit = n % 10; sum += digit * digit; n /= 10; }\n        n = sum;\n    }\n    return n == 1;\n}\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (isHappy(n)) printf(\"Happy number\");\n    else printf(\"Not a happy number\");\n    return 0;\n}",
+  "M4D-8": "#include <stdio.h>\nfloat circleArea(float r) { return 3.14159f * r * r; }\nfloat rectangleArea(float l, float b) { return l * b; }\nfloat triangleArea(float b, float h) { return 0.5f * b * h; }\nint main() {\n    int choice; float x, y;\n    printf(\"1.Circle 2.Rectangle 3.Triangle\\n\");\n    scanf(\"%d\", &choice);\n    if (choice == 1) { scanf(\"%f\", &x); printf(\"Area = %.2f\", circleArea(x)); }\n    else if (choice == 2) { scanf(\"%f%f\", &x, &y); printf(\"Area = %.2f\", rectangleArea(x,y)); }\n    else if (choice == 3) { scanf(\"%f%f\", &x, &y); printf(\"Area = %.2f\", triangleArea(x,y)); }\n    else printf(\"Invalid choice\");\n    return 0;\n}",
+  "M4E-9": "#include <stdio.h>\nstruct Item { char name[50]; float price; };\nint main() {\n    struct Item item = {\"Notebook\", 45.50};\n    printf(\"Name: %s\\nPrice: %.2f\", item.name, item.price);\n    return 0;\n}",
+  "M4E-10": "#include <stdio.h>\nstruct Fruit { char name[30]; int quantity; };\nint main() {\n    struct Fruit f = {\"Apple\", 5};\n    printf(\"Fruit: %s\\nQuantity: %d\", f.name, f.quantity);\n    return 0;\n}",
+  "M4E-11": "#include <stdio.h>\nstruct Square { float side; };\nint main() {\n    struct Square s;\n    scanf(\"%f\", &s.side);\n    printf(\"Area = %.2f\\nPerimeter = %.2f\", s.side*s.side, 4*s.side);\n    return 0;\n}",
+  "M4E-12": "#include <stdio.h>\nstruct Contact { char name[50]; char phone[20]; };\nint main() {\n    struct Contact c[3]; int i;\n    for (i = 0; i < 3; i++) scanf(\"%49s%19s\", c[i].name, c[i].phone);\n    for (i = 0; i < 3; i++) printf(\"%s %s\\n\", c[i].name, c[i].phone);\n    return 0;\n}",
+  "M4E-13": "#include <stdio.h>\nunion Measurement { float meters; int feet; };\nint main() {\n    union Measurement m;\n    m.meters = 2.5f;\n    printf(\"Distance = %.2f meters\", m.meters);\n    return 0;\n}",
+  "M4E-14": "#include <stdio.h>\nstruct Player { char name[40]; int score; };\nint main() {\n    struct Player a, b;\n    scanf(\"%39s%d%39s%d\", a.name, &a.score, b.name, &b.score);\n    if (a.score > b.score) printf(\"%s scored higher\", a.name);\n    else if (b.score > a.score) printf(\"%s scored higher\", b.name);\n    else printf(\"Both have equal scores\");\n    return 0;\n}",
+  "M4E-15": "#include <stdio.h>\nstruct Address { char city[50]; int pincode; };\nint main() {\n    struct Address a = {\"Mumbai\", 400001};\n    printf(\"City: %s\\nPincode: %d\", a.city, a.pincode);\n    return 0;\n}",
+  "M4D-9": "#include <stdio.h>\nstruct Book { char title[60]; float price; };\nstruct Library { struct Book books[5]; };\nint main() {\n    struct Library lib; int i, maxIndex = 0; float sum = 0;\n    for (i = 0; i < 5; i++) {\n        scanf(\"%59s%f\", lib.books[i].title, &lib.books[i].price);\n        sum += lib.books[i].price;\n        if (lib.books[i].price > lib.books[maxIndex].price) maxIndex = i;\n    }\n    printf(\"Average price = %.2f\\nMost expensive = %s (%.2f)\",\n           sum/5, lib.books[maxIndex].title, lib.books[maxIndex].price);\n    return 0;\n}",
+  "M4D-10": "#include <stdio.h>\nstruct Playlist { char title[50], artist[50]; int seconds; };\nint main() {\n    struct Playlist song[4]; int i, total = 0;\n    for (i = 0; i < 4; i++) {\n        scanf(\"%49s%49s%d\", song[i].title, song[i].artist, &song[i].seconds);\n        total += song[i].seconds;\n    }\n    printf(\"Total playtime = %d minutes %d seconds\", total/60, total%60);\n    return 0;\n}",
+  "M4D-11": "#include <stdio.h>\nstruct Polynomial { float a, b, c; };\nint main() {\n    struct Polynomial p; float x;\n    scanf(\"%f%f%f%f\", &p.a, &p.b, &p.c, &x);\n    printf(\"Value = %.2f\", p.a*x*x + p.b*x + p.c);\n    return 0;\n}",
+  "M4D-12": "#include <stdio.h>\nunion WeatherValue { float temperature; int wind; int humidity; };\nstruct Weather { int type; union WeatherValue value; };\nint main() {\n    struct Weather readings[3]; int i;\n    for (i = 0; i < 3; i++) {\n        scanf(\"%d\", &readings[i].type);\n        if (readings[i].type == 1) scanf(\"%f\", &readings[i].value.temperature);\n        else if (readings[i].type == 2) scanf(\"%d\", &readings[i].value.wind);\n        else if (readings[i].type == 3) scanf(\"%d\", &readings[i].value.humidity);\n    }\n    for (i = 0; i < 3; i++) {\n        if (readings[i].type == 1) printf(\"Temperature: %.1f\\n\", readings[i].value.temperature);\n        else if (readings[i].type == 2) printf(\"Wind speed: %d\\n\", readings[i].value.wind);\n        else if (readings[i].type == 3) printf(\"Humidity: %d%%\\n\", readings[i].value.humidity);\n        else printf(\"Unknown reading\\n\");\n    }\n    return 0;\n}",
+  "M4D-13": "#include <stdio.h>\nstruct Vector2D { float x, y; };\nint main() {\n    struct Vector2D a, b;\n    scanf(\"%f%f%f%f\", &a.x, &a.y, &b.x, &b.y);\n    printf(\"Dot product = %.2f\", a.x*b.x + a.y*b.y);\n    return 0;\n}",
+  "M4D-14": "#include <stdio.h>\nstruct Appointment { int start, end; };\nint toMinutes(int time) {\n    int hour = time / 100, minute = time % 100;\n    if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return -1;\n    return hour * 60 + minute;\n}\nint main() {\n    struct Appointment a, b; int s1, e1, s2, e2;\n    scanf(\"%d%d%d%d\", &a.start, &a.end, &b.start, &b.end);\n    s1=toMinutes(a.start); e1=toMinutes(a.end);\n    s2=toMinutes(b.start); e2=toMinutes(b.end);\n    if (s1 < 0 || e1 < 0 || s2 < 0 || e2 < 0 || e1 <= s1 || e2 <= s2)\n        printf(\"Invalid time\");\n    else if (s1 < e2 && s2 < e1) printf(\"Appointments overlap\");\n    else printf(\"Appointments do not overlap\");\n    return 0;\n}",
+  "M4D-15": "#include <stdio.h>\nstruct Customer { char name[50]; char phone[20]; };\nstruct Order { struct Customer customer; float price[3]; };\nint main() {\n    struct Order order; int i; float total = 0;\n    scanf(\"%49s%19s\", order.customer.name, order.customer.phone);\n    for (i = 0; i < 3; i++) { scanf(\"%f\", &order.price[i]); total += order.price[i]; }\n    printf(\"Customer: %s\\nTotal with 5%% tax = %.2f\",\n           order.customer.name, total * 1.05f);\n    return 0;\n}",
+  "ESE-A-Q2.3": "#include <stdio.h>\nstruct Student { int roll; char name[50]; int birthYear; };\nint main() {\n    struct Student s[100]; int n, i, youngest = 0;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d%49s%d\", &s[i].roll, s[i].name, &s[i].birthYear);\n        if (i == 0 || s[i].birthYear > s[youngest].birthYear) youngest = i;\n    }\n    for (i = 0; i < n; i++)\n        printf(\"%d %s %d\\n\", s[i].roll, s[i].name, s[i].birthYear);\n    printf(\"Youngest student: %s (Roll %d)\", s[youngest].name, s[youngest].roll);\n    return 0;\n}",
+  "ESE-B-Q2.3": "#include <stdio.h>\nstruct Product { int id; char name[50]; float price; };\nvoid display(struct Product p) {\n    printf(\"%d %s %.2f\\n\", p.id, p.name, p.price);\n}\nint main() {\n    struct Product p[100]; int n, i;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d%49s%f\", &p[i].id, p[i].name, &p[i].price);\n    for (i = 0; i < n; i++) display(p[i]);\n    return 0;\n}",
+  "M4E-16": "#include <stdio.h>\nint main() {\n    float value = 12.5f;\n    float *ptr = &value;\n    printf(\"Value = %.2f\\nAddress = %p\", *ptr, (void *)ptr);\n    return 0;\n}",
+  "M4E-17": "#include <stdio.h>\nint main() {\n    int n; int *ptr = &n;\n    scanf(\"%d\", &n);\n    *ptr = *ptr + 1;\n    printf(\"Updated value = %d\", n);\n    return 0;\n}",
+  "M4E-18": "#include <stdio.h>\nint main() {\n    int a, b; int *p = &a, *q = &b;\n    scanf(\"%d%d\", &a, &b);\n    if (*p > *q) printf(\"Maximum = %d\", *p);\n    else printf(\"Maximum = %d\", *q);\n    return 0;\n}",
+  "M4E-19": "#include <stdio.h>\nint main() {\n    int n = 25; int *ptr = &n;\n    *ptr = 100;\n    printf(\"Using variable = %d\\nUsing pointer = %d\", n, *ptr);\n    return 0;\n}",
+  "M4E-20": "#include <stdio.h>\nint main() {\n    int *ptr = NULL;\n    if (ptr == NULL) printf(\"Pointer is NULL; cannot dereference it\");\n    else printf(\"Value = %d\", *ptr);\n    return 0;\n}",
+  "M4D-16": "#include <stdio.h>\nint main() {\n    int a[100], n, i, *left, *right, palindrome = 1;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    left = a; right = a + n - 1;\n    while (left < right) {\n        if (*left != *right) palindrome = 0;\n        left++; right--;\n    }\n    if (palindrome) printf(\"Palindrome array\");\n    else printf(\"Not a palindrome array\");\n    return 0;\n}",
+  "M4D-17": "#include <stdio.h>\nvoid squareArray(int *ptr, int n) {\n    int i;\n    for (i = 0; i < n; i++) *(ptr + i) = (*(ptr + i)) * (*(ptr + i));\n}\nint main() {\n    int a[100], n, i;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    squareArray(a, n);\n    for (i = 0; i < n; i++) printf(\"%d \", a[i]);\n    return 0;\n}",
+  "M4D-18": "#include <stdio.h>\nint main() {\n    int a[10][10], r, c, i, j, sum;\n    int (*ptr)[10] = a;\n    scanf(\"%d%d\", &r, &c);\n    for (i = 0; i < r; i++)\n        for (j = 0; j < c; j++) scanf(\"%d\", &a[i][j]);\n    for (j = 0; j < c; j++) {\n        sum = 0;\n        for (i = 0; i < r; i++) sum += *(*(ptr + i) + j);\n        printf(\"Column %d sum = %d\\n\", j + 1, sum);\n    }\n    return 0;\n}",
+  "M4D-19": "#include <stdio.h>\nvoid findMinMaxIndex(int *arr, int n, int *minIdx, int *maxIdx) {\n    int i;\n    *minIdx = 0; *maxIdx = 0;\n    for (i = 1; i < n; i++) {\n        if (*(arr+i) < *(arr+*minIdx)) *minIdx = i;\n        if (*(arr+i) > *(arr+*maxIdx)) *maxIdx = i;\n    }\n}\nint main() {\n    int a[100], n, i, minIdx, maxIdx;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    if (n <= 0) return 0;\n    findMinMaxIndex(a, n, &minIdx, &maxIdx);\n    printf(\"Minimum index = %d\\nMaximum index = %d\", minIdx, maxIdx);\n    return 0;\n}",
+  "M4D-20": "#include <stdio.h>\nstruct Node { int value; struct Node *next; };\nint main() {\n    struct Node first, second, third, *ptr;\n    first.value = 10; first.next = &second;\n    second.value = 20; second.next = &third;\n    third.value = 30; third.next = NULL;\n    ptr = &first;\n    while (ptr != NULL) {\n        printf(\"%d \", ptr->value);\n        ptr = ptr->next;\n    }\n    return 0;\n}",
+  "M2E-1": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 5 == 0) printf(\"Divisible by 5\");\n    else printf(\"Not divisible by 5\");\n    return 0;\n}",
+  "M2E-2": "#include <stdio.h>\nint main() {\n    char ch;\n    scanf(\"%c\", &ch);\n    if (ch >= 'A' && ch <= 'Z') printf(\"Uppercase\");\n    else printf(\"Not uppercase\");\n    return 0;\n}",
+  "M2E-3": "#include <stdio.h>\nint main() {\n    float price;\n    scanf(\"%f\", &price);\n    if (price > 500) price = price - price * 0.10;\n    printf(\"Final price = %.2f\", price);\n    return 0;\n}",
+  "M2E-4": "#include <stdio.h>\nint main() {\n    int age;\n    scanf(\"%d\", &age);\n    if (age >= 60) printf(\"Eligible for discount\");\n    else printf(\"Not eligible\");\n    return 0;\n}",
+  "M2E-5": "#include <stdio.h>\nint main() {\n    int a, b;\n    scanf(\"%d%d\", &a, &b);\n    if (a < b) printf(\"Smaller = %d\", a);\n    else printf(\"Smaller = %d\", b);\n    return 0;\n}",
+  "M2E-6": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 3 == 0) printf(\"Multiple of 3\");\n    else printf(\"Not a multiple of 3\");\n    return 0;\n}",
+  "M2E-7": "#include <stdio.h>\nint main() {\n    int marks;\n    scanf(\"%d\", &marks);\n    if (marks >= 35) printf(\"Pass\");\n    else printf(\"Fail\");\n    return 0;\n}",
+  "M2E-8": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n > 100) printf(\"Greater than 100\");\n    else if (n < 100) printf(\"Less than 100\");\n    else printf(\"Equal to 100\");\n    return 0;\n}",
+  "M2E-9": "#include <stdio.h>\nint main() {\n    int i;\n    for (i = 2; i <= 20; i += 2) printf(\"%d \", i);\n    return 0;\n}",
+  "M2E-10": "#include <stdio.h>\nint main() {\n    int i = 10;\n    while (i >= 1) { printf(\"%d \", i); i--; }\n    return 0;\n}",
+  "M2E-11": "#include <stdio.h>\nint main() {\n    int i, sum = 0;\n    for (i = 2; i <= 20; i += 2) sum += i;\n    printf(\"Sum = %d\", sum);\n    return 0;\n}",
+  "M2E-12": "#include <stdio.h>\nint main() {\n    int i;\n    for (i = 1; i <= 5; i++) printf(\"%d \", i * i);\n    return 0;\n}",
+  "M2E-13": "#include <stdio.h>\nint main() {\n    int i = 1;\n    do { printf(\"Welcome\\n\"); i++; } while (i <= 3);\n    return 0;\n}",
+  "M2E-14": "#include <stdio.h>\nint main() {\n    int i, count = 0;\n    for (i = 1; i <= 50; i++)\n        if (i % 6 == 0) count++;\n    printf(\"Count = %d\", count);\n    return 0;\n}",
+  "M2E-15": "#include <stdio.h>\nint main() {\n    int i, marks, total = 0;\n    for (i = 1; i <= 5; i++) {\n        scanf(\"%d\", &marks);\n        total += marks;\n    }\n    printf(\"Total = %d\", total);\n    return 0;\n}",
+  "M3E-1": "#include <stdio.h>\nint main() {\n    int a[5], i;\n    for (i = 0; i < 5; i++) scanf(\"%d\", &a[i]);\n    for (i = 4; i >= 0; i--) printf(\"%d \", a[i]);\n    return 0;\n}",
+  "M3E-2": "#include <stdio.h>\nint main() {\n    int a[100], n, x, i, count = 0;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    scanf(\"%d\", &x);\n    for (i = 0; i < n; i++) if (a[i] == x) count++;\n    printf(\"Frequency = %d\", count);\n    return 0;\n}",
+  "M3E-3": "#include <stdio.h>\nint main() {\n    int a[5], i, sum = 0;\n    for (i = 0; i < 5; i++) { scanf(\"%d\", &a[i]); sum += a[i]; }\n    printf(\"Sum = %d\", sum);\n    return 0;\n}",
+  "M3E-4": "#include <stdio.h>\nint main() {\n    int a[5], b[5], i;\n    for (i = 0; i < 5; i++) scanf(\"%d\", &a[i]);\n    for (i = 0; i < 5; i++) b[i] = a[i];\n    for (i = 0; i < 5; i++) printf(\"%d \", b[i]);\n    return 0;\n}",
+  "M3E-5": "#include <stdio.h>\nint main() {\n    int a[5], i;\n    for (i = 0; i < 5; i++) scanf(\"%d\", &a[i]);\n    printf(\"First = %d\\nLast = %d\", a[0], a[4]);\n    return 0;\n}",
+  "M3E-6": "#include <stdio.h>\nint main() {\n    int a[100], n, i, sorted = 1;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (i = 1; i < n; i++) if (a[i] < a[i-1]) sorted = 0;\n    if (sorted) printf(\"Sorted\");\n    else printf(\"Not sorted\");\n    return 0;\n}",
+  "M3E-7": "#include <stdio.h>\nint main() {\n    int a[5], i, sum = 0;\n    for (i = 0; i < 5; i++) { scanf(\"%d\", &a[i]); sum += a[i]; }\n    printf(\"Average = %.2f\", sum / 5.0);\n    return 0;\n}",
+  "M3E-8": "#include <stdio.h>\nint main() {\n    int a[2][2], i, j;\n    for (i = 0; i < 2; i++)\n        for (j = 0; j < 2; j++) scanf(\"%d\", &a[i][j]);\n    for (i = 0; i < 2; i++) {\n        for (j = 0; j < 2; j++) printf(\"%d \", a[i][j]);\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+  "M4E-1": "#include <stdio.h>\nint square(int n) { return n * n; }\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"Square = %d\", square(n));\n    return 0;\n}",
+  "M4E-2": "#include <stdio.h>\nint isEven(int n) { return n % 2 == 0; }\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (isEven(n)) printf(\"Even\");\n    else printf(\"Odd\");\n    return 0;\n}",
+  "M4E-3": "#include <stdio.h>\nvoid greet() { printf(\"Hello, welcome!\"); }\nint main() {\n    greet();\n    return 0;\n}",
+  "M4E-4": "#include <stdio.h>\nint multiply(int a, int b) { return a * b; }\nint main() {\n    int a, b;\n    scanf(\"%d%d\", &a, &b);\n    printf(\"Product = %d\", multiply(a, b));\n    return 0;\n}",
+  "M4E-5": "#include <stdio.h>\nint maxOfThree(int a, int b, int c) {\n    int max = a;\n    if (b > max) max = b;\n    if (c > max) max = c;\n    return max;\n}\nint main() {\n    int a, b, c;\n    scanf(\"%d%d%d\", &a, &b, &c);\n    printf(\"Largest = %d\", maxOfThree(a, b, c));\n    return 0;\n}",
+  "M4E-6": "#include <stdio.h>\nvoid printTable(int n) {\n    int i;\n    for (i = 1; i <= 10; i++) printf(\"%d x %d = %d\\n\", n, i, n*i);\n}\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    printTable(n);\n    return 0;\n}",
+  "M4E-7": "#include <stdio.h>\nfloat celsiusToFahrenheit(float c) { return (c * 9 / 5) + 32; }\nint main() {\n    float c;\n    scanf(\"%f\", &c);\n    printf(\"Fahrenheit = %.2f\", celsiusToFahrenheit(c));\n    return 0;\n}",
+  "M4E-8": "#include <stdio.h>\nint isVowel(char ch) {\n    if (ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u'||\n        ch=='A'||ch=='E'||ch=='I'||ch=='O'||ch=='U') return 1;\n    return 0;\n}\nint main() {\n    char ch;\n    scanf(\" %c\", &ch);\n    if (isVowel(ch)) printf(\"Vowel\");\n    else printf(\"Not a vowel\");\n    return 0;\n}"
 };
