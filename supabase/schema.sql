@@ -7,6 +7,7 @@ create table if not exists public.questions (
   platform text not null default 'Custom' check (platform in ('LeetCode','Codeforces','CodeChef','Custom')),
   difficulty text not null default 'Medium' check (difficulty in ('Easy','Medium','Hard')),
   topics text[] not null default '{}',
+  year integer,
   url text,
   created_by uuid references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
