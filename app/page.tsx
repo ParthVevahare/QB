@@ -4,12 +4,10 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import type { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import {
-  Activity,
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
   Code2,
-  LayoutDashboard,
   LogIn,
   LogOut,
   Search,
@@ -19,12 +17,52 @@ import {
 type Question = {
   id: string;
   title: string;
+  source_tag: string | null;
   topics: string[];
   url: string | null;
   status: "unsolved" | "attempted" | "solved";
 };
 
 type NoticeTone = "info" | "error";
+
+function getQuestionCopy(statement: string) {
+  const normalized = statement.trim().replace(/\s+/g, " ");
+  const task = normalized.replace(
+    /^(?:write|create|develop|implement)\s+(?:(?:a|an)\s+)?(?:(?:c\+\+|c#|c|java|python)\s+)?(?:program|algorithm)\s+(?:to|that|which|for)\s+/i,
+    "",
+  );
+  const boundary = /(?:[.!?]\s+(?=[A-Z])|\s+[—–]\s+|\s+\()/g;
+  let splitAt = -1;
+  let separatorLength = 0;
+
+  for (const match of task.matchAll(boundary)) {
+    const index = match.index ?? -1;
+    if (index >= 28) {
+      splitAt = index;
+      separatorLength = match[0].length;
+      break;
+    }
+  }
+
+  let title = splitAt >= 0 ? task.slice(0, splitAt) : task;
+  let detail = splitAt >= 0 ? task.slice(splitAt + separatorLength) : "";
+
+  if (title.length > 64) {
+    const cutAt = title.lastIndexOf(" ", 64);
+    if (cutAt > 28) {
+      detail = `${title.slice(cutAt + 1)} ${detail}`.trim();
+      title = title.slice(0, cutAt);
+    }
+  }
+
+  title = title.trim().replace(/[.,;:!?—–-]+$/, "");
+  detail = detail.trim().replace(/^[\s.,;:!?—–(-]+/, "").replace(/[)]$/, "");
+
+  if (!title) title = normalized || "Untitled question";
+  title = title[0].toUpperCase() + title.slice(1);
+
+  return { title, detail };
+}
 
 export default function Home() {
   const [session, setSession] = useState<Session | null>(null);
@@ -40,7 +78,6 @@ export default function Home() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("All questions");
-  const [activeNav, setActiveNav] = useState("Dashboard");
   const [recentlyUpdated, setRecentlyUpdated] = useState<string | null>(null);
   const updateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -76,7 +113,7 @@ export default function Home() {
 
     const { data, error } = await supabase
       .from("questions")
-      .select("id,title,topics,url,user_progress(status)")
+      .select("id,title,source_tag,topics,url,user_progress(status)")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -87,6 +124,7 @@ export default function Home() {
         (data ?? []).map((question: any) => ({
           id: question.id,
           title: question.title,
+          source_tag: question.source_tag ?? null,
           topics: question.topics ?? [],
           url: question.url,
           status: question.user_progress?.[0]?.status ?? "unsolved",
@@ -102,7 +140,7 @@ export default function Home() {
   }, [authReady, session, loadQuestions]);
 
   const filtered = questions.filter((question) => {
-    const searchable = `${question.title} ${question.topics.join(" ")}`.toLowerCase();
+    const searchable = `${question.title} ${question.source_tag ?? ""} ${question.topics.join(" ")}`.toLowerCase();
     const matchesQuery = searchable.includes(query.toLowerCase());
     const matchesStatus =
       statusFilter === "All questions" ||
@@ -209,8 +247,6 @@ export default function Home() {
     );
   }
 
-  const pageTitle = activeNav === "Dashboard" ? "Question bank" : activeNav;
-
   return (
     <main className="app-shell">
       <aside className="sidebar">
@@ -221,35 +257,14 @@ export default function Home() {
 
         <nav className="nav-stack" aria-label="Workspace navigation">
           <div className="nav-group">
-            <p className="nav-label">Workspace</p>
-            <button
-              className={activeNav === "Dashboard" ? "nav-item active" : "nav-item"}
-              aria-current={activeNav === "Dashboard" ? "page" : undefined}
-              onClick={() => setActiveNav("Dashboard")}
-            >
-              <LayoutDashboard size={17} />
-              <span>Dashboard</span>
-            </button>
-            <button
-              className={activeNav === "Question bank" ? "nav-item active" : "nav-item"}
-              aria-current={activeNav === "Question bank" ? "page" : undefined}
-              onClick={() => setActiveNav("Question bank")}
+            <a
+              className="nav-item active"
+              aria-current="page"
+              href="#question-section-title"
             >
               <BookOpen size={17} />
               <span>Question bank</span>
-            </button>
-          </div>
-
-          <div className="nav-group">
-            <p className="nav-label">Your work</p>
-            <button
-              className={activeNav === "Progress" ? "nav-item active" : "nav-item"}
-              aria-current={activeNav === "Progress" ? "page" : undefined}
-              onClick={() => setActiveNav("Progress")}
-            >
-              <Activity size={17} />
-              <span>Progress</span>
-            </button>
+            </a>
           </div>
         </nav>
 
@@ -281,7 +296,7 @@ export default function Home() {
           <div className="breadcrumb" aria-label="Breadcrumb">
             <span>Workspace</span>
             <span className="breadcrumb-separator" aria-hidden="true">/</span>
-            <b>{activeNav}</b>
+            <b>Question bank</b>
           </div>
           <div className="top-actions">
             <span className="live-indicator">
@@ -311,7 +326,7 @@ export default function Home() {
 
         <div className="page-content">
           <div className="welcome-row">
-            <h1>{pageTitle}</h1>
+            <h1>Question bank</h1>
           </div>
 
           {notice && (
@@ -355,9 +370,7 @@ export default function Home() {
           <section className="question-section" aria-labelledby="question-section-title">
             <div className="section-heading">
               <div>
-                <h2 id="question-section-title">
-                  {activeNav === "Progress" ? "Your learning progress" : "Problems"}
-                </h2>
+                <h2 id="question-section-title">Questions</h2>
                 <p className="muted">
                   {session
                     ? "Choose a status to keep your practice up to date."
@@ -409,19 +422,30 @@ export default function Home() {
                   <span>Your question bank is on its way.</span>
                 </div>
               ) : filtered.length ? (
-                filtered.map((question) => (
-                  <div
-                    className={`question-row${recentlyUpdated === question.id ? " updated" : ""}`}
-                    key={question.id}
-                    role="row"
-                  >
+                filtered.map((question) => {
+                  const copy = getQuestionCopy(question.title);
+                  return (
+                    <div
+                      className={`question-row${recentlyUpdated === question.id ? " updated" : ""}`}
+                      key={question.id}
+                      role="row"
+                    >
                     <div className="problem-cell" role="cell">
                       <div className="problem-mark" aria-hidden="true"><Code2 size={15} /></div>
-                      <div className="problem-title"><b>{question.title}</b></div>
+                      <div className="problem-title">
+                        {question.source_tag ? <span className="source-tag">{question.source_tag}</span> : null}
+                        <b>{copy.title}</b>
+                        {copy.detail ? <span className="problem-description">{copy.detail}</span> : null}
+                      </div>
                     </div>
                     <div className="tag-list" role="cell" aria-label="Topics">
                       {question.topics.length ? (
-                        question.topics.slice(0, 4).map((topic) => <span key={topic}>{topic}</span>)
+                        question.topics
+                          .flatMap((topic) => topic.split(","))
+                          .map((topic) => topic.trim())
+                          .filter(Boolean)
+                          .slice(0, 4)
+                          .map((topic, index) => <span key={`${question.id}-topic-${index}`}>{topic}</span>)
                       ) : (
                         <span className="general-tag">General</span>
                       )}
@@ -470,8 +494,9 @@ export default function Home() {
                         <span className="open-link disabled" aria-label="No problem link available">—</span>
                       )}
                     </div>
-                  </div>
-                ))
+                    </div>
+                  );
+                })
               ) : (
                 <div className="empty-state">
                   <div className="empty-icon" aria-hidden="true"><BookOpen size={20} /></div>
