@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { ANSWERS } from "@/lib/answers";
 import {
   getShortTitle,
   mapQuestion,
@@ -27,6 +28,9 @@ type NoticeTone = "info" | "error";
 
 const ALL_TOPICS = "All topics";
 const ALL_STATUS = "all";
+const ALL_MODULES = "all";
+const ALL_LEVELS = "all";
+const ALL_ANSWERS = "all";
 const PAGE_SIZE = 25;
 
 export default function Home() {
@@ -45,6 +49,9 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<Status | typeof ALL_STATUS>(ALL_STATUS);
   const [topicFilter, setTopicFilter] = useState(ALL_TOPICS);
+  const [moduleFilter, setModuleFilter] = useState(ALL_MODULES);
+  const [levelFilter, setLevelFilter] = useState(ALL_LEVELS);
+  const [answerFilter, setAnswerFilter] = useState(ALL_ANSWERS);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [recentlyUpdated, setRecentlyUpdated] = useState<string | null>(null);
   const updateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -115,16 +122,25 @@ export default function Home() {
       return (
         searchable.includes(needle) &&
         (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
-        (statusFilter === ALL_STATUS || q.status === statusFilter)
+        (statusFilter === ALL_STATUS || q.status === statusFilter) &&
+        (moduleFilter === ALL_MODULES ||
+          (moduleFilter === "ESE" ? (q.source_tag ?? "").startsWith("ESE") : (q.source_tag ?? "").startsWith(`M${moduleFilter}`))) &&
+        (levelFilter === ALL_LEVELS ||
+          (levelFilter === "ESE" ? (q.source_tag ?? "").startsWith("ESE") :
+            levelFilter === "Easy" ? (q.source_tag ?? "").includes("E") && !(q.source_tag ?? "").startsWith("ESE") :
+            (q.source_tag ?? "").includes("D"))) &&
+        (answerFilter === ALL_ANSWERS ||
+          (answerFilter === "with" ? Boolean(q.source_tag && ANSWERS[q.source_tag]) : !q.source_tag || !ANSWERS[q.source_tag]))
       );
     });
-  }, [questions, query, topicFilter, statusFilter]);
+  }, [questions, query, topicFilter, statusFilter, moduleFilter, levelFilter, answerFilter]);
 
   // Reset pagination whenever filters change
-  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter]);
+  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, moduleFilter, levelFilter, answerFilter]);
 
   const shown = filtered.slice(0, visible);
-  const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS;
+  const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS ||
+    moduleFilter !== ALL_MODULES || levelFilter !== ALL_LEVELS || answerFilter !== ALL_ANSWERS;
 
   const solved = questions.filter((q) => q.status === "solved").length;
   const attempted = questions.filter((q) => q.status === "attempted").length;
@@ -147,6 +163,9 @@ export default function Home() {
     setQuery("");
     setTopicFilter(ALL_TOPICS);
     setStatusFilter(ALL_STATUS);
+    setModuleFilter(ALL_MODULES);
+    setLevelFilter(ALL_LEVELS);
+    setAnswerFilter(ALL_ANSWERS);
   }
 
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
@@ -366,6 +385,33 @@ export default function Home() {
                   placeholder="Search questions or topics…"
                 />
               </label>
+              <label className="select-wrap">
+                <span className="filter-label">Module</span>
+                <select aria-label="Filter by module" value={moduleFilter} onChange={(e) => setModuleFilter(e.target.value)}>
+                  <option value={ALL_MODULES}>All modules</option>
+                  <option value="2">Module 2</option>
+                  <option value="3">Module 3</option>
+                  <option value="4">Module 4</option>
+                  <option value="ESE">ESE</option>
+                </select>
+              </label>
+              <label className="select-wrap">
+                <span className="filter-label">Level</span>
+                <select aria-label="Filter by question level" value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)}>
+                  <option value={ALL_LEVELS}>All levels</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Developed">Developed</option>
+                  <option value="ESE">ESE</option>
+                </select>
+              </label>
+              <label className="select-wrap">
+                <span className="filter-label">Answer</span>
+                <select aria-label="Filter by answer availability" value={answerFilter} onChange={(e) => setAnswerFilter(e.target.value)}>
+                  <option value={ALL_ANSWERS}>All answers</option>
+                  <option value="with">With code</option>
+                  <option value="without">Without code</option>
+                </select>
+              </label>
               {session && (
                 <label className="select-wrap">
                   <span className="filter-label">Status</span>
@@ -374,7 +420,7 @@ export default function Home() {
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value as Status | typeof ALL_STATUS)}
                   >
-                    <option value={ALL_STATUS}>All questions</option>
+                    <option value={ALL_STATUS}>All progress</option>
                     <option value="solved">{STATUS_LABEL.solved}</option>
                     <option value="attempted">{STATUS_LABEL.attempted}</option>
                     <option value="unsolved">{STATUS_LABEL.unsolved}</option>
@@ -509,7 +555,7 @@ export default function Home() {
                   <b>{hasFilters ? "No matching questions" : "The question bank is empty"}</b>
                   <span>
                     {hasFilters
-                      ? "Try another title, topic or status filter."
+                      ? "Try changing your search, module, level, topic or other filters."
                       : "Questions will appear here when the workspace administrator adds them."}
                   </span>
                   {hasFilters && (
