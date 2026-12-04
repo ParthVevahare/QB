@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import type { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { ANSWERS } from "@/lib/answers";
+import { PasswordField } from "@/components/password-field";
 import {
   getShortTitle,
   getReadableSourceTag,
@@ -37,7 +38,7 @@ const PAGE_SIZE = 25;
 export default function Home() {
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [authMode, setAuthMode] = useState<"login" | "signup">("login");
+  const [authMode, setAuthMode] = useState<"login" | "signup" | "reset">("login");
   const [showAuth, setShowAuth] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -216,6 +217,20 @@ export default function Home() {
     if (!supabase) return;
     setAuthError("");
     setAuthLoading(true);
+    if (authMode === "reset") {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+      if (error) {
+        setAuthError(error.message);
+      } else {
+        setShowAuth(false);
+        notify("Password reset link sent. Check your email.");
+      }
+      setAuthLoading(false);
+      return;
+    }
+
     const result =
       authMode === "signup"
         ? await supabase.auth.signUp({ email, password })
@@ -659,15 +674,19 @@ export default function Home() {
           >
             <div className="modal-heading">
               <div>
-                <p className="modal-context">Optional account</p>
-                <h2 id="auth-title">{authMode === "login" ? "Welcome back." : "Create your account."}</h2>
+                <p className="modal-context">{authMode === "reset" ? "Password recovery" : "Optional account"}</p>
+                <h2 id="auth-title">
+                  {authMode === "login" ? "Welcome back." : authMode === "signup" ? "Create your account." : "Reset your password."}
+                </h2>
               </div>
               <button className="icon-btn modal-close" onClick={() => setShowAuth(false)} aria-label="Close">
                 <X size={19} />
               </button>
             </div>
             <p className="muted auth-modal-copy">
-              Browse QB without signing in. An account lets you save your own progress.
+              {authMode === "reset"
+                ? "Enter the email address on your account and we’ll send you a reset link."
+                : "Browse QB without signing in. An account lets you save your own progress."}
             </p>
             <form onSubmit={handleAuth} className="auth-form">
               <label>
@@ -681,26 +700,45 @@ export default function Home() {
                   required
                 />
               </label>
-              <label>
-                Password
-                <input
-                  type="password"
+              {authMode !== "reset" && (
+                <PasswordField
+                  key={authMode}
+                  id="auth-password"
+                  label="Password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={setPassword}
                   placeholder="At least 6 characters"
                   minLength={6}
                   autoComplete={authMode === "login" ? "current-password" : "new-password"}
-                  required
                 />
-              </label>
+              )}
+              {authMode === "login" && (
+                <button
+                  type="button"
+                  className="auth-inline-link"
+                  onClick={() => {
+                    setAuthMode("reset");
+                    setPassword("");
+                    setAuthError("");
+                  }}
+                >
+                  Forgot password?
+                </button>
+              )}
               {authError && <p className="error-text" role="alert">{authError}</p>}
               <button className="primary-btn full-btn" disabled={authLoading}>
-                {authLoading ? "Please wait…" : authMode === "login" ? "Sign in" : "Create account"}
+                {authLoading
+                  ? "Please wait…"
+                  : authMode === "reset"
+                    ? "Send reset link"
+                    : authMode === "login"
+                      ? "Sign in"
+                      : "Create account"}
                 <ArrowUpRight size={17} />
               </button>
             </form>
             <p className="auth-switch">
-              {authMode === "login" ? "New to QB?" : "Already have an account?"}{" "}
+              {authMode === "login" ? "New to QB?" : authMode === "signup" ? "Already have an account?" : "Remembered it?"}{" "}
               <button
                 type="button"
                 onClick={() => {

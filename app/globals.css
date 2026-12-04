@@ -273,6 +273,19 @@ a { color: inherit; }
 .auth-form label { display: grid; gap: 6px; color: #31435d; font-size: 12px; font-weight: 600; }
 .auth-form input { height: 40px; padding: 0 11px; color: var(--ink); background: #fff; border: 1px solid var(--line-strong); border-radius: 5px; outline: none; font-size: 13px; }
 .auth-form input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px #2458c61c; }
+.password-field-group { display: grid; gap: 6px; }
+.password-input-wrap { position: relative; }
+.password-input-wrap .password-input { width: 100%; padding-right: 44px; }
+.password-visibility-toggle {
+  position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  display: grid; place-items: center; width: 29px; height: 29px; padding: 0;
+  color: var(--muted); background: transparent; border: 0; border-radius: 5px;
+  transition: color .15s ease, background-color .15s ease;
+}
+.password-visibility-toggle:hover { color: var(--blue-deep); background: var(--blue-soft); }
+.password-visibility-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.auth-inline-link { justify-self: end; margin-top: -8px; padding: 2px 0; color: var(--blue-deep); background: transparent; border: 0; font-size: 11px; font-weight: 650; }
+.auth-inline-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .auth-switch { margin: 20px 0 0; color: #52627a; font-size: 12px; text-align: center; }
 .auth-switch button { color: var(--blue-deep); background: transparent; border: 0; font-weight: 650; }
 .error-text { margin: 0; color: #8f302a; font-size: 12px; }
@@ -287,6 +300,15 @@ a { color: inherit; }
 .auth-modal-copy { margin: 0 0 19px; color: #52627a; font-size: 13px; line-height: 1.55; }
 .modal-close { color: #40516b; }
 .full-btn { width: 100%; }
+.reset-screen { display: grid; place-items: center; min-height: 100vh; padding: 20px; background: var(--canvas); }
+.reset-card { width: min(460px, 100%); }
+.reset-card .brand-mark { margin-bottom: 18px; }
+.reset-card .modal-context { margin-top: 0; }
+.reset-card h1 { margin-bottom: 18px; }
+.reset-form { margin-top: 20px; }
+.reset-message { display: grid; justify-items: start; gap: 14px; margin-top: 14px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.reset-message p { margin: 0; }
+.reset-loading { min-height: 64px; flex-direction: row; justify-content: flex-start; }
 
 @media (max-width: 1040px) {
   .sidebar { width: 200px; }
