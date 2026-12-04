@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { mapQuestion, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ANSWERS } from "@/lib/answers";
+import { ArrowLeft, ArrowUpRight, Check, Copy } from "lucide-react";
 
 export default function QuestionPage() {
   const { id } = useParams<{ id: string }>();
@@ -15,6 +16,8 @@ export default function QuestionPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  const [showAnswer, setShowAnswer] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
@@ -50,12 +53,24 @@ export default function QuestionPage() {
       },
       { onConflict: "user_id,question_id" },
     );
-    if (error) {
-      setError(error.message);
-    } else {
+    if (error) setError(error.message);
+    else {
       setQuestion({ ...question, status: next });
       setSaved(true);
       setTimeout(() => setSaved(false), 1500);
+    }
+  }
+
+  const answer = question?.source_tag ? ANSWERS[question.source_tag] : undefined;
+
+  async function copyAnswer() {
+    if (!answer) return;
+    try {
+      await navigator.clipboard.writeText(answer);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setError("Could not copy automatically. Select the code and copy it.");
     }
   }
 
@@ -75,42 +90,70 @@ export default function QuestionPage() {
           <b>{error || "Something went wrong."}</b>
         </div>
       ) : (
-        <article className="detail-card">
-          <div className="detail-meta">
-            {question.source_tag && <span className="source-tag">{question.source_tag}</span>}
-            {question.topics.map((t) => (
-              <span key={t} className="general-tag">{t}</span>
-            ))}
-          </div>
+        <>
+          <article className="detail-card">
+            <div className="detail-meta">
+              {question.source_tag && <span className="source-tag">{question.source_tag}</span>}
+              {question.topics.map((t) => (
+                <span key={t} className="general-tag">{t}</span>
+              ))}
+            </div>
 
-          <h1 className="detail-statement">{question.title}</h1>
+            <h1 className="detail-statement">{question.title}</h1>
 
-          <div className="detail-actions">
-            {session ? (
-              <label className="status-control">
-                <span className="filter-label">Your status</span>
-                <select
-                  className={`status-select ${question.status}`}
-                  value={question.status}
-                  onChange={(e) => updateStatus(e.target.value as Status)}
-                >
-                  <option value="unsolved">{STATUS_LABEL.unsolved}</option>
-                  <option value="attempted">{STATUS_LABEL.attempted}</option>
-                  <option value="solved">{STATUS_LABEL.solved}</option>
-                </select>
-                {saved && <span className="saved-flag">Saved ✓</span>}
-              </label>
+            <div className="detail-actions">
+              {session ? (
+                <label className="status-control">
+                  <span className="filter-label">Your status</span>
+                  <select
+                    className={`status-select ${question.status}`}
+                    value={question.status}
+                    onChange={(e) => updateStatus(e.target.value as Status)}
+                  >
+                    <option value="unsolved">{STATUS_LABEL.unsolved}</option>
+                    <option value="attempted">{STATUS_LABEL.attempted}</option>
+                    <option value="solved">{STATUS_LABEL.solved}</option>
+                  </select>
+                  {saved && <span className="saved-flag">Saved ✓</span>}
+                </label>
+              ) : (
+                <Link href="/" className="text-action">Sign in on the dashboard to track progress</Link>
+              )}
+
+              {question.url && (
+                <a className="primary-btn" href={question.url} target="_blank" rel="noreferrer">
+                  Open original link <ArrowUpRight size={16} />
+                </a>
+              )}
+            </div>
+          </article>
+
+          <section className="answer-card" aria-labelledby="answer-heading">
+            <div className="answer-heading-row">
+              <div>
+                <p className="answer-eyebrow">SPM SOLUTION</p>
+                <h2 id="answer-heading">Answer code</h2>
+                <p className="answer-description">A beginner-friendly C solution using a standard main function.</p>
+              </div>
+              {answer && (
+                <button className="copy-code-btn" onClick={copyAnswer}>
+                  {copied ? <Check size={15} /> : <Copy size={15} />}
+                  {copied ? "Copied" : "Copy code"}
+                </button>
+              )}
+            </div>
+            {answer ? (
+              <>
+                <button className="show-answer-btn" onClick={() => setShowAnswer((value) => !value)}>
+                  {showAnswer ? "Hide answer" : "Show answer"}
+                </button>
+                {showAnswer && <pre className="answer-code"><code>{answer}</code></pre>}
+              </>
             ) : (
-              <Link href="/" className="text-action">Sign in on the dashboard to track progress</Link>
+              <p className="answer-unavailable">The answer for this question has not been added yet.</p>
             )}
-
-            {question.url && (
-              <a className="primary-btn" href={question.url} target="_blank" rel="noreferrer">
-                Open original link <ArrowUpRight size={16} />
-              </a>
-            )}
-          </div>
-        </article>
+          </section>
+        </>
       )}
     </main>
   );
