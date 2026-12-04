@@ -11,6 +11,16 @@ export type Question = {
   status: Status;
 };
 
+/** Convert compact module source IDs into readable labels for display. */
+export function getReadableSourceTag(sourceTag: string): string {
+  const match = sourceTag.match(/^M(\d+)(E|D)-(\d+)$/i);
+  if (!match) return sourceTag;
+
+  const [, moduleNumber, levelCode, questionNumber] = match;
+  const level = levelCode.toUpperCase() === "E" ? "Easy" : "Developed";
+  return `Module ${moduleNumber} – ${level} – Question ${questionNumber}`;
+}
+
 export const STATUS_LABEL: Record<Status, string> = {
   unsolved: "Not started",
   attempted: "In progress",
