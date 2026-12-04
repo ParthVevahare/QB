@@ -204,6 +204,8 @@ a { color: inherit; }
   color: #52627a; background: #fff; border: 1px solid var(--line-strong); border-radius: 5px;
 }
 .select-wrap select { min-width: 91px; max-width: 150px; color: #293a54; background: transparent; border: 0; outline: 0; font-size: 12px; }
+.sort-select-wrap select { min-width: 112px; max-width: 150px; }
+.filter-label { white-space: nowrap; }
 .select-wrap option, .status-select option { color: var(--ink); background: #fff; }
 .filter-label { color: #52627a; font-size: 11px; }
 

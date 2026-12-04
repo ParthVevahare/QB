@@ -8,6 +8,7 @@ import { ANSWERS } from "@/lib/answers";
 import {
   getShortTitle,
   getReadableSourceTag,
+  getQuestionSection,
   mapQuestion,
   STATUS_LABEL,
   type Question,
@@ -139,7 +140,7 @@ export default function Home() {
         (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
         (statusFilter === ALL_STATUS || q.status === statusFilter) &&
         (moduleFilter === ALL_MODULES ||
-          String(q.module ?? "") === moduleFilter) &&
+          String(getQuestionSection(q) ?? "") === moduleFilter) &&
         (levelFilter === ALL_LEVELS ||
           (levelFilter === "ESE" ? (q.source_tag ?? "").startsWith("ESE") :
             levelFilter === "Easy" ? (q.source_tag ?? "").includes("E") && !(q.source_tag ?? "").startsWith("ESE") :
@@ -158,7 +159,8 @@ export default function Home() {
       };
     };
     return [...filtered].sort((a, b) => {
-      const sectionDifference = (a.module ?? Number.MAX_SAFE_INTEGER) - (b.module ?? Number.MAX_SAFE_INTEGER);
+      const sectionDifference = (getQuestionSection(a) ?? Number.MAX_SAFE_INTEGER) -
+        (getQuestionSection(b) ?? Number.MAX_SAFE_INTEGER);
       if (sectionDifference) return sectionDifference;
       const orderA = questionOrder(a.source_tag);
       const orderB = questionOrder(b.source_tag);
@@ -463,15 +465,15 @@ export default function Home() {
                   <option value="ESE">ESE</option>
                 </select>
               </label>
-              <label className="select-wrap">
-                <span className="filter-label">Sort</span>
+              <label className="select-wrap sort-select-wrap">
+                <span className="filter-label">Sort by</span>
                 <select
                   aria-label="Sort questions"
                   value={sortOrder}
                   onChange={(e) => setSortOrder(e.target.value as "recent" | "section")}
                 >
                   <option value="recent">Recently added</option>
-                  <option value="section">By section</option>
+                  <option value="section">Section order</option>
                 </select>
               </label>
               {session && (

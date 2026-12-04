@@ -51,6 +51,13 @@ export function mapQuestion(row: any): Question {
   };
 }
 
+/** Returns a question's section/module number, using its source tag if metadata is missing. */
+export function getQuestionSection(question: Pick<Question, "module" | "source_tag">): number | null {
+  if (question.module != null && Number.isFinite(question.module)) return question.module;
+  const match = question.source_tag?.match(/^M(\d+)(?:[A-Z]+-\d+)?$/i);
+  return match ? Number(match[1]) : null;
+}
+
 /** Short heading for lists. The full statement stays on the detail page. */
 export function getShortTitle(statement: string): string {
   const normalized = statement.trim().replace(/\s+/g, " ");
