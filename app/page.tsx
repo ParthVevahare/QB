@@ -127,7 +127,7 @@ export default function Home() {
         (levelFilter === ALL_LEVELS ||
           (levelFilter === "ESE" ? (q.source_tag ?? "").startsWith("ESE") :
             levelFilter === "Easy" ? (q.source_tag ?? "").includes("E") && !(q.source_tag ?? "").startsWith("ESE") :
-            (q.source_tag ?? "").includes("D"))) &&
+            (q.source_tag ?? "").includes("D")))
       );
     });
   }, [questions, query, topicFilter, statusFilter, moduleFilter, levelFilter]);
