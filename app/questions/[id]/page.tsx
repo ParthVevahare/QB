@@ -7,12 +7,13 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { mapQuestion, getReadableSourceTag, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
 import { ANSWERS } from "@/lib/answers";
-import { ArrowLeft, ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, Copy } from "lucide-react";
 
 export default function QuestionPage() {
   const { id } = useParams<{ id: string }>();
   const [session, setSession] = useState<Session | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
+  const [questionIds, setQuestionIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
@@ -29,6 +30,11 @@ export default function QuestionPage() {
   useEffect(() => {
     if (!supabase || !id) return;
     setLoading(true);
+    setError("");
+    setQuestion(null);
+    setShowAnswer(false);
+    setCopied(false);
+    setSaved(false);
     supabase
       .from("questions")
       .select("id,title,source_tag,topics,url,user_progress(status)")
@@ -41,6 +47,15 @@ export default function QuestionPage() {
         setLoading(false);
       });
   }, [id, session]);
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase
+      .from("questions")
+      .select("id")
+      .order("created_at", { ascending: false })
+      .then(({ data }) => setQuestionIds((data ?? []).map((item) => item.id)));
+  }, []);
 
   async function updateStatus(next: Status) {
     if (!supabase || !session || !question) return;
@@ -62,6 +77,9 @@ export default function QuestionPage() {
   }
 
   const answer = question?.source_tag ? ANSWERS[question.source_tag] : undefined;
+  const questionIndex = questionIds.indexOf(id);
+  const previousQuestionId = questionIndex > 0 ? questionIds[questionIndex - 1] : null;
+  const nextQuestionId = questionIndex >= 0 ? questionIds[questionIndex + 1] ?? null : null;
 
   async function copyAnswer() {
     if (!answer) return;
@@ -76,9 +94,36 @@ export default function QuestionPage() {
 
   return (
     <main className="detail-page">
-      <Link href="/" className="back-link">
-        <ArrowLeft size={16} /> Back to questions
-      </Link>
+      <div className="detail-toolbar">
+        <Link href="/" className="back-link">
+          <ArrowLeft size={16} /> Back to questions
+        </Link>
+        {questionIndex >= 0 && questionIds.length > 1 && (
+          <nav className="question-nav" aria-label="Move between questions">
+            {previousQuestionId ? (
+              <Link className="question-step" href={`/questions/${previousQuestionId}`}>
+                <ChevronLeft size={15} /> Previous
+              </Link>
+            ) : (
+              <span className="question-step disabled" aria-disabled="true">
+                <ChevronLeft size={15} /> Previous
+              </span>
+            )}
+            <span className="question-position" aria-live="polite">
+              {questionIndex + 1} of {questionIds.length}
+            </span>
+            {nextQuestionId ? (
+              <Link className="question-step" href={`/questions/${nextQuestionId}`}>
+                Next <ChevronRight size={15} />
+              </Link>
+            ) : (
+              <span className="question-step disabled" aria-disabled="true">
+                Next <ChevronRight size={15} />
+              </span>
+            )}
+          </nav>
+        )}
+      </div>
 
       {loading ? (
         <div className="empty-state loading-state" role="status">
@@ -130,12 +175,8 @@ export default function QuestionPage() {
 
           <section className="answer-card" aria-labelledby="answer-heading">
             <div className="answer-heading-row">
-              <div>
-                <p className="answer-eyebrow">SPM SOLUTION</p>
-                <h2 id="answer-heading">Answer code</h2>
-                <p className="answer-description">A beginner-friendly C solution using a standard main function.</p>
-              </div>
-              {answer && (
+              <h2 id="answer-heading">Solution</h2>
+              {answer && showAnswer && (
                 <button className="copy-code-btn" onClick={copyAnswer}>
                   {copied ? <Check size={15} /> : <Copy size={15} />}
                   {copied ? "Copied" : "Copy code"}
