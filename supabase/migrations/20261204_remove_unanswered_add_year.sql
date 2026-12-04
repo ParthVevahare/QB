@@ -1,5 +1,5 @@
--- QB cleanup and year-filter migration
--- Removes the 24 listed imported questions that do not have answer code.
+-- QB cleanup migration
+-- Removes the 24 imported questions that do not have answer code.
 -- Progress rows are removed automatically by the existing ON DELETE CASCADE FK.
 delete from public.questions
 where lower(title) in (
@@ -29,9 +29,3 @@ where lower(title) in (
   'binary search'
 );
 
--- Stores the original publication/contest year for the Year filter.
-alter table public.questions
-  add column if not exists year integer;
-
-create index if not exists questions_year_idx on public.questions(year)
-where year is not null;
