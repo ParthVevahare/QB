@@ -143,9 +143,9 @@ export default function Home() {
         (moduleFilter === ALL_MODULES ||
           String(getQuestionSection(q) ?? "") === moduleFilter) &&
         (levelFilter === ALL_LEVELS ||
-          (levelFilter === "ESE" ? (q.source_tag ?? "").startsWith("ESE") :
-            levelFilter === "Easy" ? (q.source_tag ?? "").includes("E") && !(q.source_tag ?? "").startsWith("ESE") :
-            (q.source_tag ?? "").includes("D")))
+          (levelFilter === "Easy"
+            ? (q.source_tag ?? "").includes("E") && !(q.source_tag ?? "").startsWith("ESE")
+            : (q.source_tag ?? "").includes("D") || (q.source_tag ?? "").startsWith("ESE")))
       );
     });
   }, [questions, query, topicFilter, statusFilter, moduleFilter, levelFilter]);
@@ -477,7 +477,6 @@ export default function Home() {
                   <option value={ALL_LEVELS}>All levels</option>
                   <option value="Easy">Easy</option>
                   <option value="Developed">Developed</option>
-                  <option value="ESE">ESE</option>
                 </select>
               </label>
               <label className="select-wrap sort-select-wrap">
