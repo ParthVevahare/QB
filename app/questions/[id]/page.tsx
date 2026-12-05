@@ -62,7 +62,7 @@ export default function QuestionPage() {
     let cancelled = false;
     supabase
       .from("questions")
-      .select("id,title,source_tag,module,year,topics,url,user_progress(status)")
+      .select("id,title,source_tag,module,topics,url,user_progress(status)")
       .order("created_at", { ascending: false })
       .then(({ data, error }) => {
         if (cancelled) return;
@@ -196,6 +196,7 @@ export default function QuestionPage() {
                     <span
                       className={`question-index-status ${item.status}`}
                       title={STATUS_LABEL[item.status]}
+                      role="img"
                       aria-label={STATUS_LABEL[item.status]}
                     />
                   )}
@@ -244,7 +245,7 @@ export default function QuestionPage() {
                         <option value="attempted">{STATUS_LABEL.attempted}</option>
                         <option value="solved">{STATUS_LABEL.solved}</option>
                       </select>
-                      {saved && <span className="saved-flag">Saved ✓</span>}
+                      {saved && <span className="saved-flag" role="status" aria-live="polite">Saved</span>}
                     </label>
                   ) : (
                     <Link href="/" className="text-action">Sign in on the dashboard to track progress</Link>

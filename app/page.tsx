@@ -47,6 +47,7 @@ export default function Home() {
   const [notice, setNotice] = useState("");
   const [noticeTone, setNoticeTone] = useState<NoticeTone>("info");
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<Status | typeof ALL_STATUS>(ALL_STATUS);
@@ -58,6 +59,8 @@ export default function Home() {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [recentlyUpdated, setRecentlyUpdated] = useState<string | null>(null);
   const updateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const authDialogRef = useRef<HTMLElement | null>(null);
+  const authTriggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     let preferredTheme: "light" | "dark" = "light";
@@ -99,9 +102,51 @@ export default function Home() {
   // Close auth modal with Escape
   useEffect(() => {
     if (!showAuth) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setShowAuth(false);
+    const dialog = authDialogRef.current;
+    const previousFocus = authTriggerRef.current;
+    const previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const getFocusable = () => Array.from(
+      dialog?.querySelectorAll<HTMLElement>(
+        'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+      ) ?? [],
+    ).filter((element) => element.getClientRects().length > 0);
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setShowAuth(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusable = getFocusable();
+      if (!focusable.length) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.requestAnimationFrame(() => dialog?.querySelector<HTMLInputElement>('input[type="email"]')?.focus());
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousBodyOverflow;
+      window.requestAnimationFrame(() => {
+        if (previousFocus?.isConnected) previousFocus.focus();
+      });
+    };
   }, [showAuth]);
 
   const loadQuestions = useCallback(async () => {
@@ -113,10 +158,13 @@ export default function Home() {
       .order("created_at", { ascending: false });
 
     if (error) {
-      setNotice(error.message);
+      setLoadFailed(true);
+      setNotice("Questions couldn’t be loaded. Check your connection and try again.");
       setNoticeTone("error");
     } else {
       setQuestions((data ?? []).map(mapQuestion));
+      setLoadFailed(false);
+      setNotice("");
     }
     setLoading(false);
   }, []);
@@ -188,6 +236,8 @@ export default function Home() {
   }
 
   function openAuth(mode: "login" | "signup" = "login") {
+    const activeElement = document.activeElement;
+    authTriggerRef.current = activeElement instanceof HTMLElement ? activeElement : null;
     setAuthMode(mode);
     setAuthError("");
     setShowAuth(true);
@@ -536,10 +586,10 @@ export default function Home() {
 
             <div className="table-wrap" role="table" aria-label="Programming questions">
               <div className="table-head" role="row">
-                <span>Question</span>
-                <span>Topics</span>
-                <span>Your status</span>
-                <span className="open-heading">Link</span>
+                <span role="columnheader">Question</span>
+                <span role="columnheader">Topics</span>
+                <span role="columnheader">Your status</span>
+                <span className="open-heading" role="columnheader">Link</span>
               </div>
 
               {loading ? (
@@ -630,13 +680,23 @@ export default function Home() {
               ) : (
                 <div className="empty-state">
                   <div className="empty-icon" aria-hidden="true"><BookOpen size={20} /></div>
-                  <b>{hasFilters ? "No matching questions" : "The question bank is empty"}</b>
+                  <b>
+                    {loadFailed
+                      ? "Couldn’t load questions"
+                      : hasFilters
+                        ? "No matching questions"
+                        : "The question bank is empty"}
+                  </b>
                   <span>
-                    {hasFilters
-                      ? "Try changing your search, module, level, topic or other filters."
-                      : "Questions will appear here when the workspace administrator adds them."}
+                    {loadFailed
+                      ? "Check your connection, then try again."
+                      : hasFilters
+                        ? "Try changing your search, module, level, topic or other filters."
+                        : "Questions will appear here when the workspace administrator adds them."}
                   </span>
-                  {hasFilters && (
+                  {loadFailed ? (
+                    <button className="secondary-btn" onClick={loadQuestions}>Try again</button>
+                  ) : hasFilters && (
                     <button className="secondary-btn" onClick={clearFilters}>Clear filters</button>
                   )}
                 </div>
@@ -666,9 +726,11 @@ export default function Home() {
         <div className="modal-backdrop" onClick={() => setShowAuth(false)}>
           <section
             className="modal-card auth-modal"
+            ref={authDialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="auth-title"
+            tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="modal-heading">
