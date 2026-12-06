@@ -7,6 +7,7 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { mapQuestion, getReadableSourceTag, getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
 import { ANSWERS } from "@/lib/answers";
+import { EXAMPLES } from "@/lib/examples";
 import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, Copy, Search } from "lucide-react";
 
 export default function QuestionPage() {
@@ -41,7 +42,7 @@ export default function QuestionPage() {
     setSaved(false);
     supabase
       .from("questions")
-      .select("id,title,source_tag,topics,url,user_progress(status)")
+      .select("id,title,source_tag,ese_marks,topics,url,user_progress(status)")
       .eq("id", id)
       .maybeSingle()
       .then(({ data, error }) => {
@@ -62,7 +63,7 @@ export default function QuestionPage() {
     let cancelled = false;
     supabase
       .from("questions")
-      .select("id,title,source_tag,module,topics,url,user_progress(status)")
+      .select("id,title,source_tag,module,ese_marks,topics,url,user_progress(status)")
       .order("created_at", { ascending: false })
       .then(({ data, error }) => {
         if (cancelled) return;
@@ -95,6 +96,7 @@ export default function QuestionPage() {
   }
 
   const answer = question?.source_tag ? ANSWERS[question.source_tag] : undefined;
+  const examples = question?.source_tag ? EXAMPLES[question.source_tag] ?? [] : [];
   const questionIndex = questionList.findIndex((item) => item.id === id);
   const previousQuestionId = questionIndex > 0 ? questionList[questionIndex - 1].id : null;
   const nextQuestionId = questionIndex >= 0 ? questionList[questionIndex + 1]?.id ?? null : null;
@@ -228,6 +230,7 @@ export default function QuestionPage() {
                   {question.topics.map((topic) => (
                     <span key={topic} className="general-tag">{topic}</span>
                   ))}
+                  {question.ese_marks && <span className="general-tag">{question.ese_marks} marks</span>}
                 </div>
 
                 <h1 className="detail-statement">{question.title}</h1>
@@ -258,6 +261,35 @@ export default function QuestionPage() {
                   )}
                 </div>
               </article>
+
+              {examples.length > 0 && (
+                <section className="sample-card" aria-labelledby="sample-heading">
+                  <div className="sample-heading-row">
+                    <div>
+                      <p className="sample-kicker">Try the program</p>
+                      <h2 id="sample-heading">Sample input and output</h2>
+                    </div>
+                    <span className="sample-count">{examples.length} examples</span>
+                  </div>
+                  <div className="sample-grid">
+                    {examples.map((example, index) => (
+                      <article className="sample-case" key={`${question.id}-sample-${index}`}>
+                        <h3>Example {index + 1}</h3>
+                        <div className="sample-io">
+                          <div>
+                            <span>Input</span>
+                            <pre><code>{example.input || "(no input)"}</code></pre>
+                          </div>
+                          <div>
+                            <span>Output</span>
+                            <pre><code>{example.output || "(no output)"}</code></pre>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               <section className="answer-card" aria-labelledby="answer-heading">
                 <div className="answer-heading-row">

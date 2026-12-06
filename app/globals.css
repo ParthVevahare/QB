@@ -209,6 +209,9 @@ a { color: inherit; }
 .filter-label { white-space: nowrap; }
 .select-wrap option, .status-select option { color: var(--ink); background: #fff; }
 .filter-label { color: #52627a; font-size: 11px; }
+.ese-filter-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 12px; color: #52627a; background: #fff; border: 1px solid var(--line-strong); border-radius: 5px; font-size: 12px; cursor: pointer; transition: color .15s, background-color .15s, border-color .15s; }
+.ese-filter-btn:hover { border-color: var(--blue); }
+.ese-filter-btn.active { color: var(--blue-deep); background: var(--blue-soft); border-color: var(--blue); }
 
 .table-wrap { width: 100%; overflow-x: auto; }
 .table-head, .question-row {
@@ -348,6 +351,7 @@ a { color: inherit; }
   .search-box { grid-column: 1 / -1; flex-basis: auto; max-width: none; height: 42px; }
   .select-wrap { width: 100%; min-width: 0; height: 42px; margin: 0; justify-content: space-between; gap: 6px; }
   .select-wrap select { min-width: 0; max-width: 100%; flex: 1; }
+  .ese-filter-btn { width: 100%; height: 42px; }
   .sort-select-wrap { grid-column: 1 / -1; }
   .topic-bar { gap: 6px; padding: 4px 13px 13px; }
   .topic-chip { min-height: 38px; padding: 0 9px; font-size: 10px; }
@@ -520,6 +524,19 @@ a { color: inherit; }
 .question-index-status.solved { background: var(--green); }
 .question-index-status.attempted { background: var(--blue); }
 .question-index-empty { margin: 0; padding: 14px 12px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.sample-card { margin-top: 12px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.sample-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 17px; border-bottom: 1px solid var(--line); }
+.sample-heading-row h2 { margin: 2px 0 0; color: var(--ink); font-size: 14px; font-weight: 650; }
+.sample-kicker { margin: 0; color: var(--muted); font: 10px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.sample-count { padding: 5px 8px; color: var(--muted); background: var(--surface-subtle); border-radius: 5px; font: 10px var(--mono); white-space: nowrap; }
+.sample-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px; }
+.sample-case { min-width: 0; overflow: hidden; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 6px; }
+.sample-case h3 { margin: 0; padding: 10px 12px; color: var(--ink); border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 600; }
+.sample-io { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sample-io > div { min-width: 0; padding: 10px 12px; }
+.sample-io > div + div { border-left: 1px solid var(--line); }
+.sample-io > div > span { display: block; margin-bottom: 7px; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
+.sample-io pre { min-height: 34px; margin: 0; overflow-x: auto; color: var(--ink); font: 10px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .detail-card {
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -535,6 +552,9 @@ a { color: inherit; }
 .saved-flag { font-size: 13px; color: #16a34a; margin-left: 8px; }
 
 @media (max-width: 720px) {
+  .sample-grid { grid-template-columns: 1fr; }
+  .sample-io { grid-template-columns: 1fr; }
+  .sample-io > div + div { border-top: 1px solid var(--line); border-left: 0; }
   .detail-page { padding: 20px 14px 40px; }
   .detail-toolbar { align-items: flex-start; flex-direction: column; gap: 12px; }
   .question-nav { width: 100%; justify-content: space-between; }
@@ -631,6 +651,8 @@ a { color: inherit; }
 :root[data-theme="dark"] .avatar { color: #d8e5ff; background: #263954; }
 :root[data-theme="dark"] .icon-btn,
 :root[data-theme="dark"] .theme-toggle { color: #b4c1d2; background: var(--surface); border-color: var(--line-strong); }
+:root[data-theme="dark"] .ese-filter-btn { color: var(--ink); background: var(--surface); border-color: var(--line-strong); }
+:root[data-theme="dark"] .ese-filter-btn.active { color: #dce7ff; background: #22334d; border-color: #60728d; }
 :root[data-theme="dark"] .theme-toggle:hover { color: var(--blue-deep); background: #202b3b; border-color: #60728d; }
 :root[data-theme="dark"] .secondary-btn,
 :root[data-theme="dark"] .account-top,

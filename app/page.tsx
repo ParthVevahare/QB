@@ -21,6 +21,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Code2,
+  Filter,
   LogIn,
   LogOut,
   Search,
@@ -54,6 +55,7 @@ export default function Home() {
   const [topicFilter, setTopicFilter] = useState(ALL_TOPICS);
   const [moduleFilter, setModuleFilter] = useState(ALL_MODULES);
   const [levelFilter, setLevelFilter] = useState(ALL_LEVELS);
+  const [eseOnly, setEseOnly] = useState(false);
   const [sortOrder, setSortOrder] = useState<"recent" | "section">("recent");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -154,7 +156,7 @@ export default function Home() {
     setLoading(true);
     const { data, error } = await supabase
       .from("questions")
-      .select("id,title,source_tag,module,topics,url,user_progress(status)")
+      .select("id,title,source_tag,module,ese_marks,topics,url,user_progress(status)")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -190,13 +192,14 @@ export default function Home() {
         (statusFilter === ALL_STATUS || q.status === statusFilter) &&
         (moduleFilter === ALL_MODULES ||
           String(getQuestionSection(q) ?? "") === moduleFilter) &&
+        (!eseOnly || (q.source_tag ?? "").startsWith("ESE")) &&
         (levelFilter === ALL_LEVELS ||
           (levelFilter === "Easy"
-            ? (q.source_tag ?? "").includes("E") && !(q.source_tag ?? "").startsWith("ESE")
-            : (q.source_tag ?? "").includes("D") || (q.source_tag ?? "").startsWith("ESE")))
+            ? /^M\d+E-/i.test(q.source_tag ?? "")
+            : /^M\d+D-/i.test(q.source_tag ?? "")))
       );
     });
-  }, [questions, query, topicFilter, statusFilter, moduleFilter, levelFilter]);
+  }, [questions, query, topicFilter, statusFilter, moduleFilter, eseOnly, levelFilter]);
 
   const sorted = useMemo(() => {
     if (sortOrder !== "section") return filtered;
@@ -218,11 +221,11 @@ export default function Home() {
   }, [filtered, sortOrder]);
 
   // Reset pagination whenever filters change
-  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, moduleFilter, levelFilter, sortOrder]);
+  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, moduleFilter, eseOnly, levelFilter, sortOrder]);
 
   const shown = sorted.slice(0, visible);
   const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS ||
-    moduleFilter !== ALL_MODULES || levelFilter !== ALL_LEVELS;
+    moduleFilter !== ALL_MODULES || eseOnly || levelFilter !== ALL_LEVELS;
 
   const solved = questions.filter((q) => q.status === "solved").length;
   const attempted = questions.filter((q) => q.status === "attempted").length;
@@ -248,6 +251,7 @@ export default function Home() {
     setTopicFilter(ALL_TOPICS);
     setStatusFilter(ALL_STATUS);
     setModuleFilter(ALL_MODULES);
+    setEseOnly(false);
     setLevelFilter(ALL_LEVELS);
   }
 
@@ -529,6 +533,15 @@ export default function Home() {
                   <option value="Developed">Developed</option>
                 </select>
               </label>
+              <button
+                type="button"
+                className={`ese-filter-btn${eseOnly ? " active" : ""}`}
+                aria-pressed={eseOnly}
+                onClick={() => setEseOnly((value) => !value)}
+              >
+                <Filter size={14} aria-hidden="true" />
+                ESE only
+              </button>
               <label className="select-wrap sort-select-wrap">
                 <span className="filter-label">Sort by</span>
                 <select

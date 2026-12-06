@@ -25,6 +25,8 @@ A dark, simple programming question bank with optional accounts for personal pro
 
 If you are upgrading the original QB deployment, run `supabase/schema.sql` first, then run `supabase/remove-placeholder-questions.sql` once to clear the old sample rows.
 
+To add the December 2025 SPM ESE questions (Sets P, R, and S), run `supabase/spm_ese_dec2025.sql` in the Supabase SQL Editor after the schema is set up. Their C solutions and supplied sample cases are included in the app under `lib/answers.ts` and `lib/examples.ts`.
+
 ## Supabase settings
 For optional email/password accounts, enable Email under Authentication > Providers. Add your deployed Vercel URL to Authentication > URL Configuration > Redirect URLs. Users can browse without an account; signing in is only needed to save personal progress.
 

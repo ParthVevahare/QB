@@ -6,6 +6,7 @@ export type Question = {
   source_tag: string | null;
   module: number | null;
   year: number | null;
+  ese_marks: string | null;
   topics: string[];
   url: string | null;
   status: Status;
@@ -45,6 +46,7 @@ export function mapQuestion(row: any): Question {
     source_tag: row.source_tag ?? null,
     module: row.module == null ? null : Number(row.module),
     year: row.year == null ? null : Number(row.year),
+    ese_marks: row.ese_marks == null ? null : String(row.ese_marks),
     topics: normalizeTopics(row.topics),
     url: row.url ?? null,
     status: row.user_progress?.[0]?.status ?? "unsolved",
