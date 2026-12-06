@@ -8,7 +8,7 @@ import { supabase } from "@/lib/supabase";
 import { mapQuestion, getReadableSourceTag, getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
 import { ANSWERS } from "@/lib/answers";
 import { EXAMPLES } from "@/lib/examples";
-import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, Copy, Search } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, Copy, Search, Star } from "lucide-react";
 
 export default function QuestionPage() {
   const { id } = useParams<{ id: string }>();
@@ -230,7 +230,11 @@ export default function QuestionPage() {
                   {question.topics.map((topic) => (
                     <span key={topic} className="general-tag">{topic}</span>
                   ))}
-                  {question.ese_marks && <span className="general-tag">{question.ese_marks} marks</span>}
+                  {question.ese_marks && (
+                    <span className="ese-marks-badge">
+                      <Star size={14} aria-hidden="true" />{question.ese_marks} marks
+                    </span>
+                  )}
                 </div>
 
                 <h1 className="detail-statement">{question.title}</h1>

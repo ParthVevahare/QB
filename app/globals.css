@@ -37,7 +37,7 @@
   --amber-soft: #fbf1d6;
   --red: #a63731;
   --updated-row: #fff1e2;
-  --sans: Geist, Arial, sans-serif;
+  --sans: 'Geist Mono', Consolas, monospace;
   --display: 'Neue Metana Next', 'Neue Metana', Geist, sans-serif;
   --mono: 'Geist Mono', Consolas, monospace;
 }
@@ -236,7 +236,9 @@ a { color: inherit; }
   color: var(--blue); background: #edf2fb; border: 1px solid #dbe5f6; border-radius: 5px;
 }
 .problem-title { display: grid; gap: 3px; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-.problem-title b { color: #192942; font-size: 13px; font-weight: 650; line-height: 1.35; }
+.problem-title b { color: #192942; font: 650 13px/1.35 var(--display); }
+.problem-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.problem-meta-row .source-tag { display: inline; margin: 0; }
 .problem-description { color: #52627a; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
 .source-tag { display: block; margin-bottom: 1px; color: #40516b; font: 10px var(--mono); }
 .tag-list { display: flex; flex-wrap: wrap; align-content: center; gap: 5px; min-width: 0; }
@@ -508,8 +510,17 @@ a { color: inherit; }
   padding: 28px;
 }
 .detail-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.ese-marks-badge {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 4px 10px;
+  color: #684306; background: linear-gradient(135deg, #fff8e7, #ffe7b0);
+  border: 1px solid #e8bd5c; border-radius: 999px; box-shadow: inset 0 1px #fff, 0 2px 5px #8a5b121a;
+  font: 750 11px/1 var(--mono); letter-spacing: .015em; white-space: nowrap;
+}
+.ese-marks-badge svg { color: #b97908; fill: #ffd36b; stroke-width: 1.8; }
+.ese-marks-badge-small { min-height: 20px; gap: 4px; padding: 3px 7px; font-size: 9px; }
+.ese-marks-badge-small svg { width: 12px; height: 12px; }
 .detail-statement {
-  font-size: 1.25rem; line-height: 1.6; font-weight: 600;
+  font: 600 1.25rem/1.6 var(--display);
   white-space: pre-wrap; margin: 0 0 28px;
 }
 .detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
@@ -666,13 +677,9 @@ a { color: inherit; }
 :root[data-theme="dark"] .loader { border-color: #344155; border-top-color: var(--blue); }
 :root[data-theme="dark"] .modal-backdrop { background: #070b12c9; }
 :root[data-theme="dark"] .modal-card { background: var(--surface); border-color: var(--line-strong); box-shadow: 0 22px 60px #0008; }
-:root[data-theme="dark"] .topic-chip { color: #c3cedc; background: #1b2431; border-color: #354255; }
-:root[data-theme="dark"] .topic-chip:hover { color: #dce7ff; background: #202e42; border-color: #506789; }
-:root[data-theme="dark"] .topic-chip.active { color: #fff; background: var(--action-blue); border-color: var(--action-blue); }
-:root[data-theme="dark"] .topic-chip.active:hover { background: var(--action-blue-hover); border-color: var(--action-blue-hover); }
-:root[data-theme="dark"] .topic-chip em { color: #c2ccda; background: #293545; }
-:root[data-theme="dark"] .topic-chip.active em { color: #fff; background: #ffffff2b; }
 :root[data-theme="dark"] .detail-meta .general-tag { color: #c3cedc; background: #222c3a; }
+:root[data-theme="dark"] .ese-marks-badge { color: #ffe5a3; background: linear-gradient(135deg, #43351b, #554018); border-color: #91702f; box-shadow: inset 0 1px #ffffff12; }
+:root[data-theme="dark"] .ese-marks-badge svg { color: #e2b34a; fill: #b7831e; }
 :root[data-theme="dark"] .saved-flag { color: #78d4a8; }
 :root[data-theme="dark"] .copy-code-btn { color: var(--ink); background: #202a38; border-color: var(--line-strong); }
 :root[data-theme="dark"] .copy-code-btn:hover { color: var(--blue-deep); border-color: #647b9f; }

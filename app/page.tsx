@@ -25,6 +25,7 @@ import {
   LogIn,
   LogOut,
   Search,
+  Star,
   X,
 } from "lucide-react";
 
@@ -609,7 +610,16 @@ export default function Home() {
                       <Link href={`/questions/${question.id}`} className="problem-link">
                         <div className="problem-mark" aria-hidden="true"><Code2 size={15} /></div>
                         <div className="problem-title">
-                          {question.source_tag ? <span className="source-tag">{getReadableSourceTag(question.source_tag)}</span> : null}
+                          {(question.source_tag || question.ese_marks) && (
+                            <div className="problem-meta-row">
+                              {question.source_tag && <span className="source-tag">{getReadableSourceTag(question.source_tag)}</span>}
+                              {question.ese_marks && (
+                                <span className="ese-marks-badge ese-marks-badge-small">
+                                  <Star size={12} aria-hidden="true" />{question.ese_marks} marks
+                                </span>
+                              )}
+                            </div>
+                          )}
                           <b className="title-clamp">{getShortTitle(question.title)}</b>
                         </div>
                         <ChevronRight size={16} className="row-chevron" aria-hidden="true" />
