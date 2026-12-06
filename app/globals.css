@@ -206,6 +206,8 @@ a { color: inherit; }
 }
 .select-wrap select { min-width: 91px; max-width: 150px; color: #293a54; background: transparent; border: 0; outline: 0; font-size: 12px; }
 .sort-select-wrap select { min-width: 112px; max-width: 150px; }
+.topic-select-wrap { flex: 0 1 300px; }
+.topic-select-wrap select { min-width: 150px; max-width: 230px; }
 .filter-label { white-space: nowrap; }
 .select-wrap option, .status-select option { color: var(--ink); background: #fff; }
 .filter-label { color: #52627a; font-size: 11px; }
@@ -353,8 +355,6 @@ a { color: inherit; }
   .select-wrap select { min-width: 0; max-width: 100%; flex: 1; }
   .ese-filter-btn { width: 100%; height: 42px; }
   .sort-select-wrap { grid-column: 1 / -1; }
-  .topic-bar { gap: 6px; padding: 4px 13px 13px; }
-  .topic-chip { min-height: 38px; padding: 0 9px; font-size: 10px; }
   .tag-btn { min-height: 28px; padding: 4px 7px; font-size: 9px; }
   .table-head { display: none; }
   .table-head, .question-row { min-width: 0; padding-right: 13px; padding-left: 13px; }
@@ -400,42 +400,6 @@ a { color: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   .question-row.updated { background: var(--updated-row); }
 }
-/* ---- Topic filter bar ---- */
-.topic-bar {
-  display: flex;
-  gap: 7px;
-  overflow-x: auto;
-  padding: 4px 20px 15px;
-  scrollbar-width: thin;
-  scrollbar-color: #b7c5d9 transparent;
-}
-.topic-chip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 32px;
-  padding: 0 10px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: #40516b;
-  font-size: 11px;
-  font-weight: 560;
-  white-space: nowrap;
-  box-shadow: 0 1px 1px #17243a08;
-  transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
-}
-.topic-chip:hover { color: var(--blue-deep); background: #f5f8fe; border-color: #afc1e2; }
-.topic-chip:active { transform: translateY(1px); }
-.topic-chip.active { color: #fff; background: var(--blue); border-color: var(--blue); box-shadow: 0 2px 5px #2458c626; }
-.topic-chip.active:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
-.topic-chip em {
-  display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px;
-  color: #52627a; background: #eef2f7; border-radius: 4px; font: 10px var(--mono); font-style: normal;
-}
-.topic-chip.active em { color: #fff; background: #ffffff2b; }
-
 /* ---- Title-only rows ---- */
 .problem-link {
   display: flex;

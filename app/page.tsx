@@ -533,6 +533,15 @@ export default function Home() {
                   <option value="Developed">Developed</option>
                 </select>
               </label>
+              <label className="select-wrap topic-select-wrap">
+                <span className="filter-label">Topic</span>
+                <select aria-label="Filter by topic" value={topicFilter} onChange={(e) => setTopicFilter(e.target.value)}>
+                  <option value={ALL_TOPICS}>All topics ({total})</option>
+                  {topics.map(([topic, count]) => (
+                    <option key={topic} value={topic}>{topic} ({count})</option>
+                  ))}
+                </select>
+              </label>
               <button
                 type="button"
                 className={`ese-filter-btn${eseOnly ? " active" : ""}`}
@@ -574,28 +583,6 @@ export default function Home() {
                 </button>
               )}
             </div>
-
-            {topics.length > 0 && (
-              <div className="topic-bar" role="group" aria-label="Filter by topic">
-                <button
-                  className={`topic-chip${topicFilter === ALL_TOPICS ? " active" : ""}`}
-                  aria-pressed={topicFilter === ALL_TOPICS}
-                  onClick={() => setTopicFilter(ALL_TOPICS)}
-                >
-                  All topics <em>{total}</em>
-                </button>
-                {topics.map(([topic, count]) => (
-                  <button
-                    key={topic}
-                    className={`topic-chip${topicFilter === topic ? " active" : ""}`}
-                    aria-pressed={topicFilter === topic}
-                    onClick={() => setTopicFilter(topicFilter === topic ? ALL_TOPICS : topic)}
-                  >
-                    {topic} <em>{count}</em>
-                  </button>
-                ))}
-              </div>
-            )}
 
             <div className="table-wrap" role="table" aria-label="Programming questions">
               <div className="table-head" role="row">
