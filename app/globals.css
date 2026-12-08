@@ -143,6 +143,29 @@ a { color: inherit; }
 }
 .secondary-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
 .secondary-btn:disabled { cursor: not-allowed; opacity: .55; }
+.oauth-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 40px; padding: 0 14px; border-radius: 6px;
+  font-size: 14px; font-weight: 500; line-height: 20px;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.oauth-btn img, .oauth-btn svg { display: block; width: 18px; height: 18px; flex: none; }
+.oauth-btn:disabled { cursor: not-allowed; opacity: .55; }
+.oauth-google-btn {
+  color: #1f1f1f; background: #fff; border: 1px solid #747775;
+  font-family: "Google Sans", Roboto, Arial, sans-serif; font-weight: 500;
+}
+.oauth-google-btn:hover:not(:disabled) {
+  color: #1f1f1f; background: #f8f9fa; border-color: #5f6368;
+  box-shadow: 0 1px 2px #3c404326;
+}
+.oauth-github-btn {
+  color: #fff; background: #24292f; border: 1px solid #24292f;
+  font-family: "Segoe UI", Arial, sans-serif; font-weight: 600;
+}
+.oauth-github-btn:hover:not(:disabled) {
+  color: #fff; background: #32383f; border-color: #32383f;
+}
 .primary-btn, .add-top { color: #fff; background: var(--action-blue); border: 1px solid var(--action-blue); }
 .primary-btn:hover, .add-top:hover { background: var(--action-blue-hover); border-color: var(--action-blue-hover); }
 .primary-btn:active, .add-top:active { transform: translateY(1px); }
@@ -629,6 +652,18 @@ a { color: inherit; }
 :root[data-theme="dark"] .ese-filter-btn { color: var(--ink); background: var(--surface); border-color: var(--line-strong); }
 :root[data-theme="dark"] .ese-filter-btn.active { color: #dce7ff; background: #22334d; border-color: #60728d; }
 :root[data-theme="dark"] .theme-toggle:hover { color: var(--blue-deep); background: #202b3b; border-color: #60728d; }
+:root[data-theme="dark"] .oauth-google-btn {
+  color: #1f1f1f; background: #fff; border-color: #747775;
+}
+:root[data-theme="dark"] .oauth-google-btn:hover:not(:disabled) {
+  color: #1f1f1f; background: #f8f9fa; border-color: #5f6368;
+}
+:root[data-theme="dark"] .oauth-github-btn {
+  color: #0d1117; background: #f0f6fc; border-color: #f0f6fc;
+}
+:root[data-theme="dark"] .oauth-github-btn:hover:not(:disabled) {
+  color: #0d1117; background: #d8dee4; border-color: #d8dee4;
+}
 :root[data-theme="dark"] .secondary-btn,
 :root[data-theme="dark"] .account-top,
 :root[data-theme="dark"] .search-box,
