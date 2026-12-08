@@ -267,7 +267,7 @@ export default function Home() {
     }
   }
 
-  async function handleGoogleSignIn() {
+  async function handleOAuthSignIn(provider: "google" | "github") {
     if (!supabase) {
       setAuthError("Sign-in is unavailable right now. Please try again later.");
       return;
@@ -276,12 +276,12 @@ export default function Home() {
     setAuthLoading(true);
     try {
       const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
+        provider,
         options: { redirectTo: window.location.origin },
       });
       if (error) setAuthError(error.message);
     } catch {
-      setAuthError("Couldn’t connect to Google sign-in. Please try again.");
+      setAuthError(`Couldn’t connect to ${provider === "google" ? "Google" : "GitHub"} sign-in. Please try again.`);
     } finally {
       setAuthLoading(false);
     }
@@ -780,14 +780,24 @@ export default function Home() {
                 : "Browse QB without signing in. An account lets you save your own progress."}
             </p>
             {authMode !== "reset" && (
-              <button
-                type="button"
-                className="secondary-btn full-btn"
-                onClick={handleGoogleSignIn}
-                disabled={authLoading}
-              >
-                {authLoading ? "Please wait…" : "Continue with Google"}
-              </button>
+              <div className="oauth-buttons">
+                <button
+                  type="button"
+                  className="secondary-btn full-btn"
+                  onClick={() => handleOAuthSignIn("google")}
+                  disabled={authLoading}
+                >
+                  {authLoading ? "Please wait…" : "Continue with Google"}
+                </button>
+                <button
+                  type="button"
+                  className="secondary-btn full-btn"
+                  onClick={() => handleOAuthSignIn("github")}
+                  disabled={authLoading}
+                >
+                  {authLoading ? "Please wait…" : "Continue with GitHub"}
+                </button>
+              </div>
             )}
             <form onSubmit={handleAuth} className="auth-form">
               <label>
