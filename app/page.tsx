@@ -267,6 +267,26 @@ export default function Home() {
     }
   }
 
+  async function handleOAuthSignIn(provider: "google" | "github") {
+    if (!supabase) {
+      setAuthError("Sign-in is unavailable right now. Please try again later.");
+      return;
+    }
+    setAuthError("");
+    setAuthLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: window.location.origin },
+      });
+      if (error) setAuthError(error.message);
+    } catch {
+      setAuthError(`Couldn’t connect to ${provider === "google" ? "Google" : "GitHub"} sign-in. Please try again.`);
+    } finally {
+      setAuthLoading(false);
+    }
+  }
+
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase) return;
@@ -760,6 +780,26 @@ export default function Home() {
                 : "Browse QB without signing in. An account lets you save your own progress."}
             </p>
             <form onSubmit={handleAuth} className="auth-form">
+              {authMode !== "reset" && (
+                <>
+                  <button
+                    type="button"
+                    className="secondary-btn full-btn"
+                    onClick={() => handleOAuthSignIn("google")}
+                    disabled={authLoading}
+                  >
+                    {authLoading ? "Please wait…" : "Continue with Google"}
+                  </button>
+                  <button
+                    type="button"
+                    className="secondary-btn full-btn"
+                    onClick={() => handleOAuthSignIn("github")}
+                    disabled={authLoading}
+                  >
+                    {authLoading ? "Please wait…" : "Continue with GitHub"}
+                  </button>
+                </>
+              )}
               <label>
                 Email address
                 <input
