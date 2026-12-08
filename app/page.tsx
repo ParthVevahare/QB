@@ -267,6 +267,26 @@ export default function Home() {
     }
   }
 
+  async function handleGoogleSignIn() {
+    if (!supabase) {
+      setAuthError("Sign-in is unavailable right now. Please try again later.");
+      return;
+    }
+    setAuthError("");
+    setAuthLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin },
+      });
+      if (error) setAuthError(error.message);
+    } catch {
+      setAuthError("Couldn’t connect to Google sign-in. Please try again.");
+    } finally {
+      setAuthLoading(false);
+    }
+  }
+
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase) return;
@@ -759,6 +779,16 @@ export default function Home() {
                 ? "Enter the email address on your account and we’ll send you a reset link."
                 : "Browse QB without signing in. An account lets you save your own progress."}
             </p>
+            {authMode !== "reset" && (
+              <button
+                type="button"
+                className="secondary-btn full-btn"
+                onClick={handleGoogleSignIn}
+                disabled={authLoading}
+              >
+                {authLoading ? "Please wait…" : "Continue with Google"}
+              </button>
+            )}
             <form onSubmit={handleAuth} className="auth-form">
               <label>
                 Email address
