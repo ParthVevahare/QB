@@ -779,27 +779,27 @@ export default function Home() {
                 ? "Enter the email address on your account and we’ll send you a reset link."
                 : "Browse QB without signing in. An account lets you save your own progress."}
             </p>
-            {authMode !== "reset" && (
-              <div className="oauth-buttons">
-                <button
-                  type="button"
-                  className="secondary-btn full-btn"
-                  onClick={() => handleOAuthSignIn("google")}
-                  disabled={authLoading}
-                >
-                  {authLoading ? "Please wait…" : "Continue with Google"}
-                </button>
-                <button
-                  type="button"
-                  className="secondary-btn full-btn"
-                  onClick={() => handleOAuthSignIn("github")}
-                  disabled={authLoading}
-                >
-                  {authLoading ? "Please wait…" : "Continue with GitHub"}
-                </button>
-              </div>
-            )}
             <form onSubmit={handleAuth} className="auth-form">
+              {authMode !== "reset" && (
+                <>
+                  <button
+                    type="button"
+                    className="secondary-btn full-btn"
+                    onClick={() => handleOAuthSignIn("google")}
+                    disabled={authLoading}
+                  >
+                    {authLoading ? "Please wait…" : "Continue with Google"}
+                  </button>
+                  <button
+                    type="button"
+                    className="secondary-btn full-btn"
+                    onClick={() => handleOAuthSignIn("github")}
+                    disabled={authLoading}
+                  >
+                    {authLoading ? "Please wait…" : "Continue with GitHub"}
+                  </button>
+                </>
+              )}
               <label>
                 Email address
                 <input
