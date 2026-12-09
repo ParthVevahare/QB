@@ -97,6 +97,7 @@ export default function QuestionPage() {
 
   const answer = question?.source_tag ? ANSWERS[question.source_tag] : undefined;
   const examples = question?.source_tag ? EXAMPLES[question.source_tag] ?? [] : [];
+  const statementLines = question?.title.split("\n") ?? [];
   const questionIndex = questionList.findIndex((item) => item.id === id);
   const previousQuestionId = questionIndex > 0 ? questionList[questionIndex - 1].id : null;
   const nextQuestionId = questionIndex >= 0 ? questionList[questionIndex + 1]?.id ?? null : null;
@@ -237,7 +238,19 @@ export default function QuestionPage() {
                   )}
                 </div>
 
-                <h1 className="detail-statement">{question.title}</h1>
+                <div className="detail-statement">
+                  {statementLines.map((line, index) => {
+                    const isCodeLine = /^\s*\d+\.\s/.test(line) || /^\s*(?:#include|int main\s*\(|return\s|case\s+\d+|default\s*:|switch\s*\(|do\s*\{|while\s*\(|for\s*\(|printf\s*\(|scanf\s*\(|\}|\);)/.test(line);
+                    const isTableLine = /\|.*\|/.test(line);
+                    if (isCodeLine) {
+                      return <code className="prompt-code-line" key={index}>{line}</code>;
+                    }
+                    if (isTableLine) {
+                      return <code className="prompt-table-line" key={index}>{line}</code>;
+                    }
+                    return <span className="prompt-text-line" key={index}>{line || "\u00a0"}</span>;
+                  })}
+                </div>
 
                 <div className="detail-actions">
                   {session ? (
