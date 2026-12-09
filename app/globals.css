@@ -741,3 +741,10 @@ a { color: inherit; }
   100% { background: transparent; }
 }
 :root[data-theme="dark"] .question-row.updated { animation-name: row-flash-dark; }
+
+:root[data-theme="dark"] .prompt-code-line {
+  color: #dce6f5; background: #1b2636; border-left-color: #7188a9;
+}
+:root[data-theme="dark"] .prompt-table-line {
+  color: #d8e6ff; background: #1b2b43; border-left-color: #8fb2ff;
+}
