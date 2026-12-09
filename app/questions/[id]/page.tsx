@@ -96,6 +96,7 @@ export default function QuestionPage() {
   }
 
   const answer = question?.source_tag ? ANSWERS[question.source_tag] : undefined;
+  const answerLines = answer?.split("\n") ?? [];
   const examples = question?.source_tag ? EXAMPLES[question.source_tag] ?? [] : [];
   const questionIndex = questionList.findIndex((item) => item.id === id);
   const previousQuestionId = questionIndex > 0 ? questionList[questionIndex - 1].id : null;
@@ -310,7 +311,19 @@ export default function QuestionPage() {
                     <button className="show-answer-btn" onClick={() => setShowAnswer((value) => !value)}>
                       {showAnswer ? "Hide answer" : "Show answer"}
                     </button>
-                    {showAnswer && <pre className="answer-code"><code>{answer}</code></pre>}
+                    {showAnswer && (
+                      <div className="answer-code-wrap">
+                        <div className="answer-code-label">C source code</div>
+                        <pre className="answer-code" aria-label="Solution code with line numbers">
+                          <code>{answerLines.map((line, index) => (
+                            <span className="answer-code-line" key={index}>
+                              <span className="answer-line-number" aria-hidden="true">{index + 1}</span>
+                              <span>{line || " "}</span>
+                            </span>
+                          ))}</code>
+                        </pre>
+                      </div>
+                    )}
                   </>
                 ) : (
                   <p className="answer-unavailable">The answer for this question has not been added yet.</p>
