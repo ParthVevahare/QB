@@ -549,12 +549,13 @@ a { color: inherit; }
 }
 .prompt-text-line { display: block; }
 .prompt-code-line, .prompt-table-line {
-  display: block; width: fit-content; max-width: 100%; overflow-x: auto;
-  padding: 2px 12px; color: #263954; background: #f2f5fa;
-  border-left: 3px solid #91a6c8; font: 500 .82rem/1.65 var(--mono);
-  white-space: pre; tab-size: 4;
+  display: block; width: 100%; max-width: 100%; padding: 2px 12px;
+  color: #263954; background: #f2f5fa; border-left: 3px solid #91a6c8;
+  font: 500 .82rem/1.65 var(--mono); white-space: pre-wrap;
+  overflow-wrap: anywhere; word-break: break-word; tab-size: 4;
 }
 .prompt-code-line:first-of-type { margin-top: 8px; }
+.prompt-code-line + .prompt-code-line, .prompt-table-line + .prompt-table-line { margin-top: 2px; }
 .prompt-table-line {
   color: #183d75; background: #edf3ff; border-left-color: var(--blue);
   font-size: .78rem;
