@@ -578,17 +578,37 @@ a { color: inherit; }
 .copy-code-btn:hover, .show-answer-btn:hover { border-color: var(--blue); color: var(--blue-deep); }
 .show-answer-btn { margin-top: 18px; color: #fff; background: var(--action-blue); border-color: var(--action-blue); }
 .show-answer-btn:hover { color: #fff; background: var(--action-blue-hover); border-color: var(--action-blue-hover); }
+.answer-code-wrap {
+  margin-top: 14px; overflow: hidden;
+  background: #101827; border: 1px solid #2b3a50; border-radius: 10px;
+  box-shadow: 0 8px 24px #10182718;
+}
+.answer-code-label {
+  padding: 10px 16px; color: #aebbd0; background: #172235;
+  border-bottom: 1px solid #2b3a50; font: 600 11px/1.4 var(--sans);
+  letter-spacing: .04em; text-transform: uppercase;
+}
 .answer-code {
-  max-height: 620px; overflow: auto; margin: 14px 0 0; padding: 18px;
-  color: #e5edf8; background: #111b2d; border: 1px solid #26344a;
-  border-radius: 8px; font: 12px/1.65 var(--mono); tab-size: 4;
+  max-height: 680px; overflow: auto; margin: 0; padding: 16px 0;
+  color: #e7edf7; background: #101827;
+  font: 14px/1.8 var(--mono); tab-size: 4;
   white-space: pre; -webkit-overflow-scrolling: touch;
 }
+.answer-code code { display: block; min-width: max-content; }
+.answer-code-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-height: 1.8em; }
+.answer-code-line:hover { background: #ffffff09; }
+.answer-line-number {
+  position: sticky; left: 0; padding: 0 1rem 0 .75rem;
+  color: #71819a; background: #101827; border-right: 1px solid #2b3a50;
+  text-align: right; user-select: none;
+}
+.answer-code-line > span:last-child { padding: 0 1rem; }
+
 .answer-unavailable { margin: 18px 0 0; color: var(--muted); font-size: 12px; }
 @media (max-width: 520px) {
   .answer-card { padding: 18px; }
   .answer-heading-row { flex-direction: column; }
-  .answer-code { padding: 13px; font-size: 11px; }
+  .answer-code { font-size: 12px; }\n  .answer-code-line { grid-template-columns: 2.75rem minmax(0, 1fr); }\n  .answer-line-number { padding-right: .65rem; }\n  .answer-code-line > span:last-child { padding-right: .75rem; padding-left: .75rem; }
 }
 
 /* ---- Dark theme ---- */
