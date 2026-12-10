@@ -400,7 +400,7 @@ export default function Home() {
             </Link>
             <Link className="nav-item" href="/theory">
               <BookOpen size={17} />
-              <span>Theory · PYQs</span>
+              <span>Theory Questions</span>
             </Link>
           </div>
         </nav>
