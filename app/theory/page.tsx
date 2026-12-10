@@ -88,11 +88,6 @@ export default function TheoryPage() {
           <div className="theory-meta"><span>{questionCount} questions</span></div>
         </section>
 
-        <nav className="theory-module-links" aria-label="Jump to module">
-          {modules.map((module) => (
-            <a key={module.id} href={`#${module.id}`}>Module {module.number}</a>
-          ))}
-        </nav>
 
         {modules.map((module) => (
           <section className="theory-module" id={module.id} key={module.id} aria-labelledby={`${module.id}-title`}>
