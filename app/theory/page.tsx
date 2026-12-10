@@ -84,7 +84,6 @@ export default function TheoryPage() {
         <section className="theory-intro" aria-labelledby="theory-title">
           <p className="theory-eyebrow">C programming · syllabus review</p>
           <h1 id="theory-title">Theory Questions</h1>
-          <p>High-priority questions grouped by module. This list focuses on core concepts, comparisons and programming tasks.</p>
           <div className="theory-meta"><span>{questionCount} questions</span></div>
         </section>
 
