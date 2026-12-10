@@ -398,6 +398,10 @@ export default function Home() {
               <BookOpen size={17} />
               <span>SPM Question Bank</span>
             </Link>
+            <Link className="nav-item" href="/theory">
+              <BookOpen size={17} />
+              <span>Theory · PYQs</span>
+            </Link>
           </div>
         </nav>
 
