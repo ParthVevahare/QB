@@ -11,12 +11,9 @@ const questions = [
   "Analyze the use of strlen(), strcpy(), strcmp() and strcat() functions with examples.",
   "Explain the terms variables and constants. How many types of variables are supported by C?",
   "Explain Union in detail with example.",
-  "Explain all the storage classes in C with examples.",
   "Differentiate between if-else ladder and nested if-else with suitable examples.",
   "Differentiate between call by value and call by reference with examples.",
-  "Explain nested structures with syntax and example.",
-  "Explain dynamic memory allocation in C using malloc(), calloc(), realloc() and free().",
-  "Explain keywords, identifiers, constants and variables in C with suitable examples and rules for naming identifiers.",
+  "Explain identifiers, constants and variables in C with examples and rules for naming identifiers.",
   "Explain recursive functions.",
 ];
 
