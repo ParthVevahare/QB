@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
-import { compareQuestionOrder, mapQuestion, getReadableSourceTag, getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
+import { compareQuestionOrder, mapQuestion, getAnswerPdfUrl, getReadableSourceTag, getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 export default function QuestionPage() {
@@ -291,7 +291,12 @@ export default function QuestionPage() {
                         )}
                         <figure className="answer-figure">
                           <img src={question.answer_image_url} alt={`Submitted answer drawing for ${getShortTitle(question.title)}`} />
-                          <figcaption>Submitted drawing for {question.source_tag ? getReadableSourceTag(question.source_tag) : "this question"}</figcaption>
+                          <figcaption>
+                            Submitted drawing for {question.source_tag ? getReadableSourceTag(question.source_tag) : "this question"}
+                            {getAnswerPdfUrl(question.source_tag) && (
+                              <> · <a href={getAnswerPdfUrl(question.source_tag)!} target="_blank" rel="noreferrer">Open original PDF to zoom</a></>
+                            )}
+                          </figcaption>
                         </figure>
                       </>
                     )}
