@@ -47,6 +47,15 @@ export function compareQuestionOrder(
 }
 
 const ANSWER_PDF_URLS: Record<string, string> = {
+  "S1-Q1": "/answer-pdfs/s1-q1.pdf",
+  "S1-Q2": "/answer-pdfs/s1-q2.pdf",
+  "S2-Q3": "/answer-pdfs/s2-q3.pdf",
+  "S2-Q4": "/answer-pdfs/s2-q4.pdf",
+  "S3-Q1": "/answer-pdfs/s3-q1.pdf",
+  "S4-Q1": "/answer-pdfs/s4-q1.pdf",
+  "S4-Q2": "/answer-pdfs/s4-q2.pdf",
+  "S5-Q1": "/answer-pdfs/s5.pdf",
+  "S5-Q2": "/answer-pdfs/s5.pdf",
   "M-Q1-A": "/answer-pdfs/exam-m-q1-a.pdf",
   "M-Q1-B": "/answer-pdfs/exam-m-q1-b.pdf",
   "M-Q2-A": "/answer-pdfs/exam-m-q2-a.pdf",
