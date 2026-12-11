@@ -12,7 +12,7 @@ First-year engineering students practicing Engineering Drawing who want a focuse
 
 ## Product Purpose
 
-Q is an Engineering Drawing question bank. Visitors browse the shared questions and available source figures. Answer drawings stay hidden until requested; signed-in users can save personal progress.
+QB is an Engineering Drawing question bank. Visitors browse the shared questions and available source figures. Answer drawings stay hidden until requested; signed-in users can save personal progress.
 
 ## Positioning
 
@@ -32,7 +32,7 @@ Users browse by sheet, course outcome, topic, or progress status; open a questio
 
 ## Brand Commitments
 
-- Product name: Q — Engineering Drawing Questions.
+- Product name: QB — Engineering Drawing Questions.
 - Keep the interface readable for long prompts and detailed drawing images.
 
 ## Evidence on Hand

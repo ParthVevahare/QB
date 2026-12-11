@@ -1,4 +1,4 @@
-# Q — Engineering Drawing Questions
+# QB — Engineering Drawing Questions
 
 A focused question bank for first-year Engineering Drawing practice, with sheet and course-outcome filters, answer drawings, and optional personal progress tracking.
 

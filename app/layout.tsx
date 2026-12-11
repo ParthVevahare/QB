@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Engineering Drawing Questions",
+  title: "QB — Engineering Drawing Questions",
   description: "Question sheets, course outcomes, and drawing answers for Engineering Drawing."
 };
 

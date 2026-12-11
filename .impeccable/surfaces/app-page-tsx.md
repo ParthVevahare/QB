@@ -5,7 +5,7 @@ primary_target: "app/page.tsx"
 related_targets: []
 ---
 
-# Q home — Engineering Drawing questions
+# QB home — Engineering Drawing questions
 
 ## Mode
 
