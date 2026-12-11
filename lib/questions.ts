@@ -47,18 +47,6 @@ export function compareQuestionOrder(
 }
 
 const ANSWER_PDF_URLS: Record<string, string> = {
-  "S1-Q1": "/answer-pdfs/s1-q1.pdf",
-  "S1-Q2": "/answer-pdfs/s1-q2.pdf",
-  "S2-Q1": "/answer-pdfs/s2-q1.pdf",
-  "S2-Q2": "/answer-pdfs/s2-q2.pdf",
-  "S2-Q3": "/answer-pdfs/s2-q3.pdf",
-  "S2-Q4": "/answer-pdfs/s2-q4.pdf",
-  "S3-Q1": "/answer-pdfs/s3-q1.pdf",
-  "S3-Q2": "/answer-pdfs/s3-q2.pdf",
-  "S4-Q1": "/answer-pdfs/s4-q1.pdf",
-  "S4-Q2": "/answer-pdfs/s4-q2.pdf",
-  "S5-Q1": "/answer-pdfs/s5.pdf",
-  "S5-Q2": "/answer-pdfs/s5.pdf",
   "M-Q1-A": "/answer-pdfs/exam-m-q1-a.pdf",
   "M-Q1-B": "/answer-pdfs/exam-m-q1-b.pdf",
   "M-Q2-A": "/answer-pdfs/exam-m-q2-a.pdf",
@@ -122,7 +110,7 @@ const ANSWER_IMAGE_URLS: Record<string, string | null> = {
   "S2-Q3": "/answers/s2-q3.svg",
   "S2-Q4": "/answers/s2-q4.svg",
   "S3-Q1": "/answers/s3-q1.svg",
-  "S3-Q2": "/answers/s3-q2.svg",
+  "S3-Q2": null,
   "S4-Q1": "/answers/s4-q1.svg",
   "S4-Q2": "/answers/s4-q2.svg",
   "S5-Q1": "/answers/s5-q1.svg",
