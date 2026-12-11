@@ -34,6 +34,7 @@ type NoticeTone = "info" | "error";
 const ALL_TOPICS = "All topics";
 const ALL_STATUS = "all";
 const ALL_SOURCES = "all";
+const ESE_ONLY = "ese-only";
 const ALL_OUTCOMES = "all";
 const PAGE_SIZE = 25;
 
@@ -192,7 +193,7 @@ export default function Home() {
         searchable.includes(needle) &&
         (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
         (statusFilter === ALL_STATUS || q.status === statusFilter) &&
-        (sourceFilter === ALL_SOURCES || getSourceGroup(q.source_tag) === sourceFilter) &&
+        (sourceFilter === ALL_SOURCES || (sourceFilter === ESE_ONLY ? getSourceGroup(q.source_tag)?.startsWith("exam-") : getSourceGroup(q.source_tag) === sourceFilter)) &&
         (outcomeFilter === ALL_OUTCOMES || q.course_outcome === outcomeFilter)
       );
     });
@@ -522,6 +523,7 @@ export default function Home() {
                 <span className="filter-label">Source</span>
                 <select aria-label="Filter by source" value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)}>
                   <option value={ALL_SOURCES}>All sources</option>
+                  <option value={ESE_ONLY}>ESE only (PYQs)</option>
                   {sourceGroups.map((group) => (
                     <option key={group} value={group}>{getSourceGroupLabel(group)}</option>
                   ))}
