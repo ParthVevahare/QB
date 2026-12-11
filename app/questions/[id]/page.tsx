@@ -292,7 +292,7 @@ export default function QuestionPage() {
                 ) : (
                   <p className="answer-unavailable">No answer drawing has been added for this question yet.</p>
                 )}
-              </section>>
+              </section>
             </>
           )}
         </div>
