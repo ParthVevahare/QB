@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SPM Question Bank",
-  description: "Your personal programming practice workspace."
+  title: "Engineering Drawing Questions",
+  description: "Question sheets, course outcomes, and drawing answers for Engineering Drawing."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

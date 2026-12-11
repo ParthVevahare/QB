@@ -6,9 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { mapQuestion, getReadableSourceTag, getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
-import { ANSWERS } from "@/lib/answers";
-import { EXAMPLES } from "@/lib/examples";
-import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, Copy, Search, Star } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 export default function QuestionPage() {
   const { id } = useParams<{ id: string }>();
@@ -21,8 +19,6 @@ export default function QuestionPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
-  const [showAnswer, setShowAnswer] = useState(false);
-  const [copied, setCopied] = useState(false);
   const activeQuestionRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
@@ -37,12 +33,10 @@ export default function QuestionPage() {
     setLoading(true);
     setError("");
     setQuestion(null);
-    setShowAnswer(false);
-    setCopied(false);
     setSaved(false);
     supabase
       .from("questions")
-      .select("id,title,source_tag,ese_marks,topics,url,user_progress(status)")
+      .select("id,title,source_tag,sheet_number,question_number,course_outcome,question_image_url,answer_image_url,topics,url,user_progress(status)")
       .eq("id", id)
       .maybeSingle()
       .then(({ data, error }) => {
@@ -63,8 +57,9 @@ export default function QuestionPage() {
     let cancelled = false;
     supabase
       .from("questions")
-      .select("id,title,source_tag,module,ese_marks,topics,url,user_progress(status)")
-      .order("created_at", { ascending: false })
+      .select("id,title,source_tag,sheet_number,question_number,course_outcome,question_image_url,answer_image_url,topics,url,user_progress(status)")
+      .order("sheet_number", { ascending: true })
+      .order("question_number", { ascending: true })
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) setQuestionListError(true);
@@ -95,8 +90,6 @@ export default function QuestionPage() {
     }
   }
 
-  const answer = question?.source_tag ? ANSWERS[question.source_tag] : undefined;
-  const examples = question?.source_tag ? EXAMPLES[question.source_tag] ?? [] : [];
   const statementLines = question?.title.split("\n") ?? [];
   const questionIndex = questionList.findIndex((item) => item.id === id);
   const previousQuestionId = questionIndex > 0 ? questionList[questionIndex - 1].id : null;
@@ -109,17 +102,6 @@ export default function QuestionPage() {
   useEffect(() => {
     activeQuestionRef.current?.scrollIntoView({ block: "nearest" });
   }, [id, questionIndex]);
-
-  async function copyAnswer() {
-    if (!answer) return;
-    try {
-      await navigator.clipboard.writeText(answer);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      setError("Could not copy automatically. Select the code and copy it.");
-    }
-  }
 
   return (
     <main className="detail-page">
@@ -190,8 +172,8 @@ export default function QuestionPage() {
                   <span className="question-index-source">
                     {item.source_tag
                       ? getReadableSourceTag(item.source_tag)
-                      : item.module != null
-                        ? `Module ${item.module}`
+                      : item.sheet_number != null
+                        ? `Sheet ${item.sheet_number}`
                         : "Question"}
                   </span>
                   <span className="question-index-title">{getShortTitle(item.title)}</span>
@@ -231,25 +213,20 @@ export default function QuestionPage() {
                   {question.topics.map((topic) => (
                     <span key={topic} className="general-tag">{topic}</span>
                   ))}
-                  {question.ese_marks && (
-                    <span className="ese-marks-badge">
-                      <Star size={14} aria-hidden="true" />{question.ese_marks} marks
-                    </span>
-                  )}
+                  {question.course_outcome && <span className="general-tag">{question.course_outcome}</span>}
                 </div>
 
+                {question.question_image_url && (
+                  <figure className="question-figure">
+                    <img src={question.question_image_url} alt={`Reference figure for ${getShortTitle(question.title)}`} />
+                    <figcaption>Reference figure</figcaption>
+                  </figure>
+                )}
+
                 <div className="detail-statement">
-                  {statementLines.map((line, index) => {
-                    const isCodeLine = /^\s*\d+\.\s/.test(line) || /^\s*(?:#include|int main\s*\(|return\s|case\s+\d+|default\s*:|switch\s*\(|do\s*\{|while\s*\(|for\s*\(|printf\s*\(|scanf\s*\(|\}|\);)/.test(line);
-                    const isTableLine = /\|.*\|/.test(line);
-                    if (isCodeLine) {
-                      return <code className="prompt-code-line" key={index}>{line}</code>;
-                    }
-                    if (isTableLine) {
-                      return <code className="prompt-table-line" key={index}>{line}</code>;
-                    }
-                    return <span className="prompt-text-line" key={index}>{line || "\u00a0"}</span>;
-                  })}
+                  {statementLines.map((line, index) => (
+                    <span className="prompt-text-line" key={index}>{line || "\u00a0"}</span>
+                  ))}
                 </div>
 
                 <div className="detail-actions">
@@ -279,54 +256,20 @@ export default function QuestionPage() {
                 </div>
               </article>
 
-              {examples.length > 0 && (
-                <section className="sample-card" aria-labelledby="sample-heading">
-                  <div className="sample-heading-row">
-                    <div>
-                      <p className="sample-kicker">Try the program</p>
-                      <h2 id="sample-heading">Sample input and output</h2>
-                    </div>
-                    <span className="sample-count">{examples.length} examples</span>
-                  </div>
-                  <div className="sample-grid">
-                    {examples.map((example, index) => (
-                      <article className="sample-case" key={`${question.id}-sample-${index}`}>
-                        <h3>Example {index + 1}</h3>
-                        <div className="sample-io">
-                          <div>
-                            <span>Input</span>
-                            <pre><code>{example.input || "(no input)"}</code></pre>
-                          </div>
-                          <div>
-                            <span>Output</span>
-                            <pre><code>{example.output || "(no output)"}</code></pre>
-                          </div>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              )}
-
               <section className="answer-card" aria-labelledby="answer-heading">
                 <div className="answer-heading-row">
-                  <h2 id="answer-heading">Solution</h2>
-                  {answer && showAnswer && (
-                    <button className="copy-code-btn" onClick={copyAnswer}>
-                      {copied ? <Check size={15} /> : <Copy size={15} />}
-                      {copied ? "Copied" : "Copy code"}
-                    </button>
-                  )}
+                  <div>
+                    <p className="sample-kicker">Drawing solution</p>
+                    <h2 id="answer-heading">Answer drawing</h2>
+                  </div>
                 </div>
-                {answer ? (
-                  <>
-                    <button className="show-answer-btn" onClick={() => setShowAnswer((value) => !value)}>
-                      {showAnswer ? "Hide answer" : "Show answer"}
-                    </button>
-                    {showAnswer && <pre className="answer-code"><code>{answer}</code></pre>}
-                  </>
+                {question.answer_image_url ? (
+                  <figure className="answer-figure">
+                    <img src={question.answer_image_url} alt={`Answer drawing for ${getShortTitle(question.title)}`} />
+                    <figcaption>Submitted drawing for {question.source_tag ? getReadableSourceTag(question.source_tag) : "this question"}</figcaption>
+                  </figure>
                 ) : (
-                  <p className="answer-unavailable">The answer for this question has not been added yet.</p>
+                  <p className="answer-unavailable">The answer drawing for this question has not been added yet.</p>
                 )}
               </section>
             </>

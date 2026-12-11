@@ -4,12 +4,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
-import { ANSWERS } from "@/lib/answers";
 import { PasswordField } from "@/components/password-field";
 import {
   getShortTitle,
   getReadableSourceTag,
-  getQuestionSection,
   mapQuestion,
   STATUS_LABEL,
   type Question,
@@ -20,12 +18,10 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronRight,
-  Code2,
-  Filter,
+  PencilRuler,
   LogIn,
   LogOut,
   Search,
-  Star,
   X,
 } from "lucide-react";
 
@@ -33,8 +29,8 @@ type NoticeTone = "info" | "error";
 
 const ALL_TOPICS = "All topics";
 const ALL_STATUS = "all";
-const ALL_MODULES = "all";
-const ALL_LEVELS = "all";
+const ALL_SHEETS = "all";
+const ALL_OUTCOMES = "all";
 const PAGE_SIZE = 25;
 
 export default function Home() {
@@ -54,10 +50,9 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<Status | typeof ALL_STATUS>(ALL_STATUS);
   const [topicFilter, setTopicFilter] = useState(ALL_TOPICS);
-  const [moduleFilter, setModuleFilter] = useState(ALL_MODULES);
-  const [levelFilter, setLevelFilter] = useState(ALL_LEVELS);
-  const [eseOnly, setEseOnly] = useState(false);
-  const [sortOrder, setSortOrder] = useState<"recent" | "section">("recent");
+  const [sheetFilter, setSheetFilter] = useState(ALL_SHEETS);
+  const [outcomeFilter, setOutcomeFilter] = useState(ALL_OUTCOMES);
+  const [sortOrder, setSortOrder] = useState<"recent" | "sheet">("sheet");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [recentlyUpdated, setRecentlyUpdated] = useState<string | null>(null);
@@ -157,7 +152,7 @@ export default function Home() {
     setLoading(true);
     const { data, error } = await supabase
       .from("questions")
-      .select("id,title,source_tag,module,ese_marks,topics,url,user_progress(status)")
+      .select("id,title,source_tag,sheet_number,question_number,course_outcome,question_image_url,answer_image_url,topics,url,user_progress(status)")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -186,47 +181,31 @@ export default function Home() {
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return questions.filter((q) => {
-      const searchable = `${q.title} ${q.source_tag ?? ""} ${q.topics.join(" ")}`.toLowerCase();
+      const searchable = `${q.title} ${q.source_tag ?? ""} ${q.topics.join(" ")} ${q.course_outcome ?? ""}`.toLowerCase();
       return (
         searchable.includes(needle) &&
         (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
         (statusFilter === ALL_STATUS || q.status === statusFilter) &&
-        (moduleFilter === ALL_MODULES ||
-          String(getQuestionSection(q) ?? "") === moduleFilter) &&
-        (!eseOnly || (q.source_tag ?? "").startsWith("ESE")) &&
-        (levelFilter === ALL_LEVELS ||
-          (levelFilter === "Easy"
-            ? /^M\d+E-/i.test(q.source_tag ?? "")
-            : /^M\d+D-/i.test(q.source_tag ?? "")))
+        (sheetFilter === ALL_SHEETS || String(q.sheet_number ?? "") === sheetFilter) &&
+        (outcomeFilter === ALL_OUTCOMES || q.course_outcome === outcomeFilter)
       );
     });
-  }, [questions, query, topicFilter, statusFilter, moduleFilter, eseOnly, levelFilter]);
+  }, [questions, query, topicFilter, statusFilter, sheetFilter, outcomeFilter]);
 
   const sorted = useMemo(() => {
-    if (sortOrder !== "section") return filtered;
-    const questionOrder = (sourceTag: string | null) => {
-      const match = sourceTag?.match(/^M\d+([ED])-(\d+)$/i);
-      return {
-        level: match?.[1].toUpperCase() === "E" ? 0 : match ? 1 : 2,
-        number: match ? Number(match[2]) : Number.MAX_SAFE_INTEGER,
-      };
-    };
-    return [...filtered].sort((a, b) => {
-      const sectionDifference = (getQuestionSection(a) ?? Number.MAX_SAFE_INTEGER) -
-        (getQuestionSection(b) ?? Number.MAX_SAFE_INTEGER);
-      if (sectionDifference) return sectionDifference;
-      const orderA = questionOrder(a.source_tag);
-      const orderB = questionOrder(b.source_tag);
-      return orderA.level - orderB.level || orderA.number - orderB.number;
-    });
+    if (sortOrder !== "sheet") return filtered;
+    return [...filtered].sort((a, b) =>
+      (a.sheet_number ?? Number.MAX_SAFE_INTEGER) - (b.sheet_number ?? Number.MAX_SAFE_INTEGER) ||
+      (a.question_number ?? Number.MAX_SAFE_INTEGER) - (b.question_number ?? Number.MAX_SAFE_INTEGER)
+    );
   }, [filtered, sortOrder]);
 
   // Reset pagination whenever filters change
-  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, moduleFilter, eseOnly, levelFilter, sortOrder]);
+  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, sheetFilter, outcomeFilter, sortOrder]);
 
   const shown = sorted.slice(0, visible);
   const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS ||
-    moduleFilter !== ALL_MODULES || eseOnly || levelFilter !== ALL_LEVELS;
+    sheetFilter !== ALL_SHEETS || outcomeFilter !== ALL_OUTCOMES;
 
   const solved = questions.filter((q) => q.status === "solved").length;
   const attempted = questions.filter((q) => q.status === "attempted").length;
@@ -251,9 +230,8 @@ export default function Home() {
     setQuery("");
     setTopicFilter(ALL_TOPICS);
     setStatusFilter(ALL_STATUS);
-    setModuleFilter(ALL_MODULES);
-    setEseOnly(false);
-    setLevelFilter(ALL_LEVELS);
+    setSheetFilter(ALL_SHEETS);
+    setOutcomeFilter(ALL_OUTCOMES);
   }
 
   function toggleTheme() {
@@ -361,7 +339,7 @@ export default function Home() {
     return (
       <main className="loading-screen">
         <div className="loader" aria-hidden="true" />
-        <span>Loading QB…</span>
+        <span>Loading questions…</span>
       </main>
     );
   }
@@ -370,7 +348,7 @@ export default function Home() {
     return (
       <main className="setup-screen">
         <section className="setup-card" aria-labelledby="setup-title">
-          <div className="brand-mark" aria-hidden="true"><Code2 size={20} /></div>
+          <div className="brand-mark" aria-hidden="true"><PencilRuler size={20} /></div>
           <h1 id="setup-title">Connect your workspace.</h1>
           <p className="muted">
             Add your Supabase project credentials to enable the question bank and optional accounts.
@@ -388,19 +366,15 @@ export default function Home() {
     <main className="app-shell">
       <aside className="sidebar">
         <div className="side-brand">
-          <div className="brand-mark" aria-hidden="true"><Code2 size={19} /></div>
-          <span className="brand-name">QB<span className="brand-dot">.</span></span>
+          <div className="brand-mark" aria-hidden="true"><PencilRuler size={19} /></div>
+          <span className="brand-name">Q<span className="brand-dot">.</span></span>
         </div>
 
         <nav className="nav-stack" aria-label="Workspace navigation">
           <div className="nav-group">
             <Link className="nav-item active" aria-current="page" href="/">
               <BookOpen size={17} />
-              <span>SPM Question Bank</span>
-            </Link>
-            <Link className="nav-item" href="/theory">
-              <BookOpen size={17} />
-              <span>Theory Questions</span>
+              <span>Engineering Drawing Questions</span>
             </Link>
           </div>
         </nav>
@@ -433,7 +407,7 @@ export default function Home() {
           <div className="breadcrumb" aria-label="Breadcrumb">
             <span>Workspace</span>
             <span className="breadcrumb-separator" aria-hidden="true">/</span>
-            <b>SPM Question Bank</b>
+            <b>Engineering Drawing Questions</b>
           </div>
           <div className="top-actions">
             <span className="live-indicator">
@@ -475,7 +449,7 @@ export default function Home() {
 
         <div className="page-content">
           <div className="welcome-row">
-            <h1>SPM Question Bank</h1>
+            <h1>Engineering Drawing Questions</h1>
           </div>
 
           {notice && (
@@ -542,20 +516,21 @@ export default function Home() {
                 />
               </label>
               <label className="select-wrap">
-                <span className="filter-label">Module</span>
-                <select aria-label="Filter by module" value={moduleFilter} onChange={(e) => setModuleFilter(e.target.value)}>
-                  <option value={ALL_MODULES}>All modules</option>
-                  <option value="2">Module 2</option>
-                  <option value="3">Module 3</option>
-                  <option value="4">Module 4</option>
+                <span className="filter-label">Sheet</span>
+                <select aria-label="Filter by sheet" value={sheetFilter} onChange={(e) => setSheetFilter(e.target.value)}>
+                  <option value={ALL_SHEETS}>All sheets</option>
+                  {[1, 2, 3, 4, 5].map((sheet) => (
+                    <option key={sheet} value={String(sheet)}>Sheet {sheet}</option>
+                  ))}
                 </select>
               </label>
               <label className="select-wrap">
-                <span className="filter-label">Level</span>
-                <select aria-label="Filter by question level" value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)}>
-                  <option value={ALL_LEVELS}>All levels</option>
-                  <option value="Easy">Easy</option>
-                  <option value="Developed">Developed</option>
+                <span className="filter-label">Course outcome</span>
+                <select aria-label="Filter by course outcome" value={outcomeFilter} onChange={(e) => setOutcomeFilter(e.target.value)}>
+                  <option value={ALL_OUTCOMES}>All outcomes</option>
+                  {["CO 1", "CO 2", "CO 3", "CO 4", "CO 5"].map((outcome) => (
+                    <option key={outcome} value={outcome}>{outcome}</option>
+                  ))}
                 </select>
               </label>
               <label className="select-wrap topic-select-wrap">
@@ -567,24 +542,15 @@ export default function Home() {
                   ))}
                 </select>
               </label>
-              <button
-                type="button"
-                className={`ese-filter-btn${eseOnly ? " active" : ""}`}
-                aria-pressed={eseOnly}
-                onClick={() => setEseOnly((value) => !value)}
-              >
-                <Filter size={14} aria-hidden="true" />
-                ESE only
-              </button>
               <label className="select-wrap sort-select-wrap">
                 <span className="filter-label">Sort by</span>
                 <select
                   aria-label="Sort questions"
                   value={sortOrder}
-                  onChange={(e) => setSortOrder(e.target.value as "recent" | "section")}
+                  onChange={(e) => setSortOrder(e.target.value as "recent" | "sheet")}
                 >
+                  <option value="sheet">Sheet and question order</option>
                   <option value="recent">Recently added</option>
-                  <option value="section">Section order</option>
                 </select>
               </label>
               {session && (
@@ -609,7 +575,7 @@ export default function Home() {
               )}
             </div>
 
-            <div className="table-wrap" role="table" aria-label="Programming questions">
+            <div className="table-wrap" role="table" aria-label="Engineering drawing questions">
               <div className="table-head" role="row">
                 <span role="columnheader">Question</span>
                 <span role="columnheader">Topics</span>
@@ -632,16 +598,12 @@ export default function Home() {
                   >
                     <div className="problem-cell" role="cell">
                       <Link href={`/questions/${question.id}`} className="problem-link">
-                        <div className="problem-mark" aria-hidden="true"><Code2 size={15} /></div>
+                        <div className="problem-mark" aria-hidden="true"><PencilRuler size={15} /></div>
                         <div className="problem-title">
-                          {(question.source_tag || question.ese_marks) && (
+                          {(question.source_tag || question.course_outcome) && (
                             <div className="problem-meta-row">
                               {question.source_tag && <span className="source-tag">{getReadableSourceTag(question.source_tag)}</span>}
-                              {question.ese_marks && (
-                                <span className="ese-marks-badge ese-marks-badge-small">
-                                  <Star size={12} aria-hidden="true" />{question.ese_marks} marks
-                                </span>
-                              )}
+                              {question.course_outcome && <span className="general-tag">{question.course_outcome}</span>}
                             </div>
                           )}
                           <b className="title-clamp">{getShortTitle(question.title)}</b>
@@ -725,7 +687,7 @@ export default function Home() {
                     {loadFailed
                       ? "Check your connection, then try again."
                       : hasFilters
-                        ? "Try changing your search, module, level, topic or other filters."
+                        ? "Try changing your search, sheet, course outcome, topic or other filters."
                         : "Questions will appear here when the workspace administrator adds them."}
                   </span>
                   {loadFailed ? (
@@ -781,7 +743,7 @@ export default function Home() {
             <p className="muted auth-modal-copy">
               {authMode === "reset"
                 ? "Enter the email address on your account and we’ll send you a reset link."
-                : "Browse QB without signing in. An account lets you save your own progress."}
+                : "Browse questions without signing in. An account lets you save your progress."}
             </p>
             <form onSubmit={handleAuth} className="auth-form">
               {authMode !== "reset" && (
@@ -863,7 +825,7 @@ export default function Home() {
               </button>
             </form>
             <p className="auth-switch">
-              {authMode === "login" ? "New to QB?" : authMode === "signup" ? "Already have an account?" : "Remembered it?"}{" "}
+              {authMode === "login" ? "New to Q?" : authMode === "signup" ? "Already have an account?" : "Remembered it?"}{" "}
               <button
                 type="button"
                 onClick={() => {

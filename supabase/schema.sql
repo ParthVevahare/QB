@@ -1,13 +1,17 @@
--- QB database setup. Run this entire file in Supabase SQL Editor.
+-- Engineering Drawing Questions database setup. Run this in Supabase SQL Editor.
 create extension if not exists pgcrypto;
 
 create table if not exists public.questions (
   id uuid primary key default gen_random_uuid(),
   title text not null,
-  platform text not null default 'Custom' check (platform in ('LeetCode','Codeforces','CodeChef','Custom')),
-  difficulty text not null default 'Medium' check (difficulty in ('Easy','Medium','Hard')),
+  source_tag text unique,
+  sheet_number integer not null check (sheet_number between 1 and 5),
+  question_number integer not null check (question_number > 0),
+  course_outcome text not null,
   topics text[] not null default '{}',
-  year integer,
+  question_image_url text,
+  answer_image_url text,
+  year integer not null default 2026,
   url text,
   created_by uuid references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
@@ -33,7 +37,6 @@ alter table public.questions enable row level security;
 alter table public.user_progress enable row level security;
 alter table public.bookmarks enable row level security;
 
--- Visitors can read the question bank. No client account can create or edit questions.
 drop policy if exists "Read shared and own questions" on public.questions;
 create policy "Read question bank" on public.questions
 for select to anon, authenticated using (true);
@@ -50,5 +53,6 @@ drop policy if exists "Manage own bookmarks" on public.bookmarks;
 create policy "Manage own bookmarks" on public.bookmarks
 for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 
-create index if not exists questions_created_by_idx on public.questions(created_by);
+create unique index if not exists questions_source_tag_uidx on public.questions(source_tag);
+create index if not exists questions_sheet_question_idx on public.questions(sheet_number, question_number);
 create index if not exists user_progress_user_status_idx on public.user_progress(user_id, status);
