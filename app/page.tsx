@@ -6,6 +6,10 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { PasswordField } from "@/components/password-field";
 import {
+  compareQuestionOrder,
+  getSourceGroup,
+  getSourceGroupLabel,
+  getSourceGroupOrder,
   getShortTitle,
   getReadableSourceTag,
   mapQuestion,
@@ -29,7 +33,7 @@ type NoticeTone = "info" | "error";
 
 const ALL_TOPICS = "All topics";
 const ALL_STATUS = "all";
-const ALL_SHEETS = "all";
+const ALL_SOURCES = "all";
 const ALL_OUTCOMES = "all";
 const PAGE_SIZE = 25;
 
@@ -50,7 +54,7 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<Status | typeof ALL_STATUS>(ALL_STATUS);
   const [topicFilter, setTopicFilter] = useState(ALL_TOPICS);
-  const [sheetFilter, setSheetFilter] = useState(ALL_SHEETS);
+  const [sourceFilter, setSourceFilter] = useState(ALL_SOURCES);
   const [outcomeFilter, setOutcomeFilter] = useState(ALL_OUTCOMES);
   const [sortOrder, setSortOrder] = useState<"recent" | "sheet">("sheet");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -178,6 +182,8 @@ export default function Home() {
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [questions]);
 
+  const sourceGroups = useMemo(() => [...new Set(questions.map((q) => getSourceGroup(q.source_tag)).filter((group): group is string => Boolean(group)))].sort((a, b) => getSourceGroupOrder(a) - getSourceGroupOrder(b)), [questions]);
+
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return questions.filter((q) => {
@@ -186,11 +192,11 @@ export default function Home() {
         searchable.includes(needle) &&
         (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
         (statusFilter === ALL_STATUS || q.status === statusFilter) &&
-        (sheetFilter === ALL_SHEETS || String(q.sheet_number ?? "") === sheetFilter) &&
+        (sourceFilter === ALL_SOURCES || getSourceGroup(q.source_tag) === sourceFilter) &&
         (outcomeFilter === ALL_OUTCOMES || q.course_outcome === outcomeFilter)
       );
     });
-  }, [questions, query, topicFilter, statusFilter, sheetFilter, outcomeFilter]);
+  }, [questions, query, topicFilter, statusFilter, sourceFilter, outcomeFilter]);
 
   const sorted = useMemo(() => {
     if (sortOrder !== "sheet") return filtered;
@@ -201,11 +207,11 @@ export default function Home() {
   }, [filtered, sortOrder]);
 
   // Reset pagination whenever filters change
-  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, sheetFilter, outcomeFilter, sortOrder]);
+  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, sourceFilter, outcomeFilter, sortOrder]);
 
   const shown = sorted.slice(0, visible);
   const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS ||
-    sheetFilter !== ALL_SHEETS || outcomeFilter !== ALL_OUTCOMES;
+    sourceFilter !== ALL_SOURCES || outcomeFilter !== ALL_OUTCOMES;
 
   const solved = questions.filter((q) => q.status === "solved").length;
   const attempted = questions.filter((q) => q.status === "attempted").length;
@@ -230,7 +236,7 @@ export default function Home() {
     setQuery("");
     setTopicFilter(ALL_TOPICS);
     setStatusFilter(ALL_STATUS);
-    setSheetFilter(ALL_SHEETS);
+    setSourceFilter(ALL_SOURCES);
     setOutcomeFilter(ALL_OUTCOMES);
   }
 
@@ -516,11 +522,11 @@ export default function Home() {
                 />
               </label>
               <label className="select-wrap">
-                <span className="filter-label">Sheet</span>
-                <select aria-label="Filter by sheet" value={sheetFilter} onChange={(e) => setSheetFilter(e.target.value)}>
-                  <option value={ALL_SHEETS}>All sheets</option>
-                  {[1, 2, 3, 4, 5].map((sheet) => (
-                    <option key={sheet} value={String(sheet)}>Sheet {sheet}</option>
+                <span className="filter-label">Source</span>
+                <select aria-label="Filter by source" value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)}>
+                  <option value={ALL_SOURCES}>All sources</option>
+                  {sourceGroups.map((group) => (
+                    <option key={group} value={group}>{getSourceGroupLabel(group)}</option>
                   ))}
                 </select>
               </label>
@@ -549,7 +555,7 @@ export default function Home() {
                   value={sortOrder}
                   onChange={(e) => setSortOrder(e.target.value as "recent" | "sheet")}
                 >
-                  <option value="sheet">Sheet and question order</option>
+                  <option value="sheet">Source and question order</option>
                   <option value="recent">Recently added</option>
                 </select>
               </label>
