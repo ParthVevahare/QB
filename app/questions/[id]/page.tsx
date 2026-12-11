@@ -301,7 +301,7 @@ export default function QuestionPage() {
                           <p className="answer-unavailable">
                             {question.source_tag === "S3-Q2"
                               ? "Check the dimensions on this submitted drawing: it shows Ø40 mm × 65 mm, while this prompt asks for Ø50 mm × 70 mm."
-                              : "This submitted drawing needs a dimension check against the prompt."}
+                              : "Reference drawing only. Its dimensions differ from this question. Use the dimensions in the procedure above."}
                           </p>
                         )}
                         {question.answer_image_url ? (
