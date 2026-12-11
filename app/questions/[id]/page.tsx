@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
-import { mapQuestion, getReadableSourceTag, getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
+import { compareQuestionOrder, mapQuestion, getReadableSourceTag, getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 export default function QuestionPage() {
@@ -65,7 +65,7 @@ export default function QuestionPage() {
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) setQuestionListError(true);
-        else setQuestionList((data ?? []).map(mapQuestion));
+        else setQuestionList((data ?? []).map(mapQuestion).sort(compareQuestionOrder));
         setQuestionListLoading(false);
       });
     return () => {
