@@ -25,7 +25,7 @@ export function getSourceGroup(sourceTag: string | null): string | null {
 
 export function getSourceGroupLabel(group: string): string {
   if (group.startsWith("sheet-")) return `Assignment Sheet ${group.slice(6)}`;
-  if (group.startsWith("exam-")) return `Exam Set ${group.slice(5)}`;
+  if (group.startsWith("exam-")) return `ESE 2025 Set ${group.slice(5)}`;
   return group;
 }
 
@@ -46,11 +46,54 @@ export function compareQuestionOrder(
     (a.source_tag ?? "").localeCompare(b.source_tag ?? "");
 }
 
+const ANSWER_PDF_URLS: Record<string, string> = {
+  "S1-Q1": "/answer-pdfs/s1-q1.pdf",
+  "S1-Q2": "/answer-pdfs/s1-q2.pdf",
+  "S2-Q1": "/answer-pdfs/s2-q1.pdf",
+  "S2-Q2": "/answer-pdfs/s2-q2.pdf",
+  "S2-Q3": "/answer-pdfs/s2-q3.pdf",
+  "S2-Q4": "/answer-pdfs/s2-q4.pdf",
+  "S3-Q1": "/answer-pdfs/s3-q1.pdf",
+  "S3-Q2": "/answer-pdfs/s3-q2.pdf",
+  "S4-Q1": "/answer-pdfs/s4-q1.pdf",
+  "S4-Q2": "/answer-pdfs/s4-q2.pdf",
+  "S5-Q1": "/answer-pdfs/s5.pdf",
+  "S5-Q2": "/answer-pdfs/s5.pdf",
+  "M-Q1-A": "/answer-pdfs/exam-m-q1-a.pdf",
+  "M-Q1-B": "/answer-pdfs/exam-m-q1-b.pdf",
+  "M-Q2-A": "/answer-pdfs/exam-m-q2-a.pdf",
+  "M-Q2-B": "/answer-pdfs/exam-m-q2-b.pdf",
+  "M-Q3-A": "/answer-pdfs/exam-m-q3-a.pdf",
+  "M-Q3-B": "/answer-pdfs/exam-m-q3-b.pdf",
+  "P-Q1-A": "/answer-pdfs/exam-p-q1-a.pdf",
+  "P-Q1-B": "/answer-pdfs/exam-p-q1-b.pdf",
+  "P-Q2-A": "/answer-pdfs/exam-p-q2-a.pdf",
+  "P-Q2-B": "/answer-pdfs/exam-p-q2-b.pdf",
+  "P-Q3-A": "/answer-pdfs/exam-p-q3-a.pdf",
+  "P-Q3-B": "/answer-pdfs/exam-p-q3-b.pdf",
+  "Q-Q1-A": "/answer-pdfs/exam-q-q1-a.pdf",
+  "Q-Q1-B": "/answer-pdfs/exam-q-q1-b.pdf",
+  "Q-Q2-A": "/answer-pdfs/exam-q-q2-a.pdf",
+  "Q-Q2-B": "/answer-pdfs/exam-q-q2-b.pdf",
+  "Q-Q3-A": "/answer-pdfs/exam-q-q3-a.pdf",
+  "Q-Q3-B": "/answer-pdfs/exam-q-q3-b.pdf",
+  "R-Q1-A": "/answer-pdfs/exam-r-q1-a.pdf",
+  "R-Q1-B": "/answer-pdfs/exam-r-q1-b.pdf",
+  "R-Q2-A": "/answer-pdfs/exam-r-q2-a.pdf",
+  "R-Q2-B": "/answer-pdfs/exam-r-q2-b.pdf",
+  "R-Q3-A": "/answer-pdfs/exam-r-q3-a.pdf",
+  "R-Q3-B": "/answer-pdfs/exam-r-q3-b.pdf",
+};
+
+export function getAnswerPdfUrl(sourceTag: string | null): string | null {
+  return sourceTag ? ANSWER_PDF_URLS[sourceTag] ?? null : null;
+}
+
 export function getReadableSourceTag(sourceTag: string): string {
   const sheet = sourceTag.match(/^S(\d+)-Q(\d+)$/i);
   if (sheet) return `Sheet ${sheet[1]} · Question ${sheet[2]}`;
   const exam = sourceTag.match(/^([MPQR])-Q(\d+)(?:-([A-Z]))?$/i);
-  if (exam) return `Exam Set ${exam[1].toUpperCase()} · Q${exam[2]}${exam[3] ? `(${exam[3].toLowerCase()})` : ""}`;
+  if (exam) return `ESE 2025 Set ${exam[1].toUpperCase()} · Q${exam[2]}${exam[3] ? ` (${exam[3].toLowerCase()})` : ""}`;
   return sourceTag;
 }
 
