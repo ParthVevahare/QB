@@ -15,9 +15,43 @@ export type Question = {
   status: Status;
 };
 
+export function getSourceGroup(sourceTag: string | null): string | null {
+  if (!sourceTag) return null;
+  const sheet = sourceTag.match(/^S(\d+)-Q/i);
+  if (sheet) return `sheet-${sheet[1]}`;
+  const exam = sourceTag.match(/^([MPQR])-Q/i);
+  return exam ? `exam-${exam[1].toUpperCase()}` : null;
+}
+
+export function getSourceGroupLabel(group: string): string {
+  if (group.startsWith("sheet-")) return `Assignment Sheet ${group.slice(6)}`;
+  if (group.startsWith("exam-")) return `Exam Set ${group.slice(5)}`;
+  return group;
+}
+
+export function getSourceGroupOrder(group: string): number {
+  if (group.startsWith("sheet-")) return Number(group.slice(6));
+  if (group.startsWith("exam-")) return 10 + "MPQR".indexOf(group.slice(5));
+  return 99;
+}
+
+export function compareQuestionOrder(
+  a: Pick<Question, "source_tag" | "question_number">,
+  b: Pick<Question, "source_tag" | "question_number">,
+): number {
+  const groupA = getSourceGroup(a.source_tag) ?? "unknown";
+  const groupB = getSourceGroup(b.source_tag) ?? "unknown";
+  return getSourceGroupOrder(groupA) - getSourceGroupOrder(groupB) ||
+    (a.question_number ?? Number.MAX_SAFE_INTEGER) - (b.question_number ?? Number.MAX_SAFE_INTEGER) ||
+    (a.source_tag ?? "").localeCompare(b.source_tag ?? "");
+}
+
 export function getReadableSourceTag(sourceTag: string): string {
-  const match = sourceTag.match(/^S(\d+)-Q(\d+)$/i);
-  return match ? `Sheet ${match[1]} · Question ${match[2]}` : sourceTag;
+  const sheet = sourceTag.match(/^S(\d+)-Q(\d+)$/i);
+  if (sheet) return `Sheet ${sheet[1]} · Question ${sheet[2]}`;
+  const exam = sourceTag.match(/^([MPQR])-Q(\d+)(?:-([A-Z]))?$/i);
+  if (exam) return `Exam Set ${exam[1].toUpperCase()} · Q${exam[2]}${exam[3] ? `(${exam[3].toLowerCase()})` : ""}`;
+  return sourceTag;
 }
 
 export const STATUS_LABEL: Record<Status, string> = {
