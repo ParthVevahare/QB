@@ -45,7 +45,7 @@ const ANSWER_IMAGE_URLS: Record<string, string | null> = {
   "S2-Q3": "/answers/s2-q3.svg",
   "S2-Q4": "/answers/s2-q4.svg",
   "S3-Q1": "/answers/s3-q1.svg",
-  "S3-Q2": null,
+  "S3-Q2": "/answers/s3-q2.svg",
   "S4-Q1": "/answers/s4-q1.svg",
   "S4-Q2": "/answers/s4-q2.svg",
   "S5-Q1": "/answers/s5-q1.svg",
