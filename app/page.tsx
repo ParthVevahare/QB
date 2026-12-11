@@ -200,10 +200,7 @@ export default function Home() {
 
   const sorted = useMemo(() => {
     if (sortOrder !== "sheet") return filtered;
-    return [...filtered].sort((a, b) =>
-      (a.sheet_number ?? Number.MAX_SAFE_INTEGER) - (b.sheet_number ?? Number.MAX_SAFE_INTEGER) ||
-      (a.question_number ?? Number.MAX_SAFE_INTEGER) - (b.question_number ?? Number.MAX_SAFE_INTEGER)
-    );
+    return [...filtered].sort(compareQuestionOrder);
   }, [filtered, sortOrder]);
 
   // Reset pagination whenever filters change
