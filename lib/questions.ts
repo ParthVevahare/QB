@@ -140,9 +140,13 @@ const QUESTION_IMAGE_URLS: Record<string, string> = {
 export function mapQuestion(row: any): Question {
   const sourceTag = row.source_tag ?? "";
   const answerNeedsReview = ANSWERS_NEED_REVIEW.has(sourceTag);
+  const examAnswer = sourceTag.match(/^([MPQR])-Q(\\d+)-([AB])$/);
+  const examAnswerImageUrl = examAnswer
+    ? `/answers/exam-${examAnswer[1].toLowerCase()}-q${examAnswer[2]}-${examAnswer[3].toLowerCase()}.png`
+    : null;
   const answerImageUrl = Object.prototype.hasOwnProperty.call(ANSWER_IMAGE_URLS, sourceTag)
     ? ANSWER_IMAGE_URLS[sourceTag]
-    : row.answer_image_url ?? null;
+    : examAnswerImageUrl ?? row.answer_image_url ?? null;
   return {
     id: row.id,
     title: row.title,
