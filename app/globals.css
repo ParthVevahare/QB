@@ -549,6 +549,26 @@ a { color: inherit; }
 @media (max-width: 520px) {
   .answer-card { padding: 18px; }
 }
+.procedure-guide { display: grid; gap: 14px; margin-top: 18px; }
+.procedure-common, .procedure-specific {
+  border: 1px solid var(--line); border-radius: 9px; background: var(--surface-subtle);
+}
+.procedure-common summary {
+  padding: 14px 16px; color: var(--ink); cursor: pointer; font-size: 12px; font-weight: 650;
+}
+.procedure-common pre, .procedure-instructions {
+  color: var(--ink); font: 12px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.procedure-common pre { margin: 0; padding: 14px 16px 16px; border-top: 1px solid var(--line); }
+.procedure-specific { padding: 16px; }
+.procedure-source { margin: 0 0 8px; color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+.procedure-specific h3 { margin: 0 0 12px; color: var(--ink); font: 650 14px/1.5 var(--display); }
+.procedure-instructions { margin: 0; }
+@media (max-width: 520px) {
+  .procedure-common summary, .procedure-common pre, .procedure-specific { padding-left: 12px; padding-right: 12px; }
+  .procedure-common pre, .procedure-instructions { font-size: 11px; }
+}
+
 /* ---- Dark theme ---- */
 :root[data-theme="dark"] {
   color-scheme: dark;

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { compareQuestionOrder, mapQuestion, getAnswerPdfUrl, getReadableSourceTag, getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
+import { getCommonAutocadSetup, getProcedure } from "@/lib/procedures";
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 export default function QuestionPage() {
@@ -92,6 +93,7 @@ export default function QuestionPage() {
     }
   }
 
+  const procedure = getProcedure(question?.source_tag ?? null);
   const statementLines = question?.title.split("\n") ?? [];
   const questionIndex = questionList.findIndex((item) => item.id === id);
   const previousQuestionId = questionIndex > 0 ? questionList[questionIndex - 1].id : null;
@@ -263,10 +265,10 @@ export default function QuestionPage() {
               <section className="answer-card" aria-labelledby="answer-heading">
                 <div className="answer-heading-row">
                   <div>
-                    <p className="sample-kicker">Drawing solution</p>
-                    <h2 id="answer-heading">Answer drawing</h2>
+                    <p className="sample-kicker">{procedure ? "Step-by-step answer" : "Drawing solution"}</p>
+                    <h2 id="answer-heading">{procedure ? "Procedure" : "Answer drawing"}</h2>
                   </div>
-                  {question.answer_image_url && (
+                  {(question.answer_image_url || procedure) && (
                     <button
                       className="secondary-btn"
                       type="button"
@@ -274,14 +276,27 @@ export default function QuestionPage() {
                       aria-controls="answer-drawing"
                       onClick={() => setShowAnswer((visible) => !visible)}
                     >
-                      {showAnswer ? "Hide answer" : "Show answer"}
+                      {showAnswer ? (procedure ? "Hide procedure" : "Hide answer") : (procedure ? "Show procedure" : "Show answer")}
                     </button>
                   )}
                 </div>
-                {question.answer_image_url ? (
+                {(question.answer_image_url || procedure) ? (
                   <div id="answer-drawing" hidden={!showAnswer}>
                     {showAnswer && (
                       <>
+                        {procedure && (
+                          <div className="procedure-guide">
+                            <details className="procedure-common">
+                              <summary>Common AutoCAD setup and drawing tips</summary>
+                              <pre>{getCommonAutocadSetup()}</pre>
+                            </details>
+                            <div className="procedure-specific">
+                              <p className="procedure-source">Question specific steps</p>
+                              <h3>{procedure.heading}</h3>
+                              <pre className="procedure-instructions">{procedure.instructions}</pre>
+                            </div>
+                          </div>
+                        )}
                         {question.answer_needs_review && (
                           <p className="answer-unavailable">
                             {question.source_tag === "S3-Q2"
@@ -289,15 +304,19 @@ export default function QuestionPage() {
                               : "This submitted drawing needs a dimension check against the prompt."}
                           </p>
                         )}
-                        <figure className="answer-figure">
-                          <img src={question.answer_image_url} alt={`Submitted answer drawing for ${getShortTitle(question.title)}`} />
-                          <figcaption>
-                            Submitted drawing for {question.source_tag ? getReadableSourceTag(question.source_tag) : "this question"}
-                            {getAnswerPdfUrl(question.source_tag) && (
-                              <> · <a href={getAnswerPdfUrl(question.source_tag)!} target="_blank" rel="noreferrer">Open original PDF to zoom</a></>
-                            )}
-                          </figcaption>
-                        </figure>
+                        {question.answer_image_url ? (
+                          <figure className="answer-figure">
+                            <img src={question.answer_image_url} alt={`${procedure ? "Procedure drawing" : "Submitted answer drawing"} for ${getShortTitle(question.title)}`} />
+                            <figcaption>
+                              {procedure ? "Drawing for " : "Submitted drawing for "}{question.source_tag ? getReadableSourceTag(question.source_tag) : "this question"}
+                              {getAnswerPdfUrl(question.source_tag) && (
+                                <> · <a href={getAnswerPdfUrl(question.source_tag)!} target="_blank" rel="noreferrer">Open original PDF to zoom</a></>
+                              )}
+                            </figcaption>
+                          </figure>
+                        ) : (
+                          <p className="answer-unavailable">No drawing has been added for this question yet.</p>
+                        )}
                       </>
                     )}
                   </div>
