@@ -19,6 +19,7 @@ export default function QuestionPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  const [showAnswer, setShowAnswer] = useState(false);
   const activeQuestionRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
@@ -34,6 +35,7 @@ export default function QuestionPage() {
     setError("");
     setQuestion(null);
     setSaved(false);
+    setShowAnswer(false);
     supabase
       .from("questions")
       .select("id,title,source_tag,sheet_number,question_number,course_outcome,question_image_url,answer_image_url,topics,url,user_progress(status)")
@@ -216,11 +218,13 @@ export default function QuestionPage() {
                   {question.course_outcome && <span className="general-tag">{question.course_outcome}</span>}
                 </div>
 
-                {question.question_image_url && (
+                {question.question_image_url ? (
                   <figure className="question-figure">
                     <img src={question.question_image_url} alt={`Reference figure for ${getShortTitle(question.title)}`} />
-                    <figcaption>Reference figure</figcaption>
+                    <figcaption>Reference figure from the assignment sheet</figcaption>
                   </figure>
+                ) : (
+                  <p className="figure-unavailable">No reference figure was included for this prompt in the assignment PDF.</p>
                 )}
 
                 <div className="detail-statement">
@@ -262,16 +266,33 @@ export default function QuestionPage() {
                     <p className="sample-kicker">Drawing solution</p>
                     <h2 id="answer-heading">Answer drawing</h2>
                   </div>
+                  {question.answer_image_url && (
+                    <button
+                      className="secondary-btn"
+                      type="button"
+                      aria-expanded={showAnswer}
+                      aria-controls="answer-drawing"
+                      onClick={() => setShowAnswer((visible) => !visible)}
+                    >
+                      {showAnswer ? "Hide answer" : "Show answer"}
+                    </button>
+                  )}
                 </div>
                 {question.answer_image_url ? (
-                  <figure className="answer-figure">
-                    <img src={question.answer_image_url} alt={`Answer drawing for ${getShortTitle(question.title)}`} />
-                    <figcaption>Submitted drawing for {question.source_tag ? getReadableSourceTag(question.source_tag) : "this question"}</figcaption>
-                  </figure>
+                  <div id="answer-drawing" hidden={!showAnswer}>
+                    {showAnswer && (
+                      <figure className="answer-figure">
+                        <img src={question.answer_image_url} alt={`Answer drawing for ${getShortTitle(question.title)}`} />
+                        <figcaption>Submitted drawing for {question.source_tag ? getReadableSourceTag(question.source_tag) : "this question"}</figcaption>
+                      </figure>
+                    )}
+                  </div>
+                ) : question.answer_needs_review ? (
+                  <p className="answer-unavailable">The submitted drawing does not match this prompt, so it is hidden until a verified answer is available.</p>
                 ) : (
-                  <p className="answer-unavailable">The answer drawing for this question has not been added yet.</p>
+                  <p className="answer-unavailable">No answer drawing has been added for this question yet.</p>
                 )}
-              </section>
+              </section>>
             </>
           )}
         </div>

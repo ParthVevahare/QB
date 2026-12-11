@@ -12,7 +12,7 @@ First-year engineering students practicing Engineering Drawing who want a focuse
 
 ## Product Purpose
 
-Q is an Engineering Drawing question bank. Visitors browse the shared questions, source figures, and submitted answer drawings. Signed-in users can save personal progress.
+Q is an Engineering Drawing question bank. Visitors browse the shared questions and available source figures. Answer drawings stay hidden until requested; signed-in users can save personal progress.
 
 ## Positioning
 
@@ -45,6 +45,6 @@ Users browse by sheet, course outcome, topic, or progress status; open a questio
 ## Product Principles
 
 - Make it quick to find a question by sheet and topic.
-- Keep source figures and answer drawings visible and readable.
+- Keep source figures readable and reveal verified answer drawings only on request.
 - Let people browse before asking them to create an account.
 - Keep shared question management under the workspace owner's control.

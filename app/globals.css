@@ -701,3 +701,13 @@ a { color: inherit; }
   font-size: 11px;
   text-align: center;
 }
+
+.figure-unavailable {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  color: var(--muted);
+  background: var(--surface-subtle);
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  font-size: 12px;
+}

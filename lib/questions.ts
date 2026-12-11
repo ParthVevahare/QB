@@ -9,6 +9,7 @@ export type Question = {
   course_outcome: string | null;
   question_image_url: string | null;
   answer_image_url: string | null;
+  answer_needs_review: boolean;
   topics: string[];
   url: string | null;
   status: Status;
@@ -36,7 +37,28 @@ export function normalizeTopics(topics: string[] | null | undefined): string[] {
   return [...seen];
 }
 
+const ANSWER_IMAGE_URLS: Record<string, string | null> = {
+  "S1-Q1": "/answers/s1-q1.svg",
+  "S1-Q2": "/answers/s1-q2.svg",
+  "S2-Q1": null,
+  "S2-Q2": null,
+  "S2-Q3": "/answers/s2-q3.svg",
+  "S2-Q4": "/answers/s2-q4.svg",
+  "S3-Q1": "/answers/s3-q1.svg",
+  "S3-Q2": null,
+  "S4-Q1": "/answers/s4-q1.svg",
+  "S4-Q2": "/answers/s4-q2.svg",
+  "S5-Q1": "/answers/s5-q1.svg",
+  "S5-Q2": "/answers/s5-q2.svg",
+};
+const ANSWERS_NEED_REVIEW = new Set(["S2-Q1", "S2-Q2", "S3-Q2"]);
+
 export function mapQuestion(row: any): Question {
+  const sourceTag = row.source_tag ?? "";
+  const answerNeedsReview = ANSWERS_NEED_REVIEW.has(sourceTag);
+  const answerImageUrl = Object.prototype.hasOwnProperty.call(ANSWER_IMAGE_URLS, sourceTag)
+    ? ANSWER_IMAGE_URLS[sourceTag]
+    : row.answer_image_url ?? null;
   return {
     id: row.id,
     title: row.title,
@@ -45,7 +67,8 @@ export function mapQuestion(row: any): Question {
     question_number: row.question_number == null ? null : Number(row.question_number),
     course_outcome: row.course_outcome ?? null,
     question_image_url: row.question_image_url ?? null,
-    answer_image_url: row.answer_image_url ?? null,
+    answer_image_url: answerImageUrl,
+    answer_needs_review: answerNeedsReview,
     topics: normalizeTopics(row.topics),
     url: row.url ?? null,
     status: row.user_progress?.[0]?.status ?? "unsolved",

@@ -22,8 +22,9 @@ A focused question bank for first-year Engineering Drawing practice, with sheet 
 3. Create a Supabase project.
 4. In Supabase SQL Editor, run `supabase/schema.sql`.
 5. Run `supabase/engineering_drawing_2026.sql` to load the question set and answer-image paths.
-6. Copy `.env.example` to `.env.local` and fill in your Supabase Project URL and publishable/anon key.
-7. Run `npm run dev` and open http://localhost:3000.
+6. Run `supabase/migrations/20261211_fix_ed_answer_drawings.sql` to update individual image paths and clear answer drawings that do not match their prompt.
+7. Copy `.env.example` to `.env.local` and fill in your Supabase Project URL and publishable/anon key.
+8. Run `npm run dev` and open http://localhost:3000.
 
 The Engineering Drawing import replaces the old programming questions. Existing question progress and bookmarks are removed with those question rows because their records reference the old question IDs.
 
