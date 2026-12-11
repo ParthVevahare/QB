@@ -371,7 +371,7 @@ export default function Home() {
       <aside className="sidebar">
         <div className="side-brand">
           <div className="brand-mark" aria-hidden="true"><PencilRuler size={19} /></div>
-          <span className="brand-name">QB<span className="brand-dot">.</span></span>
+          <div className="brand-copy"><span className="brand-name">QB<span className="brand-dot">.</span></span><span className="brand-byline">by Parth V</span></div>
         </div>
 
         <nav className="nav-stack" aria-label="Workspace navigation">

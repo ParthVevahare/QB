@@ -74,6 +74,8 @@ a { color: inherit; }
   color: #fff; background: var(--blue); border-radius: 8px;
 }
 .brand-name { font-size: 20px; line-height: 1; font-weight: 780; letter-spacing: -.055em; }
+.brand-copy { display: grid; gap: 3px; align-content: center; }
+.brand-byline { color: #637187; font: 500 9px/1 var(--mono); letter-spacing: .035em; }
 .brand-dot { color: var(--orange); }
 .nav-stack { display: grid; gap: 26px; }
 .nav-label {
