@@ -733,3 +733,22 @@ a { color: inherit; }
   border-radius: 8px;
   font-size: 12px;
 }
+
+.answer-figure figcaption a {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto 2px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--action-blue);
+  color: white;
+  font: 650 14px/1.4 var(--mono);
+  text-decoration: none;
+}
+.answer-figure figcaption a:hover { background: var(--action-blue-hover); }
+.answer-figure figcaption a:focus-visible { outline: 3px solid #17243a; outline-offset: 3px; }
