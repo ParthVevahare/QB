@@ -281,10 +281,19 @@ export default function QuestionPage() {
                 {question.answer_image_url ? (
                   <div id="answer-drawing" hidden={!showAnswer}>
                     {showAnswer && (
-                      <figure className="answer-figure">
-                        <img src={question.answer_image_url} alt={`Answer drawing for ${getShortTitle(question.title)}`} />
-                        <figcaption>Submitted drawing for {question.source_tag ? getReadableSourceTag(question.source_tag) : "this question"}</figcaption>
-                      </figure>
+                      <>
+                        {question.answer_needs_review && (
+                          <p className="answer-unavailable">
+                            {question.source_tag === "S3-Q2"
+                              ? "Check the dimensions on this submitted drawing: it shows Ø40 mm × 65 mm, while this prompt asks for Ø50 mm × 70 mm."
+                              : "This submitted drawing needs a dimension check against the prompt."}
+                          </p>
+                        )}
+                        <figure className="answer-figure">
+                          <img src={question.answer_image_url} alt={`Submitted answer drawing for ${getShortTitle(question.title)}`} />
+                          <figcaption>Submitted drawing for {question.source_tag ? getReadableSourceTag(question.source_tag) : "this question"}</figcaption>
+                        </figure>
+                      </>
                     )}
                   </div>
                 ) : question.answer_needs_review ? (
