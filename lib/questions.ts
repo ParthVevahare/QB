@@ -19,7 +19,7 @@ export function getSourceGroup(sourceTag: string | null): string | null {
   if (!sourceTag) return null;
   const sheet = sourceTag.match(/^S(\d+)-Q/i);
   if (sheet) return `sheet-${sheet[1]}`;
-  const exam = sourceTag.match(/^([MPQR])-Q/i);
+  const exam = sourceTag.match(/^([ACMPQR])-Q/i);
   return exam ? `exam-${exam[1].toUpperCase()}` : null;
 }
 
@@ -31,7 +31,7 @@ export function getSourceGroupLabel(group: string): string {
 
 export function getSourceGroupOrder(group: string): number {
   if (group.startsWith("sheet-")) return Number(group.slice(6));
-  if (group.startsWith("exam-")) return 10 + "MPQR".indexOf(group.slice(5));
+  if (group.startsWith("exam-")) return 10 + "ACMPQR".indexOf(group.slice(5));
   return 99;
 }
 
@@ -89,7 +89,7 @@ export function getAnswerPdfUrl(sourceTag: string | null): string | null {
 export function getReadableSourceTag(sourceTag: string): string {
   const sheet = sourceTag.match(/^S(\d+)-Q(\d+)$/i);
   if (sheet) return `Sheet ${sheet[1]} · Question ${sheet[2]}`;
-  const exam = sourceTag.match(/^([MPQR])-Q(\d+)(?:-([A-Z]))?$/i);
+  const exam = sourceTag.match(/^([ACMPQR])-Q(\d+)(?:-([A-Z]))?$/i);
   if (exam) return `ESE 2025 Set ${exam[1].toUpperCase()} · Q${exam[2]}${exam[3] ? ` (${exam[3].toLowerCase()})` : ""}`;
   return sourceTag;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -37,6 +38,12 @@ export default function QuestionPage() {
     setQuestion(null);
     setSaved(false);
     setShowAnswer(false);
+    const paper = paperQuestion(id, session?.user.id);
+    if (paper) {
+      setQuestion(paper);
+      setLoading(false);
+      return;
+    }
     supabase
       .from("questions")
       .select("id,title,source_tag,sheet_number,question_number,course_outcome,question_image_url,answer_image_url,topics,url,user_progress(status)")
@@ -66,7 +73,7 @@ export default function QuestionPage() {
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) setQuestionListError(true);
-        else setQuestionList((data ?? []).map(mapQuestion).sort(compareQuestionOrder));
+        else setQuestionList(includePapers((data ?? []).map(mapQuestion), session?.user.id).sort(compareQuestionOrder));
         setQuestionListLoading(false);
       });
     return () => {
@@ -76,7 +83,9 @@ export default function QuestionPage() {
 
   async function updateStatus(next: Status) {
     if (!supabase || !session || !question) return;
-    const { error } = await supabase.from("user_progress").upsert(
+    const { error } = paperQuestion(question.id)
+      ? savePaperStatus(question.id, session.user.id, next)
+      : await supabase.from("user_progress").upsert(
       {
         user_id: session.user.id,
         question_id: question.id,
@@ -223,10 +232,10 @@ export default function QuestionPage() {
                 {question.question_image_url ? (
                   <figure className="question-figure">
                     <img src={question.question_image_url} alt={`Reference figure for ${getShortTitle(question.title)}`} />
-                    <figcaption>Reference figure from the assignment sheet</figcaption>
+                    <figcaption>Reference figure</figcaption>
                   </figure>
                 ) : (
-                  <p className="figure-unavailable">No reference figure was included for this prompt in the assignment PDF.</p>
+                  <p className="figure-unavailable">No reference figure was supplied for this question.</p>
                 )}
 
                 <div className="detail-statement">

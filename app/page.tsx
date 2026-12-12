@@ -1,5 +1,6 @@
 "use client";
 
+import { includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
@@ -165,12 +166,12 @@ export default function Home() {
       setNotice("Questions couldn’t be loaded. Check your connection and try again.");
       setNoticeTone("error");
     } else {
-      setQuestions((data ?? []).map(mapQuestion));
+      setQuestions(includePapers((data ?? []).map(mapQuestion), session?.user.id));
       setLoadFailed(false);
       setNotice("");
     }
     setLoading(false);
-  }, []);
+  }, [session?.user.id]);
 
   useEffect(() => {
     if (authReady && isSupabaseConfigured) loadQuestions();
@@ -312,7 +313,9 @@ export default function Home() {
     }
     if (!supabase) return;
 
-    const { error } = await supabase.from("user_progress").upsert(
+    const { error } = paperQuestion(question.id)
+      ? savePaperStatus(question.id, session.user.id, next)
+      : await supabase.from("user_progress").upsert(
       {
         user_id: session.user.id,
         question_id: question.id,
