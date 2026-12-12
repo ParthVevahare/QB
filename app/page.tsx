@@ -357,6 +357,7 @@ export default function Home() {
           <div className="welcome-row">
             <div>
               <h1>Question Bank<span className="brand-dot">.</span></h1>
+              <h2 id="question-section-title">Engineering Drawing</h2>
               {!session && isSupabaseConfigured && (
                 <p>
                   <button className="text-action" onClick={() => openAuth("login")}>Sign in to save progress</button>
@@ -406,9 +407,20 @@ export default function Home() {
 
           <section className="question-section" aria-labelledby="question-section-title">
             <div className="section-heading">
-              <h2 id="question-section-title">Engineering Drawing</h2>
-              {hasFilters && <button className="text-action clear-filters" onClick={clearFilters}>Clear filters</button>}
               <span className="question-count" role="status">{loading ? "Loading…" : filtered.length === total ? total + " questions" : filtered.length + " of " + total + " questions"}</span>
+              {hasFilters && <button className="text-action clear-filters" onClick={clearFilters}>Clear filters</button>}
+              {session && (
+                <a
+                  className="text-action feedback-link"
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSeHWM4Stj2-9yZHFaoLvrlQ_gyJG49MBzFckClachgjmW1Ebw/viewform?usp=publish-editor"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Give feedback
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              )}
             </div>
 
             <div className="filter-row" data-tracking={Boolean(session)}>

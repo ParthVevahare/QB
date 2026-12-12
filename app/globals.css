@@ -181,8 +181,6 @@ a { color: inherit; }
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
   min-height: 73px; padding: 16px 20px 13px;
 }
-.section-heading h2 { margin: 0 0 5px; color: var(--ink); font: 600 19px/1.2 var(--display); letter-spacing: -.025em; }
-.section-heading p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .question-count { color: var(--muted); font: 11px var(--sans); white-space: nowrap; }
 .search-box:focus-within, .select-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
 .search-box input { width: 100%; color: var(--ink); background: transparent; border: 0; outline: 0; font-size: 12px; }
@@ -528,7 +526,8 @@ a { color: inherit; }
 .summary-item strong { font: 800 23px var(--sans); }
 .question-section, .setup-card { border-radius: 16px; }
 .section-heading { min-height: auto; padding: 20px 24px 16px; }
-.section-heading h2 { margin: 0; font-weight: 820; font-size: 23px; }
+.welcome-row h2 { margin: 6px 0 0; color: var(--muted); font: 700 clamp(18px, 2vw, 23px)/1.3 var(--display); letter-spacing: -.015em; }
+.feedback-link { display: inline-flex; gap: 4px; align-items: center; min-height: 36px; margin-block: -6px; text-underline-offset: 3px; }
 .question-count { font: 650 14px var(--sans); }
 .filter-row { display: grid; grid-template-columns: 1.6fr 1fr .85fr 1.1fr .85fr; gap: 10px; padding: 0 24px 20px; }
 .filter-row[data-tracking="true"] { grid-template-columns: 1.4fr 1fr .85fr 1fr .85fr .85fr; }
@@ -597,7 +596,6 @@ html { scrollbar-color: var(--line-strong) var(--canvas); font-variant-numeric: 
   .filter-row, .filter-row[data-tracking="true"] { grid-template-columns: repeat(2, minmax(0,1fr)); padding: 0 14px 14px; gap: 8px; }
   .filter-row[data-tracking="true"] .search-box { grid-column: 1/-1; }
   .section-heading { padding: 18px 14px 14px; flex-wrap: wrap; gap: 4px; }
-  .section-heading h2 { font-size: 19px; }
   .question-count { font-size: 12px; }
   .topbar { height: 62px; padding-inline: 4%; }
   .live-indicator, .brand-byline { display: none; }
