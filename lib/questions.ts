@@ -47,6 +47,11 @@ export function compareQuestionOrder(
 }
 
 const ANSWER_PDF_URLS: Record<string, string> = {
+  "C-Q5": "/answer-pdfs/exam-c-q5.pdf",
+  "A-Q5": "/answer-pdfs/exam-a-q5.pdf",
+  "S3-Q2": "/answer-pdfs/s3-q2.pdf",
+  "S2-Q2": "/answer-pdfs/s2-q2.pdf",
+  "S2-Q1": "/answer-pdfs/s2-q1.pdf",
   "A-Q1-A": "/answer-pdfs/exam-a-q1-a.pdf",
   "A-Q1-B": "/answer-pdfs/exam-a-q1-b.pdf",
   "A-Q2-A": "/answer-pdfs/exam-a-q2-a.pdf",
@@ -124,20 +129,22 @@ export function normalizeTopics(topics: string[] | null | undefined): string[] {
 }
 
 const ANSWER_IMAGE_URLS: Record<string, string | null> = {
+  "C-Q5": "/answers/exam-c-q5.png",
+  "A-Q5": "/answers/exam-a-q5.png",
+  "S3-Q2": "/answers/s3-q2.png",
+  "S2-Q2": "/answers/s2-q2.png",
+  "S2-Q1": "/answers/s2-q1.png",
   "S1-Q1": "/answers/s1-q1.svg",
   "S1-Q2": "/answers/s1-q2.svg",
-  "S2-Q1": "/answers/s2-q1.svg",
-  "S2-Q2": "/answers/s2-q2.svg",
   "S2-Q3": "/answers/s2-q3.svg",
   "S2-Q4": "/answers/s2-q4.svg",
   "S3-Q1": "/answers/s3-q1.svg",
-  "S3-Q2": "/answers/s3-q2.svg",
   "S4-Q1": "/answers/s4-q1.svg",
   "S4-Q2": "/answers/s4-q2.svg",
   "S5-Q1": "/answers/s5-q1.svg",
   "S5-Q2": "/answers/s5-q2.svg",
 };
-const ANSWERS_NEED_REVIEW = new Set(["S2-Q1", "S2-Q2", "S3-Q2"]);
+const ANSWERS_NEED_REVIEW = new Set<string>();
 
 const QUESTION_IMAGE_URLS: Record<string, string> = {
   "S1-Q1": "/question-figures/s1-q1.svg",
