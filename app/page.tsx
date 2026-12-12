@@ -356,13 +356,15 @@ export default function Home() {
         <div className="page-content">
           <div className="welcome-row">
             <div>
-              <h1>Question bank</h1>
-              <p>
-                {session ? "Choose a question to practise or update your progress." : "Browse questions and solutions."}
-                {!session && isSupabaseConfigured && (
-                  <button className="text-action" onClick={() => openAuth("login")}>Sign in to save progress</button>
-                )}
-              </p>
+              <h1>Question Bank<span className="brand-dot">.</span></h1>
+              {!session && (
+                <p>
+                  Browse questions and solutions.
+                  {isSupabaseConfigured && (
+                    <button className="text-action" onClick={() => openAuth("login")}>Sign in to save progress</button>
+                  )}
+                </p>
+              )}
             </div>
             <div className="landscape" aria-hidden="true" />
           </div>

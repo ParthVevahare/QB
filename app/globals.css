@@ -10,19 +10,19 @@
   --sans: 'Nunito Sans', sans-serif;
   --display: var(--sans);
 
-  --canvas: #f7f6f3;
+  --canvas: #eaf3f0;
   --surface: #fff;
-  --surface-subtle: #f6f6f2;
-  --ink: #26212e;
-  --muted: #595361;
-  --quiet: #625d68;
-  --line: #e6e3e0;
-  --line-strong: #cdc9c8;
-  --accent: #136346;
-  --accent-strong: #13563e;
-  --accent-soft: #e0f3e9;
-  --action: #116043;
-  --action-hover: #09452f;
+  --surface-subtle: #f0f7f5;
+  --ink: #122e2c;
+  --muted: #415e5b;
+  --quiet: #526c68;
+  --line: #d6e6e0;
+  --line-strong: #adc7bf;
+  --accent: #00634d;
+  --accent-strong: #005440;
+  --accent-soft: #d9f5e9;
+  --action: #006349;
+  --action-hover: #004c39;
   --on-action: #fff;
   --green: #006048;
   --green-soft: #d8f6e9;
@@ -30,9 +30,9 @@
   --red-soft: #fff0f0;
   --updated-row: #d5f5e5;
   --spark: #fa6634;
-  --sky: #ffebdf;
-  --topic: #793e58;
-  --topic-bg: #fbe8ef;
+  --sky: radial-gradient(ellipse 38% 145% at 79% 40%, #ffdec7, #e0f1e7 56%, #c9ece5 100%);
+  --topic: #67407a;
+  --topic-bg: #f3eafb;
   --mountains: url('/winter-day.webp');
   --focus: color-mix(in srgb, var(--accent) 20%, transparent);
 }
