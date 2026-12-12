@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeToggle } from "@/components/appearance";
 import { includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -32,7 +33,7 @@ export default function QuestionPage() {
   }, []);
 
   useEffect(() => {
-    if (!supabase || !id) return;
+    if (!id) return;
     setLoading(true);
     setError("");
     setQuestion(null);
@@ -41,6 +42,11 @@ export default function QuestionPage() {
     const paper = paperQuestion(id, session?.user.id);
     if (paper) {
       setQuestion(paper);
+      setLoading(false);
+      return;
+    }
+    if (!supabase) {
+      setError("This question is unavailable in the local preview.");
       setLoading(false);
       return;
     }
@@ -59,6 +65,7 @@ export default function QuestionPage() {
 
   useEffect(() => {
     if (!supabase) {
+      setQuestionList(includePapers([]).sort(compareQuestionOrder));
       setQuestionListLoading(false);
       return;
     }
@@ -119,6 +126,7 @@ export default function QuestionPage() {
   return (
     <main className="detail-page">
       <div className="detail-toolbar">
+        <ThemeToggle />
         <Link href="/" className="back-link">
           <ArrowLeft size={16} /> Back to questions
         </Link>
@@ -221,6 +229,7 @@ export default function QuestionPage() {
           ) : (
             <>
               <article className="detail-card">
+                <h1 className="visually-hidden">{question.source_tag || "Question"}</h1>
                 <div className="detail-meta">
                   {question.source_tag && <span className="source-tag">{getReadableSourceTag(question.source_tag)}</span>}
                   {question.topics.map((topic) => (
@@ -260,7 +269,7 @@ export default function QuestionPage() {
                       {saved && <span className="saved-flag" role="status" aria-live="polite">Saved</span>}
                     </label>
                   ) : (
-                    <Link href="/" className="text-action">Sign in on the dashboard to track progress</Link>
+                    supabase && <Link href="/" className="text-action">Return to the question bank to sign in</Link>
                   )}
 
                   {question.url && (

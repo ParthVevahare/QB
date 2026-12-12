@@ -3,8 +3,8 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "QB — Engineering Drawing Questions",
-  description: "Question sheets, course outcomes, and drawing answers for Engineering Drawing."
+  title: "QB — Question Bank",
+  description: "Browse practice questions, review solutions and track your progress."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -13,7 +13,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try { if (localStorage.getItem("qb-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}`,
+            __html: `(function(){
+              var mode;
+              try { mode = localStorage.getItem("qb-theme"); } catch {}
+              if (mode !== "light" && mode !== "dark") {
+                mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+              }
+              document.documentElement.dataset.theme = mode;
+            })();`,
           }}
         />
       </head>

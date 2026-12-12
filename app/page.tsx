@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeToggle } from "@/components/appearance";
 import { includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
@@ -20,10 +21,9 @@ import {
 } from "@/lib/questions";
 import {
   ArrowUpRight,
-  BookOpen,
   CheckCircle2,
   ChevronRight,
-  PencilRuler,
+  Layers,
   LogIn,
   LogOut,
   Search,
@@ -59,7 +59,6 @@ export default function Home() {
   const [sourceFilter, setSourceFilter] = useState(ALL_SOURCES);
   const [outcomeFilter, setOutcomeFilter] = useState(ALL_OUTCOMES);
   const [sortOrder, setSortOrder] = useState<"recent" | "sheet">("sheet");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [recentlyUpdated, setRecentlyUpdated] = useState<string | null>(null);
   const updateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -67,21 +66,9 @@ export default function Home() {
   const authTriggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    let preferredTheme: "light" | "dark" = "light";
-    try {
-      const savedTheme = window.localStorage.getItem("qb-theme");
-      if (savedTheme === "light" || savedTheme === "dark") {
-        preferredTheme = savedTheme;
-      }
-    } catch {
-      // Keep the default theme when storage is unavailable.
-    }
-    document.documentElement.dataset.theme = preferredTheme;
-    setTheme(preferredTheme);
-  }, []);
-
-  useEffect(() => {
     if (!supabase) {
+      setQuestions(includePapers([]));
+      setLoading(false);
       setAuthReady(true);
       return;
     }
@@ -239,17 +226,6 @@ export default function Home() {
     setOutcomeFilter(ALL_OUTCOMES);
   }
 
-  function toggleTheme() {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = nextTheme;
-    setTheme(nextTheme);
-    try {
-      window.localStorage.setItem("qb-theme", nextTheme);
-    } catch {
-      // The selected theme still applies for this page view.
-    }
-  }
-
   async function handleOAuthSignIn(provider: "google" | "github") {
     if (!supabase) {
       setAuthError("Sign-in is unavailable right now. Please try again later.");
@@ -351,77 +327,18 @@ export default function Home() {
     );
   }
 
-  if (!isSupabaseConfigured) {
-    return (
-      <main className="setup-screen">
-        <section className="setup-card" aria-labelledby="setup-title">
-          <div className="brand-mark" aria-hidden="true"><PencilRuler size={20} /></div>
-          <h1 id="setup-title">Connect your workspace.</h1>
-          <p className="muted">
-            Add your Supabase project credentials to enable the question bank and optional accounts.
-          </p>
-          <div className="code-panel">
-            <code>NEXT_PUBLIC_SUPABASE_URL=…</code>
-            <code>NEXT_PUBLIC_SUPABASE_ANON_KEY=…</code>
-          </div>
-        </section>
-      </main>
-    );
-  }
-
   return (
     <main className="app-shell">
-      <aside className="sidebar">
-        <div className="side-brand">
-          <div className="brand-mark" aria-hidden="true"><PencilRuler size={19} /></div>
-          <div className="brand-copy"><span className="brand-name">QB<span className="brand-dot">.</span></span><span className="brand-byline">by Parth V</span></div>
-        </div>
-
-        <nav className="nav-stack" aria-label="Workspace navigation">
-          <div className="nav-group">
-            <Link className="nav-item active" aria-current="page" href="/">
-              <BookOpen size={17} />
-              <span>Engineering Drawing Questions</span>
-            </Link>
-          </div>
-        </nav>
-
-        <div className="sidebar-bottom">
-          {session ? (
-            <div className="user-chip">
-              <div className="avatar" aria-hidden="true">
-                {session.user.email?.[0]?.toUpperCase() ?? "U"}
-              </div>
-              <div className="user-meta">
-                <b>{session.user.email?.split("@")[0]}</b>
-                <span>{session.user.email}</span>
-              </div>
-              <button className="icon-btn" title="Sign out" onClick={signOut} aria-label="Sign out">
-                <LogOut size={16} />
-              </button>
-            </div>
-          ) : (
-            <div className="sidebar-note">
-              <span className="guest-dot" aria-hidden="true" />
-              Browsing as a guest
-            </div>
-          )}
-        </div>
-      </aside>
-
       <section className="main-area">
         <header className="topbar">
-          <div className="breadcrumb" aria-label="Breadcrumb">
-            <span>Workspace</span>
-            <span className="breadcrumb-separator" aria-hidden="true">/</span>
-            <b>Engineering Drawing Questions</b>
-          </div>
+          <Link className="side-brand" href="/">
+            <Layers size={23} aria-hidden="true" />
+            <span className="brand-name">QB<span className="brand-dot">.</span></span>
+            <span className="brand-byline">by Parth V</span>
+          </Link>
           <div className="top-actions">
-            <span className="live-indicator">
-              <i aria-hidden="true" />
-              {session ? "Progress synced" : "Guest access"}
-            </span>
-            {session ? (
+            {session && <span className="live-indicator" title={session.user.email}>{session.user.email}</span>}
+            {isSupabaseConfigured && (session ? (
               <button className="secondary-btn account-top" onClick={signOut}>
                 <LogOut size={15} />
                 Sign out
@@ -431,32 +348,23 @@ export default function Home() {
                 <LogIn size={16} />
                 Sign in
               </button>
-            )}
-            <button
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              aria-pressed={theme === "dark"}
-              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            >
-              {theme === "dark" ? (
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <circle cx="12" cy="12" r="3.7" />
-                  <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2.5 12h2m15 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z" />
-                  <path d="M16.7 4.5v3.2m-1.6-1.6h3.2" />
-                </svg>
-              )}
-            </button>
+            ))}
+            <ThemeToggle />
           </div>
         </header>
 
         <div className="page-content">
           <div className="welcome-row">
-            <h1>Engineering Drawing Questions</h1>
+            <div>
+              <h1>Question bank</h1>
+              <p>
+                {session ? "Choose a question to practise or update your progress." : "Browse questions and solutions."}
+                {!session && isSupabaseConfigured && (
+                  <button className="text-action" onClick={() => openAuth("login")}>Sign in to save progress</button>
+                )}
+              </p>
+            </div>
+            <div className="landscape" aria-hidden="true" />
           </div>
 
           {notice && (
@@ -472,45 +380,39 @@ export default function Home() {
             </div>
           )}
 
-          <div className="summary-strip" aria-label="Question progress summary">
+          {session && (<div className="summary-strip" aria-label="Question progress summary">
             <div className="summary-item">
               <span>Total questions</span>
               <strong>{total}</strong>
             </div>
             <div className="summary-item solved">
               <span>Completed</span>
-              <strong>{session ? solved : "—"}</strong>
+              <strong>{solved}</strong>
             </div>
             <div className="summary-item attempted">
               <span>In progress</span>
-              <strong>{session ? attempted : "—"}</strong>
+              <strong>{attempted}</strong>
             </div>
             <div className="summary-item remaining-summary">
               <span>Not started</span>
-              <strong>{session ? unsolved : "—"}</strong>
+              <strong>{unsolved}</strong>
             </div>
             <div className="summary-context">
               <span className="summary-progress">
-                <span style={{ width: `${session ? percent : 0}%` }} />
+                <span style={{ width: `${percent}%` }} />
               </span>
-              <small>{session ? `${percent}% completed` : "Sign in to save personal progress."}</small>
+              <small>{percent + "% completed"}</small>
             </div>
-          </div>
+          </div>)}
 
           <section className="question-section" aria-labelledby="question-section-title">
             <div className="section-heading">
-              <div>
-                <h2 id="question-section-title">Questions</h2>
-                <p className="muted">
-                  {session
-                    ? "Open a question to read it in full and update your status."
-                    : "Browse freely. Sign in when you want to save your progress."}
-                </p>
-              </div>
-              <span className="question-count">{filtered.length} shown</span>
+              <h2 id="question-section-title">Engineering Drawing</h2>
+              {hasFilters && <button className="text-action clear-filters" onClick={clearFilters}>Clear filters</button>}
+              <span className="question-count" role="status">{loading ? "Loading…" : filtered.length === total ? total + " questions" : filtered.length + " of " + total + " questions"}</span>
             </div>
 
-            <div className="filter-row">
+            <div className="filter-row" data-tracking={Boolean(session)}>
               <label className="search-box">
                 <Search size={17} aria-hidden="true" />
                 <span className="visually-hidden">Search questions or topics</span>
@@ -557,7 +459,7 @@ export default function Home() {
                   value={sortOrder}
                   onChange={(e) => setSortOrder(e.target.value as "recent" | "sheet")}
                 >
-                  <option value="sheet">Source and question order</option>
+                  <option value="sheet">Source order</option>
                   <option value="recent">Recently added</option>
                 </select>
               </label>
@@ -576,20 +478,16 @@ export default function Home() {
                   </select>
                 </label>
               )}
-              {hasFilters && (
-                <button className="secondary-btn" onClick={clearFilters}>
-                  <X size={14} /> Clear
-                </button>
-              )}
+
             </div>
 
-            <div className="table-wrap" role="table" aria-label="Engineering drawing questions">
-              <div className="table-head" role="row">
+            <div className="table-wrap" data-tracking={Boolean(session)} role={loading || !shown.length ? "group" : "table"} aria-label="Questions">
+              {!loading && shown.length > 0 && <div className="table-head" role="row">
                 <span role="columnheader">Question</span>
                 <span role="columnheader">Topics</span>
-                <span role="columnheader">Your status</span>
-                <span className="open-heading" role="columnheader">Link</span>
-              </div>
+                {session && <span role="columnheader">Your status</span>}
+                <span className="open-heading" role="columnheader"><span className="visually-hidden">Open</span></span>
+              </div>}
 
               {loading ? (
                 <div className="empty-state loading-state" role="status" aria-live="polite">
@@ -606,7 +504,6 @@ export default function Home() {
                   >
                     <div className="problem-cell" role="cell">
                       <Link href={`/questions/${question.id}`} className="problem-link">
-                        <div className="problem-mark" aria-hidden="true"><PencilRuler size={15} /></div>
                         <div className="problem-title">
                           {(question.source_tag || question.course_outcome) && (
                             <div className="problem-meta-row">
@@ -616,7 +513,6 @@ export default function Home() {
                           )}
                           <b className="title-clamp">{getShortTitle(question.title)}</b>
                         </div>
-                        <ChevronRight size={16} className="row-chevron" aria-hidden="true" />
                       </Link>
                     </div>
 
@@ -625,6 +521,7 @@ export default function Home() {
                         question.topics.slice(0, 3).map((topic) => (
                           <button
                             key={`${question.id}-${topic}`}
+                            aria-pressed={topicFilter === topic}
                             className={`tag-btn${topicFilter === topic ? " active" : ""}`}
                             onClick={() => setTopicFilter(topic)}
                             title={`Filter by ${topic}`}
@@ -640,8 +537,8 @@ export default function Home() {
                       )}
                     </div>
 
-                    <div className="status-cell" role="cell">
-                      {session ? (
+                    {session && (
+                      <div className="status-cell" role="cell">
                         <label className="status-control">
                           <span className="visually-hidden">
                             Progress for {getShortTitle(question.title)}
@@ -656,12 +553,8 @@ export default function Home() {
                             <option value="solved">{STATUS_LABEL.solved}</option>
                           </select>
                         </label>
-                      ) : (
-                        <button className="text-action" onClick={() => openAuth("login")}>
-                          Sign in to track
-                        </button>
-                      )}
-                    </div>
+                      </div>
+                    )}
 
                     <div className="open-cell" role="cell">
                       {question.url ? (
@@ -676,14 +569,13 @@ export default function Home() {
                           <ArrowUpRight size={17} />
                         </a>
                       ) : (
-                        <span className="open-link disabled" aria-label="No link available">—</span>
+                        <Link className="open-link" href={`/questions/${question.id}`} tabIndex={-1} aria-label={`Read ${getShortTitle(question.title)}`}><ChevronRight size={18} /></Link>
                       )}
                     </div>
                   </div>
                 ))
               ) : (
                 <div className="empty-state">
-                  <div className="empty-icon" aria-hidden="true"><BookOpen size={20} /></div>
                   <b>
                     {loadFailed
                       ? "Couldn’t load questions"
@@ -719,10 +611,20 @@ export default function Home() {
               <span>Showing {shown.length} of {filtered.length} questions</span>
               <span className="footer-status">
                 <CheckCircle2 size={15} aria-hidden="true" />
-                {session ? "Progress is saved to your account" : "Sign-in is optional"}
+                {!isSupabaseConfigured ? "Local preview" : session ? "Tracking progress" : "Sign-in is optional"}
               </span>
             </div>
           </section>
+          {!isSupabaseConfigured && (
+            <details className="setup-note">
+              <summary>Local preview · Connect your workspace</summary>
+              <p>Only bundled questions are available. To load the full collection and enable accounts, set these variables in .env.local and restart QB.</p>
+              <div className="code-panel">
+                <code>NEXT_PUBLIC_SUPABASE_URL=…</code>
+                <code>NEXT_PUBLIC_SUPABASE_ANON_KEY=…</code>
+              </div>
+            </details>
+          )}
         </div>
       </section>
 
@@ -833,7 +735,7 @@ export default function Home() {
               </button>
             </form>
             <p className="auth-switch">
-              {authMode === "login" ? "New to Q?" : authMode === "signup" ? "Already have an account?" : "Remembered it?"}{" "}
+              {authMode === "login" ? "New to QB?" : authMode === "signup" ? "Already have an account?" : "Remembered it?"}{" "}
               <button
                 type="button"
                 onClick={() => {

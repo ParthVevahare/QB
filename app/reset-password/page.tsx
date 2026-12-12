@@ -1,8 +1,9 @@
 "use client";
 
+import { ThemeToggle } from "@/components/appearance";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PasswordField } from "@/components/password-field";
 import { supabase } from "@/lib/supabase";
 
@@ -51,7 +52,7 @@ export default function ResetPasswordPage() {
   return (
     <main className="reset-screen">
       <section className="setup-card reset-card" aria-labelledby="reset-title">
-        <div className="brand-mark" aria-hidden="true"><Code2 size={20} /></div>
+        <ThemeToggle />
         <p className="modal-context">Account security</p>
         <h1 id="reset-title">Choose a new password</h1>
 
