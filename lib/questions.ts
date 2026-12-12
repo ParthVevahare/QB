@@ -47,6 +47,18 @@ export function compareQuestionOrder(
 }
 
 const ANSWER_PDF_URLS: Record<string, string> = {
+  "A-Q1-A": "/answer-pdfs/exam-a-q1-a.pdf",
+  "A-Q1-B": "/answer-pdfs/exam-a-q1-b.pdf",
+  "A-Q2-A": "/answer-pdfs/exam-a-q2-a.pdf",
+  "A-Q2-B": "/answer-pdfs/exam-a-q2-b.pdf",
+  "A-Q3-A": "/answer-pdfs/exam-a-q3-a.pdf",
+  "A-Q3-B": "/answer-pdfs/exam-a-q3-b.pdf",
+  "C-Q1-A": "/answer-pdfs/exam-c-q1-a.pdf",
+  "C-Q1-B": "/answer-pdfs/exam-c-q1-b.pdf",
+  "C-Q2-A": "/answer-pdfs/exam-c-q2-a.pdf",
+  "C-Q2-B": "/answer-pdfs/exam-c-q2-b.pdf",
+  "C-Q3-A": "/answer-pdfs/exam-c-q3-a.pdf",
+  "C-Q3-B": "/answer-pdfs/exam-c-q3-b.pdf",
   "S1-Q1": "/answer-pdfs/s1-q1.pdf",
   "S1-Q2": "/answer-pdfs/s1-q2.pdf",
   "S2-Q3": "/answer-pdfs/s2-q3.pdf",
@@ -137,7 +149,7 @@ const QUESTION_IMAGE_URLS: Record<string, string> = {
 export function mapQuestion(row: any): Question {
   const sourceTag = row.source_tag ?? "";
   const answerNeedsReview = ANSWERS_NEED_REVIEW.has(sourceTag);
-  const examAnswer = sourceTag.match(/^([MPQR])-Q(\\d+)-([AB])$/);
+  const examAnswer = sourceTag.match(/^([ACMPQR])-Q([1-3])-([AB])$/);
   const examAnswerImageUrl = examAnswer
     ? `/answers/exam-${examAnswer[1].toLowerCase()}-q${examAnswer[2]}-${examAnswer[3].toLowerCase()}.png`
     : null;
