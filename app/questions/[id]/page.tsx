@@ -306,6 +306,9 @@ export default function QuestionPage() {
                             </div>
                           </div>
                         )}
+                        {["A-Q4","C-Q4","M-Q4","M-Q5","P-Q4","P-Q5","Q-Q4","Q-Q5","R-Q4","R-Q5"].includes(question.source_tag ?? "") && (
+                          <p className="answer-unavailable">This supplied drawing was reconstructed from a low-resolution figure. Dimensions are best-effort and require verification against the original paper.</p>
+                        )}
                         {question.answer_needs_review && (
                           <p className="answer-unavailable">
                             {question.source_tag === "S3-Q2"

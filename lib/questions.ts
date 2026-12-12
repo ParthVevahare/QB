@@ -47,6 +47,16 @@ export function compareQuestionOrder(
 }
 
 const ANSWER_PDF_URLS: Record<string, string> = {
+  "R-Q5": "/answer-pdfs/exam-r-q5.pdf",
+  "R-Q4": "/answer-pdfs/exam-r-q4.pdf",
+  "Q-Q5": "/answer-pdfs/exam-q-q5.pdf",
+  "Q-Q4": "/answer-pdfs/exam-q-q4.pdf",
+  "P-Q5": "/answer-pdfs/exam-p-q5.pdf",
+  "P-Q4": "/answer-pdfs/exam-p-q4.pdf",
+  "M-Q5": "/answer-pdfs/exam-m-q5.pdf",
+  "M-Q4": "/answer-pdfs/exam-m-q4.pdf",
+  "C-Q4": "/answer-pdfs/exam-c-q4.pdf",
+  "A-Q4": "/answer-pdfs/exam-a-q4.pdf",
   "C-Q5": "/answer-pdfs/exam-c-q5.pdf",
   "A-Q5": "/answer-pdfs/exam-a-q5.pdf",
   "S3-Q2": "/answer-pdfs/s3-q2.pdf",
@@ -129,6 +139,16 @@ export function normalizeTopics(topics: string[] | null | undefined): string[] {
 }
 
 const ANSWER_IMAGE_URLS: Record<string, string | null> = {
+  "R-Q5": "/answers/exam-r-q5.png",
+  "R-Q4": "/answers/exam-r-q4.png",
+  "Q-Q5": "/answers/exam-q-q5.png",
+  "Q-Q4": "/answers/exam-q-q4.png",
+  "P-Q5": "/answers/exam-p-q5.png",
+  "P-Q4": "/answers/exam-p-q4.png",
+  "M-Q5": "/answers/exam-m-q5.png",
+  "M-Q4": "/answers/exam-m-q4.png",
+  "C-Q4": "/answers/exam-c-q4.png",
+  "A-Q4": "/answers/exam-a-q4.png",
   "C-Q5": "/answers/exam-c-q5.png",
   "A-Q5": "/answers/exam-a-q5.png",
   "S3-Q2": "/answers/s3-q2.png",
