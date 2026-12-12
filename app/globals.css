@@ -182,7 +182,6 @@ a { color: inherit; }
   min-height: 73px; padding: 16px 20px 13px;
 }
 .question-count { color: var(--muted); font: 11px var(--sans); white-space: nowrap; }
-.search-box:focus-within, .select-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
 .search-box input { width: 100%; color: var(--ink); background: transparent; border: 0; outline: 0; font-size: 12px; }
 .search-box input::placeholder { color: var(--muted); opacity: 1; }
 .select-wrap option, .status-select option { color: var(--ink); background: var(--surface); }
@@ -531,13 +530,51 @@ a { color: inherit; }
 .question-count { font: 650 14px var(--sans); }
 .filter-row { display: grid; grid-template-columns: 1.6fr 1fr .85fr 1.1fr .85fr; gap: 10px; padding: 0 24px 20px; }
 .filter-row[data-tracking="true"] { grid-template-columns: 1.4fr 1fr .85fr 1fr .85fr .85fr; }
-.search-box, .select-wrap {
+.select-wrap { display: block; min-width: 0; }
+.search-box, .select-wrap select {
   display: flex; gap: 8px; align-items: center; min-width: 0; height: 46px; padding: 0 12px;
   background: var(--surface); color: var(--muted); border: 1px solid var(--line-strong); border-radius: 10px;
 }
 .search-box input, .select-wrap select { min-width: 0; width: 100%; font: 620 14px var(--sans); }
-.select-wrap select { height: 100%; color: var(--ink); background: transparent; border: 0; cursor: pointer; text-overflow: ellipsis; }
-.select-wrap:focus-within, .search-box:focus-within { border-color: var(--accent); }
+.select-wrap select { color: var(--ink); cursor: pointer; text-overflow: ellipsis; }
+.select-wrap select:focus, .search-box:focus-within {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Keep native select semantics and use the platform menu where picker styling is unavailable. */
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .select-wrap select, .select-wrap select::picker(select) { appearance: base-select; }
+  .select-wrap select::picker(select) {
+    box-sizing: border-box;
+    width: anchor-size(width);
+    min-width: 0;
+    max-height: min(50dvh, 340px);
+    margin-block: 5px;
+    padding: 4px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 8px 24px rgb(12 25 23 / 16%);
+  }
+  .select-wrap option {
+    min-height: 40px;
+    padding: 8px;
+    border-radius: 6px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font: 600 14px/1.35 var(--sans);
+    cursor: pointer;
+  }
+  .select-wrap option:checked { background: var(--accent-soft); color: var(--accent-strong); }
+  .select-wrap option:hover, .select-wrap option:focus-visible {
+    background: var(--surface-subtle);
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+}
 .select-wrap .filter-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .table-head, .question-row { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) 44px; gap: 16px; align-items: center; padding: 0 24px; }
 [data-tracking="true"] :is(.table-head,.question-row) { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) 144px 44px; }
@@ -605,7 +642,7 @@ html { scrollbar-color: var(--line-strong) var(--canvas); font-variant-numeric: 
   .summary-item span { font-size: 12px; }
   .summary-item strong { font-size: 18px; }
   .search-box input, .auth-form input { font-size: 16px; }
-  .select-wrap { padding-inline: 7px; }
+  .select-wrap select { padding-inline: 7px; }
   .modal-card { padding: 18px; }
   .problem-title b { font-size: 15px; }
   .tag-list { grid-column: 1/-1; }
