@@ -13,10 +13,14 @@ export type Question = {
   topics: string[];
   url: string | null;
   status: Status;
+  marks?: number;
+  solution?: string;
 };
 
 export function getSourceGroup(sourceTag: string | null): string | null {
   if (!sourceTag) return null;
+  if (sourceTag.startsWith("ESE 2025 ·")) return "ESE 2025";
+  if (sourceTag.startsWith("KT 2025 ·")) return "KT 2025";
   const sheet = sourceTag.match(/^S(\d+)-Q/i);
   if (sheet) return `sheet-${sheet[1]}`;
   const exam = sourceTag.match(/^([ACMPQR])-Q/i);
@@ -32,6 +36,8 @@ export function getSourceGroupLabel(group: string): string {
 export function getSourceGroupOrder(group: string): number {
   if (group.startsWith("sheet-")) return Number(group.slice(6));
   if (group.startsWith("exam-")) return 10 + "ACMPQR".indexOf(group.slice(5));
+  if (group === "ESE 2025") return 20;
+  if (group === "KT 2025") return 21;
   return 99;
 }
 

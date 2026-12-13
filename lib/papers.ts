@@ -1,5 +1,7 @@
 import { mapQuestion, type Question, type Status } from "./questions";
 
+import { maths } from "./maths";
+
 const papers = [
   {
     "source_tag": "A-Q1-A",
@@ -227,7 +229,24 @@ const papers = [
   }
 ];
 
-export function paperQuestion(id: string, user?: string) {
+export function mathsQuestions(user?: string): Question[] {
+  return maths.map(row => paperQuestion(row.id, user)!);
+}
+
+export function paperQuestion(id: string, user?: string): Question | null {
+  const math = maths.find(item => item.id === id);
+  if (math) {
+    const status = user && localStorage.getItem("qb:" + user + ":" + id);
+    return {
+      ...mapQuestion({
+        id, title: math.title, topics: [math.topic], question_number: math.number,
+        source_tag: math.paper + " · " + math.ref,
+        user_progress: status ? [{ status }] : [],
+      }),
+      marks: math.marks,
+      solution: math.solution,
+    };
+  }
   const row = papers.find(item => item.source_tag === id);
   if (!row) return null;
   const status = user && localStorage.getItem("qb:" + user + ":" + id);
