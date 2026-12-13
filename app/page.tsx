@@ -1,15 +1,18 @@
 "use client";
 
+import {
+  ALL_TOPICS, ALL_STATUS, ALL_SOURCES, ALL_OUTCOMES, ESE_ONLY,
+  readFilters, filterQuestions, filterSuffix,
+} from "@/lib/question-filters";
 import { ThemeToggle } from "@/components/appearance";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { subjects, subjectQuestions, includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { PasswordField } from "@/components/password-field";
 import {
-  compareQuestionOrder,
   getSourceGroup,
   getSourceGroupLabel,
   getSourceGroupOrder,
@@ -42,14 +45,14 @@ const subjectIcons: Record<string, typeof Layers> = {
 
 type NoticeTone = "info" | "error";
 
-const ALL_TOPICS = "All topics";
-const ALL_STATUS = "all";
-const ALL_SOURCES = "all";
-const ESE_ONLY = "ese-only";
-const ALL_OUTCOMES = "all";
 const PAGE_SIZE = 25;
 
 export default function Home() {
+  return <Suspense fallback={<main className="loading-screen">Loading questions…</main>}><QuestionBank /></Suspense>;
+}
+
+function QuestionBank() {
+  const initial = readFilters(useSearchParams());
   const path = usePathname();
   const subject = subjects.find(item => item.path === path) ?? subjects[0];
   const rows = subject.rows;
@@ -67,12 +70,12 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
   const [questions, setQuestions] = useState<Question[]>([]);
-  const [query, setQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<Status | typeof ALL_STATUS>(ALL_STATUS);
-  const [topicFilter, setTopicFilter] = useState(ALL_TOPICS);
-  const [sourceFilter, setSourceFilter] = useState(ALL_SOURCES);
-  const [outcomeFilter, setOutcomeFilter] = useState(ALL_OUTCOMES);
-  const [sortOrder, setSortOrder] = useState<"recent" | "sheet">("sheet");
+  const [query, setQuery] = useState(initial.query);
+  const [statusFilter, setStatusFilter] = useState<Status | typeof ALL_STATUS>(initial.statusFilter);
+  const [topicFilter, setTopicFilter] = useState(initial.topicFilter);
+  const [sourceFilter, setSourceFilter] = useState(initial.sourceFilter);
+  const [outcomeFilter, setOutcomeFilter] = useState(initial.outcomeFilter);
+  const [sortOrder, setSortOrder] = useState<"recent" | "sheet">(initial.sortOrder);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [recentlyUpdated, setRecentlyUpdated] = useState<string | null>(null);
   const updateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -192,29 +195,26 @@ export default function Home() {
 
   const sourceGroups = useMemo(() => [...new Set(questions.map((q) => getSourceGroup(q.source_tag)).filter((group): group is string => Boolean(group)))].sort((a, b) => getSourceGroupOrder(a) - getSourceGroupOrder(b)), [questions]);
 
-  const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return questions.filter((q) => {
-      const searchable = `${q.title} ${q.source_tag ?? ""} ${q.topics.join(" ")} ${q.course_outcome ?? ""}`.toLowerCase();
-      return (
-        searchable.includes(needle) &&
-        (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
-        (statusFilter === ALL_STATUS || q.status === statusFilter) &&
-        (sourceFilter === ALL_SOURCES || (sourceFilter === ESE_ONLY ? getSourceGroup(q.source_tag)?.startsWith("exam-") : getSourceGroup(q.source_tag) === sourceFilter)) &&
-        (outcomeFilter === ALL_OUTCOMES || (rows ? String(q.marks) : q.course_outcome) === outcomeFilter)
-      );
-    });
-  }, [questions, query, topicFilter, statusFilter, sourceFilter, outcomeFilter, rows]);
+  const filters = useMemo(() => ({
+    query, topicFilter, statusFilter, sourceFilter, outcomeFilter, sortOrder,
+  }), [query, topicFilter, statusFilter, sourceFilter, outcomeFilter, sortOrder]);
+  const filtered = useMemo(() => filterQuestions(questions, filters), [questions, filters]);
+  const suffix = filterSuffix(filters);
 
-  const sorted = useMemo(() => {
-    if (sortOrder !== "sheet") return filtered;
-    return [...filtered].sort(compareQuestionOrder);
-  }, [filtered, sortOrder]);
+  // Keep browser Back in sync without creating a history entry per keystroke.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const current = filterSuffix(readFilters(url.searchParams));
+    if (current === suffix) return;
+    for (const key of new URLSearchParams(current).keys()) url.searchParams.delete(key);
+    new URLSearchParams(suffix).forEach((value, key) => url.searchParams.set(key, value));
+    window.history.replaceState(null, "", url);
+  }, [suffix]);
 
   // Reset pagination whenever filters change
   useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, sourceFilter, outcomeFilter, sortOrder]);
 
-  const shown = sorted.slice(0, visible);
+  const shown = filtered.slice(0, visible);
   const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS ||
     sourceFilter !== ALL_SOURCES || outcomeFilter !== ALL_OUTCOMES;
 
@@ -546,7 +546,7 @@ export default function Home() {
                     role="row"
                   >
                     <div className="problem-cell" role="cell">
-                      <Link href={`/questions/${question.id}`} className="problem-link">
+                      <Link href={`/questions/${question.id}${suffix}`} className="problem-link">
                         <div className="problem-title">
                           {(question.source_tag || question.course_outcome) && (
                             <div className="problem-meta-row">
@@ -613,7 +613,7 @@ export default function Home() {
                           <ArrowUpRight size={17} />
                         </a>
                       ) : (
-                        <Link className="open-link" href={`/questions/${question.id}`} tabIndex={-1} aria-label={`Read ${getShortTitle(question.title)}`}><ChevronRight size={18} /></Link>
+                        <Link className="open-link" href={`/questions/${question.id}${suffix}`} tabIndex={-1} aria-label={`Read ${getShortTitle(question.title)}`}><ChevronRight size={18} /></Link>
                       )}
                     </div>
                   </div>
