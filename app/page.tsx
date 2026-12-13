@@ -373,28 +373,30 @@ export default function Home() {
         </header>
 
         <div className="page-content">
-          <div className="welcome-row">
-            <div>
-              <h1>Question Bank<span className="brand-dot">.</span></h1>
-              <nav className="subjects" aria-label="Change section">
-                {subjects.map(item => {
-                  const Icon = subjectIcons[item.path] ?? Layers;
-                  return (
-                    <Link key={item.path} href={item.path} data-subject={item.path} aria-current={item === subject ? "page" : undefined}>
-                      <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
-                      <span>{item.name}</span>
-                    </Link>
-                  );
-                })}
-              </nav>
-              <h2 className="visually-hidden" id="question-section-title">{subject.name}</h2>
-              {!session && isSupabaseConfigured && (
-                <p>
-                  <button className="text-action" onClick={() => openAuth("login")}>Sign in to save progress</button>
-                </p>
-              )}
+          <div className="bank-header">
+            <div className="welcome-row">
+              <div>
+                <h1>Question Bank<span className="brand-dot">.</span></h1>
+                <h2 className="visually-hidden" id="question-section-title">{subject.name}</h2>
+                {!session && isSupabaseConfigured && (
+                  <p>
+                    <button className="text-action" onClick={() => openAuth("login")}>Sign in to save progress</button>
+                  </p>
+                )}
+              </div>
+              <div className="landscape" aria-hidden="true" />
             </div>
-            <div className="landscape" aria-hidden="true" />
+            <nav className="subjects" aria-label="Change section">
+              {subjects.map(item => {
+                const Icon = subjectIcons[item.path] ?? Layers;
+                return (
+                  <Link key={item.path} href={item.path} data-subject={item.path} aria-current={item === subject ? "page" : undefined}>
+                    <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
+                    <span>{item.name}</span>
+                  </Link>
+                );
+              })}
+            </nav>
           </div>
 
           {notice && (
