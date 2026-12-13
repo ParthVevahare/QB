@@ -1,7 +1,7 @@
 "use client";
 
 import { ThemeToggle } from "@/components/appearance";
-import { mathsQuestions, includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
+import { subjectForQuestion, subjectQuestions, includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -13,7 +13,7 @@ import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Search } from "luci
 
 export default function QuestionPage() {
   const { id } = useParams<{ id: string }>();
-  const isMaths = id.startsWith("am1-");
+  const { path, rows } = subjectForQuestion(id);
   const [session, setSession] = useState<Session | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
   const [questionList, setQuestionList] = useState<Question[]>([]);
@@ -65,8 +65,8 @@ export default function QuestionPage() {
   }, [id, session]);
 
   useEffect(() => {
-    if (isMaths) {
-      setQuestionList(mathsQuestions(session?.user.id));
+    if (rows) {
+      setQuestionList(subjectQuestions(rows, session?.user.id));
       setQuestionListLoading(false);
       setQuestionListError(false);
       return;
@@ -93,7 +93,7 @@ export default function QuestionPage() {
     return () => {
       cancelled = true;
     };
-  }, [session, isMaths]);
+  }, [session, rows]);
 
   async function updateStatus(next: Status) {
     if (!supabase || !session || !question) return;
@@ -134,7 +134,7 @@ export default function QuestionPage() {
     <main className="detail-page">
       <div className="detail-toolbar">
         <ThemeToggle />
-        <Link href={isMaths ? "/maths" : "/"} className="back-link">
+        <Link href={path} className="back-link">
           <ArrowLeft size={16} /> Back to questions
         </Link>
         {questionIndex >= 0 && questionList.length > 1 && (
@@ -243,10 +243,11 @@ export default function QuestionPage() {
                     <span key={topic} className="general-tag">{topic}</span>
                   ))}
                   {question.marks && <span className="general-tag">{question.marks} marks</span>}
+                  {question.attempt && <span className="general-tag">{question.attempt}</span>}
                   {question.course_outcome && <span className="general-tag">{question.course_outcome}</span>}
                 </div>
 
-                {isMaths ? null : question.question_image_url ? (
+                {rows ? null : question.question_image_url ? (
                   <figure className="question-figure">
                     <img src={question.question_image_url} alt={`Reference figure for ${getShortTitle(question.title)}`} />
                     <figcaption>Reference figure</figcaption>
@@ -277,7 +278,7 @@ export default function QuestionPage() {
                       {saved && <span className="saved-flag" role="status" aria-live="polite">Saved</span>}
                     </label>
                   ) : (
-                    supabase && <Link href={isMaths ? "/maths" : "/"} className="text-action">Return to the question bank to sign in</Link>
+                    supabase && <Link href={path} className="text-action">Return to the question bank to sign in</Link>
                   )}
 
                   {question.url && (
@@ -293,11 +294,11 @@ export default function QuestionPage() {
                   <div className="answer-heading-row">
                     <h2>Worked solution</h2>
                     <button className="secondary-btn" type="button" aria-expanded={showAnswer}
-                      aria-controls="math-solution" onClick={() => setShowAnswer(value => !value)}>
+                      aria-controls="worked-solution" onClick={() => setShowAnswer(value => !value)}>
                       {showAnswer ? "Hide solution" : "Show solution"}
                     </button>
                   </div>
-                  <div id="math-solution" hidden={!showAnswer} className="math-solution">
+                  <div id="worked-solution" hidden={!showAnswer} className="worked-solution">
                     {question.solution.split("\n").map((line, index) => <p key={index}>{line}</p>)}
                   </div>
                 </section>

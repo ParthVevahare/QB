@@ -675,8 +675,9 @@ html { scrollbar-color: var(--line-strong) var(--canvas); font-variant-numeric: 
 }
 .subjects a:hover { color: var(--accent); }
 .subjects a[aria-current] { background: var(--accent-soft); color: var(--accent-strong); }
-.math-solution { max-width: 72ch; overflow-wrap: anywhere; font-size: 17px; line-height: 1.7; }
-.math-solution p { margin: 1em 0 0; }
+.worked-solution { max-width: 72ch; overflow-wrap: anywhere; font-size: 17px; line-height: 1.7; }
+.worked-solution p { margin: 1em 0 0; }
 @media (max-width: 480px) {
-  .subjects a { padding: 10px 6px; font-size: 13px; }
+  .subjects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .subjects a { padding: 10px 2px; font-size: 12px; overflow-wrap: anywhere; }
 }
