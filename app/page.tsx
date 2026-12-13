@@ -1,7 +1,8 @@
 "use client";
 
 import { ThemeToggle } from "@/components/appearance";
-import { includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
+import { usePathname } from "next/navigation";
+import { mathsQuestions, includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
@@ -40,6 +41,7 @@ const ALL_OUTCOMES = "all";
 const PAGE_SIZE = 25;
 
 export default function Home() {
+  const isMaths = usePathname() === "/maths";
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup" | "reset">("login");
@@ -67,7 +69,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!supabase) {
-      setQuestions(includePapers([]));
+      setQuestions(isMaths ? mathsQuestions() : includePapers([]));
       setLoading(false);
       setAuthReady(true);
       return;
@@ -81,7 +83,7 @@ export default function Home() {
       setShowAuth(false);
     });
     return () => data.subscription.unsubscribe();
-  }, []);
+  }, [isMaths]);
 
   useEffect(
     () => () => {
@@ -141,6 +143,11 @@ export default function Home() {
   }, [showAuth]);
 
   const loadQuestions = useCallback(async () => {
+    if (isMaths) {
+      setQuestions(mathsQuestions(session?.user.id));
+      setLoading(false);
+      return;
+    }
     if (!supabase) return;
     setLoading(true);
     const { data, error } = await supabase
@@ -158,7 +165,7 @@ export default function Home() {
       setNotice("");
     }
     setLoading(false);
-  }, [session?.user.id]);
+  }, [session?.user.id, isMaths]);
 
   useEffect(() => {
     if (authReady && isSupabaseConfigured) loadQuestions();
@@ -182,10 +189,10 @@ export default function Home() {
         (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
         (statusFilter === ALL_STATUS || q.status === statusFilter) &&
         (sourceFilter === ALL_SOURCES || (sourceFilter === ESE_ONLY ? getSourceGroup(q.source_tag)?.startsWith("exam-") : getSourceGroup(q.source_tag) === sourceFilter)) &&
-        (outcomeFilter === ALL_OUTCOMES || q.course_outcome === outcomeFilter)
+        (outcomeFilter === ALL_OUTCOMES || (isMaths ? String(q.marks) : q.course_outcome) === outcomeFilter)
       );
     });
-  }, [questions, query, topicFilter, statusFilter, sourceFilter, outcomeFilter]);
+  }, [questions, query, topicFilter, statusFilter, sourceFilter, outcomeFilter, isMaths]);
 
   const sorted = useMemo(() => {
     if (sortOrder !== "sheet") return filtered;
@@ -357,7 +364,11 @@ export default function Home() {
           <div className="welcome-row">
             <div>
               <h1>Question Bank<span className="brand-dot">.</span></h1>
-              <h2 id="question-section-title">Engineering Drawing</h2>
+              <nav className="subjects" aria-label="Change section">
+                <Link href="/" aria-current={!isMaths ? "page" : undefined}>Engineering Drawing</Link>
+                <Link href="/maths" aria-current={isMaths ? "page" : undefined}>Applied Maths - I</Link>
+              </nav>
+              <h2 className="visually-hidden" id="question-section-title">{isMaths ? "Applied Maths - I" : "Engineering Drawing"}</h2>
               {!session && isSupabaseConfigured && (
                 <p>
                   <button className="text-action" onClick={() => openAuth("login")}>Sign in to save progress</button>
@@ -438,18 +449,18 @@ export default function Home() {
               <label className="select-wrap">
                 <span className="filter-label">Source</span>
                 <select aria-label="Filter by source" value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)}>
-                  <option value={ALL_SOURCES}>All sources</option>
-                  <option value={ESE_ONLY}>ESE only (PYQs)</option>
+                  <option value={ALL_SOURCES}>{isMaths ? "All PYQs" : "All sources"}</option>
+                  {!isMaths && <option value={ESE_ONLY}>ESE only (PYQs)</option>}
                   {sourceGroups.map((group) => (
                     <option key={group} value={group}>{getSourceGroupLabel(group)}</option>
                   ))}
                 </select>
               </label>
               <label className="select-wrap">
-                <span className="filter-label">Course outcome</span>
-                <select aria-label="Filter by course outcome" value={outcomeFilter} onChange={(e) => setOutcomeFilter(e.target.value)}>
-                  <option value={ALL_OUTCOMES}>All outcomes</option>
-                  {["CO 1", "CO 2", "CO 3", "CO 4", "CO 5"].map((outcome) => (
+                <span className="filter-label">{isMaths ? "Marks" : "Course outcome"}</span>
+                <select aria-label={isMaths ? "Filter by marks" : "Filter by course outcome"} value={outcomeFilter} onChange={(e) => setOutcomeFilter(e.target.value)}>
+                  <option value={ALL_OUTCOMES}>{isMaths ? "All marks" : "All outcomes"}</option>
+                  {isMaths ? <><option value="5">5 marks</option><option value="10">10 marks</option></> : ["CO 1", "CO 2", "CO 3", "CO 4", "CO 5"].map((outcome) => (
                     <option key={outcome} value={outcome}>{outcome}</option>
                   ))}
                 </select>
@@ -519,6 +530,7 @@ export default function Home() {
                           {(question.source_tag || question.course_outcome) && (
                             <div className="problem-meta-row">
                               {question.source_tag && <span className="source-tag">{getReadableSourceTag(question.source_tag)}</span>}
+                              {question.marks && <span className="general-tag">{question.marks} marks</span>}
                               {question.course_outcome && <span className="general-tag">{question.course_outcome}</span>}
                             </div>
                           )}
@@ -598,7 +610,7 @@ export default function Home() {
                     {loadFailed
                       ? "Check your connection, then try again."
                       : hasFilters
-                        ? "Try changing your search, sheet, course outcome, topic or other filters."
+                        ? "Try changing your search or clearing filters."
                         : "Questions will appear here when the workspace administrator adds them."}
                   </span>
                   {loadFailed ? (
