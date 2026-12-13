@@ -2,7 +2,7 @@
 
 import { ThemeToggle } from "@/components/appearance";
 import { usePathname } from "next/navigation";
-import { mathsQuestions, includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
+import { subjects, subjectQuestions, includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
@@ -41,7 +41,10 @@ const ALL_OUTCOMES = "all";
 const PAGE_SIZE = 25;
 
 export default function Home() {
-  const isMaths = usePathname() === "/maths";
+  const path = usePathname();
+  const subject = subjects.find(item => item.path === path) ?? subjects[0];
+  const rows = subject.rows;
+  const marks = [...new Set(rows?.map(row => row.marks))].sort((a, b) => a - b);
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup" | "reset">("login");
@@ -69,7 +72,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!supabase) {
-      setQuestions(isMaths ? mathsQuestions() : includePapers([]));
+      setQuestions(rows ? subjectQuestions(rows) : includePapers([]));
       setLoading(false);
       setAuthReady(true);
       return;
@@ -83,7 +86,7 @@ export default function Home() {
       setShowAuth(false);
     });
     return () => data.subscription.unsubscribe();
-  }, [isMaths]);
+  }, [rows]);
 
   useEffect(
     () => () => {
@@ -143,8 +146,8 @@ export default function Home() {
   }, [showAuth]);
 
   const loadQuestions = useCallback(async () => {
-    if (isMaths) {
-      setQuestions(mathsQuestions(session?.user.id));
+    if (rows) {
+      setQuestions(subjectQuestions(rows, session?.user.id));
       setLoading(false);
       return;
     }
@@ -165,7 +168,7 @@ export default function Home() {
       setNotice("");
     }
     setLoading(false);
-  }, [session?.user.id, isMaths]);
+  }, [session?.user.id, rows]);
 
   useEffect(() => {
     if (authReady && isSupabaseConfigured) loadQuestions();
@@ -189,10 +192,10 @@ export default function Home() {
         (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
         (statusFilter === ALL_STATUS || q.status === statusFilter) &&
         (sourceFilter === ALL_SOURCES || (sourceFilter === ESE_ONLY ? getSourceGroup(q.source_tag)?.startsWith("exam-") : getSourceGroup(q.source_tag) === sourceFilter)) &&
-        (outcomeFilter === ALL_OUTCOMES || (isMaths ? String(q.marks) : q.course_outcome) === outcomeFilter)
+        (outcomeFilter === ALL_OUTCOMES || (rows ? String(q.marks) : q.course_outcome) === outcomeFilter)
       );
     });
-  }, [questions, query, topicFilter, statusFilter, sourceFilter, outcomeFilter, isMaths]);
+  }, [questions, query, topicFilter, statusFilter, sourceFilter, outcomeFilter, rows]);
 
   const sorted = useMemo(() => {
     if (sortOrder !== "sheet") return filtered;
@@ -365,10 +368,11 @@ export default function Home() {
             <div>
               <h1>Question Bank<span className="brand-dot">.</span></h1>
               <nav className="subjects" aria-label="Change section">
-                <Link href="/" aria-current={!isMaths ? "page" : undefined}>Engineering Drawing</Link>
-                <Link href="/maths" aria-current={isMaths ? "page" : undefined}>Applied Maths - I</Link>
+                {subjects.map(item => (
+                  <Link key={item.path} href={item.path} aria-current={item === subject ? "page" : undefined}>{item.name}</Link>
+                ))}
               </nav>
-              <h2 className="visually-hidden" id="question-section-title">{isMaths ? "Applied Maths - I" : "Engineering Drawing"}</h2>
+              <h2 className="visually-hidden" id="question-section-title">{subject.name}</h2>
               {!session && isSupabaseConfigured && (
                 <p>
                   <button className="text-action" onClick={() => openAuth("login")}>Sign in to save progress</button>
@@ -449,18 +453,18 @@ export default function Home() {
               <label className="select-wrap">
                 <span className="filter-label">Source</span>
                 <select aria-label="Filter by source" value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)}>
-                  <option value={ALL_SOURCES}>{isMaths ? "All PYQs" : "All sources"}</option>
-                  {!isMaths && <option value={ESE_ONLY}>ESE only (PYQs)</option>}
+                  <option value={ALL_SOURCES}>{rows ? "All PYQs" : "All sources"}</option>
+                  {!rows && <option value={ESE_ONLY}>ESE only (PYQs)</option>}
                   {sourceGroups.map((group) => (
                     <option key={group} value={group}>{getSourceGroupLabel(group)}</option>
                   ))}
                 </select>
               </label>
               <label className="select-wrap">
-                <span className="filter-label">{isMaths ? "Marks" : "Course outcome"}</span>
-                <select aria-label={isMaths ? "Filter by marks" : "Filter by course outcome"} value={outcomeFilter} onChange={(e) => setOutcomeFilter(e.target.value)}>
-                  <option value={ALL_OUTCOMES}>{isMaths ? "All marks" : "All outcomes"}</option>
-                  {isMaths ? <><option value="5">5 marks</option><option value="10">10 marks</option></> : ["CO 1", "CO 2", "CO 3", "CO 4", "CO 5"].map((outcome) => (
+                <span className="filter-label">{rows ? "Marks" : "Course outcome"}</span>
+                <select aria-label={rows ? "Filter by marks" : "Filter by course outcome"} value={outcomeFilter} onChange={(e) => setOutcomeFilter(e.target.value)}>
+                  <option value={ALL_OUTCOMES}>{rows ? "All marks" : "All outcomes"}</option>
+                  {rows ? marks.map(mark => <option key={mark} value={mark}>{mark} marks</option>) : ["CO 1", "CO 2", "CO 3", "CO 4", "CO 5"].map((outcome) => (
                     <option key={outcome} value={outcome}>{outcome}</option>
                   ))}
                 </select>

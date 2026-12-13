@@ -1,6 +1,19 @@
 import { mapQuestion, type Question, type Status } from "./questions";
 
 import { maths } from "./maths";
+import { physics } from "./physics";
+
+type Pyq = (typeof maths)[number] & { attempt?: string };
+
+export const subjects: { path: string; name: string; rows: Pyq[] | null }[] = [
+  { path: "/", name: "Engineering Drawing", rows: null },
+  { path: "/maths", name: "Applied Maths - I", rows: maths },
+  { path: "/physics", name: "Engineering Physics", rows: physics },
+];
+
+export function subjectForQuestion(id: string) {
+  return subjects.find(subject => subject.rows?.some(row => row.id === id)) ?? subjects[0];
+}
 
 const papers = [
   {
@@ -229,22 +242,23 @@ const papers = [
   }
 ];
 
-export function mathsQuestions(user?: string): Question[] {
-  return maths.map(row => paperQuestion(row.id, user)!);
+export function subjectQuestions(rows: Pyq[], user?: string): Question[] {
+  return rows.map(row => paperQuestion(row.id, user)!);
 }
 
 export function paperQuestion(id: string, user?: string): Question | null {
-  const math = maths.find(item => item.id === id);
-  if (math) {
+  const pyq = subjectForQuestion(id).rows?.find(item => item.id === id);
+  if (pyq) {
     const status = user && localStorage.getItem("qb:" + user + ":" + id);
     return {
       ...mapQuestion({
-        id, title: math.title, topics: [math.topic], question_number: math.number,
-        source_tag: math.paper + " · " + math.ref,
+        id, title: pyq.title, topics: [pyq.topic], question_number: pyq.number,
+        source_tag: pyq.paper + " · " + pyq.ref,
         user_progress: status ? [{ status }] : [],
       }),
-      marks: math.marks,
-      solution: math.solution,
+      marks: pyq.marks,
+      attempt: pyq.attempt,
+      solution: pyq.solution,
     };
   }
   const row = papers.find(item => item.source_tag === id);

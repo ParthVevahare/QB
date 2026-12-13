@@ -14,6 +14,7 @@ export type Question = {
   url: string | null;
   status: Status;
   marks?: number;
+  attempt?: string;
   solution?: string;
 };
 
