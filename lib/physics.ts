@@ -29,7 +29,7 @@ export const physics = [
     "marks": 5,
     "topic": "Wave Optics",
     "attempt": "Attempt any two of three",
-    "title": "Highest order spectrum for λ = 6200 Å with a grating of 6000 lines/cm.",
+    "title": "Calculate the highest spectral order obtainable with monochromatic light of wavelength 6200 Å and a grating of 6000 lines/cm.",
     "solution": "Grating element e = 1/6000 cm = 1.667 × 10⁻⁴ cm. λ = 6200 Å = 6.2 × 10⁻⁵ cm.\nUsing e sin θ = nλ with sin θ ≤ 1: n ≤ e/λ = 1.667 × 10⁻⁴ / 6.2 × 10⁻⁵ = 2.69.\nThe highest order is n = 2."
   },
   {
@@ -62,7 +62,7 @@ export const physics = [
     "marks": 10,
     "topic": "Quantum Mechanics",
     "attempt": "Attempt either part",
-    "title": "State and explain de Broglie's hypothesis. Derive the wavelength in terms of (i) momentum, (ii) kinetic energy, (iii) accelerating potential. Discuss the significance for micro and macro particles.",
+    "title": "State and explain de Broglie's hypothesis. Derive the wavelength in terms of (i) momentum, (ii) kinetic energy, (iii) accelerating potential. Discuss the significance for microscopic and macroscopic particles with suitable examples.",
     "solution": "Hypothesis. Since radiation shows particle nature (photons), matter should show wave nature. A moving particle is associated with a wave, the matter wave, whose wavelength is determined by its momentum.\nDerivation. For a photon, E = hν = hc/λ and E = pc, so λ = h/p. De Broglie applied this to matter:\n(i) λ = h/p = h/mv\n(ii) Kinetic energy K = p²/2m gives p = √(2mK), so λ = h/√(2mK).\n(iii) For a charge q accelerated through potential V, K = qV, so λ = h/√(2mqV). For an electron, λ = h/√(2meV) = 12.27/√V Å.\nSignificance.\n• Micro particles: an electron accelerated through 100 V has λ ≈ 1.23 Å, comparable to atomic spacing. This is observable as electron diffraction by crystals (Davisson–Germer), so the electron microscope is possible.\n• Macro particles: a 0.1 kg ball at 10 m/s has λ = 6.63 × 10⁻³⁴/(0.1 × 10) ≈ 6.6 × 10⁻³⁴ m. This is far smaller than any measurable length, so wave nature is unobservable and classical mechanics applies."
   },
   {
@@ -73,8 +73,8 @@ export const physics = [
     "marks": 10,
     "topic": "Quantum Mechanics",
     "attempt": "Attempt either part",
-    "title": "State and explain the uncertainty principle, with all associated formulae. Derive the uncertainty product using single-slit diffraction of electrons. A wave function is φ(x) = √(π/2)·x for 0 ≤ x ≤ 1. Find the probability of finding the particle between x = 0.45 and x = 0.55.\nThe wave function is hard to read in the scan. Check the expression against the original paper.",
-    "solution": "Statement. It is impossible to determine simultaneously and exactly both members of certain conjugate pairs of observables. The more precisely one is fixed, the less precisely the other is known.\nFormulae (ħ = h/2π):\n• Position–momentum: Δx · Δpₓ ≥ ħ/2\n• Energy–time: ΔE · Δt ≥ ħ/2\n• Angular position–angular momentum: Δθ · ΔL ≥ ħ/2\nDerivation by single-slit diffraction. Electrons of wavelength λ = h/p pass through a slit of width a and form a diffraction pattern.\n• An electron passing through the slit has position uncertainty Δx = a.\n• The first minimum is at a sin θ = λ, so sin θ = λ/a.\n• Most electrons land within the central maximum (|θ| ≤ θ₁), so the spread of the transverse momentum is Δpₓ ≈ p sin θ = pλ/a = h/a.\n• Hence Δx · Δpₓ ≈ h, which is of the order of h, and exact treatment gives ≥ ħ/2. ∎\nNumerical. For the transcribed function, the integral of |φ|² over [0, 1] is π/6. Normalize by dividing the interval integral by this total.\n∫₀.₄₅⁰.⁵⁵ |φ|² dx = (π/6)(0.55³ − 0.45³) ≈ 0.0394.\nP = 0.0394… / (π/6) = 0.07525 ≈ 7.53%. This result assumes φ(x) is proportional to x on [0, 1]."
+    "title": "State and explain the uncertainty principle, with all associated formulae. Derive the uncertainty product using single-slit diffraction of electrons. A wave function is φ(x) = √(π/2)·x for 0 ≤ x ≤ 1. Find the probability of finding the particle between x = 0.45 and x = 0.55.",
+    "solution": "Statement. It is impossible to determine simultaneously and exactly both members of certain conjugate pairs of observables. The more precisely one is fixed, the less precisely the other is known.\nFormulae (ħ = h/2π):\n• Position–momentum: Δx · Δpₓ ≥ ħ/2\n• Energy–time: ΔE · Δt ≥ ħ/2\n• Angular position–angular momentum: Δθ · ΔL ≥ ħ/2\nDerivation by single-slit diffraction. Electrons of wavelength λ = h/p pass through a slit of width a and form a diffraction pattern.\n• An electron passing through the slit has position uncertainty Δx = a.\n• The first minimum is at a sin θ = λ, so sin θ = λ/a.\n• Most electrons land within the central maximum (|θ| ≤ θ₁), so the spread of the transverse momentum is Δpₓ ≈ p sin θ = pλ/a = h/a.\n• Hence Δx · Δpₓ ≈ h, which is of the order of h, and exact treatment gives ≥ ħ/2. ∎\nNumerical. For the printed function, the integral of |φ|² over [0, 1] is π/6. Normalize by dividing the interval integral by this total.\n∫₀.₄₅⁰.⁵⁵ |φ|² dx = (π/6)(0.55³ − 0.45³) ≈ 0.0394.\nP = 0.55³ − 0.45³ = 0.07525 ≈ 7.53%."
   },
   {
     "id": "ep-ese-2025-q4",
