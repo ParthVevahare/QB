@@ -119,6 +119,24 @@ export default function QuestionPage() {
     }
   }
 
+  const clearedSuffix = filterSuffix({ ...readFilters(new URLSearchParams()), sortOrder: filters.sortOrder });
+  const clearFilters = (suffix !== clearedSuffix || questionSearch) && (
+    <button
+      type="button"
+      className="text-action reset-question-filters"
+      onClick={() => {
+        setQuestionSearch("");
+        if (suffix !== clearedSuffix) {
+          const url = new URL(window.location.href);
+          url.search = clearedSuffix;
+          window.history.replaceState(null, "", url);
+        }
+      }}
+    >
+      Clear filters
+    </button>
+  );
+
   const procedure = getProcedure(question?.source_tag ?? null);
   const statementLines = question?.title.split("\n") ?? [];
   const questionList = filterQuestions(allQuestions, filters);
@@ -168,12 +186,14 @@ export default function QuestionPage() {
         )}
       </div>
 
+      {clearFilters}
       <div className="detail-workspace">
         <aside className="question-index" aria-label="Question list">
           <div className="question-index-heading">
             <div className="question-index-title-row">
               <h2>Questions</h2>
               <span className="question-index-count">{visibleQuestions.length}</span>
+              {clearFilters}
             </div>
             <label className="search-box question-index-search">
               <Search size={15} aria-hidden="true" />
