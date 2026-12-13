@@ -3,20 +3,23 @@
 import { ThemeToggle } from "@/components/appearance";
 import { subjectForQuestion, subjectQuestions, includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { filterQuestions, filterSuffix, readFilters } from "@/lib/question-filters";
+import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
-import { compareQuestionOrder, mapQuestion, getAnswerPdfUrl, getReadableSourceTag, getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
+import { mapQuestion, getAnswerPdfUrl, getReadableSourceTag, getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
 import { getCommonAutocadSetup, getProcedure } from "@/lib/procedures";
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 export default function QuestionPage() {
   const { id } = useParams<{ id: string }>();
+  const filters = readFilters(useSearchParams());
+  const suffix = filterSuffix(filters);
   const { path, rows } = subjectForQuestion(id);
   const [session, setSession] = useState<Session | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
-  const [questionList, setQuestionList] = useState<Question[]>([]);
+  const [allQuestions, setQuestionList] = useState<Question[]>([]);
   const [questionListLoading, setQuestionListLoading] = useState(true);
   const [questionListError, setQuestionListError] = useState(false);
   const [questionSearch, setQuestionSearch] = useState("");
@@ -72,7 +75,7 @@ export default function QuestionPage() {
       return;
     }
     if (!supabase) {
-      setQuestionList(includePapers([]).sort(compareQuestionOrder));
+      setQuestionList(includePapers([]));
       setQuestionListLoading(false);
       return;
     }
@@ -82,12 +85,11 @@ export default function QuestionPage() {
     supabase
       .from("questions")
       .select("id,title,source_tag,sheet_number,question_number,course_outcome,question_image_url,answer_image_url,topics,url,user_progress(status)")
-      .order("sheet_number", { ascending: true })
-      .order("question_number", { ascending: true })
+      .order("created_at", { ascending: false })
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) setQuestionListError(true);
-        else setQuestionList(includePapers((data ?? []).map(mapQuestion), session?.user.id).sort(compareQuestionOrder));
+        else setQuestionList(includePapers((data ?? []).map(mapQuestion), session?.user.id));
         setQuestionListLoading(false);
       });
     return () => {
@@ -111,6 +113,7 @@ export default function QuestionPage() {
     if (error) setError(error.message);
     else {
       setQuestion({ ...question, status: next });
+      setQuestionList(items => items.map(item => item.id === question.id ? { ...item, status: next } : item));
       setSaved(true);
       setTimeout(() => setSaved(false), 1500);
     }
@@ -118,6 +121,7 @@ export default function QuestionPage() {
 
   const procedure = getProcedure(question?.source_tag ?? null);
   const statementLines = question?.title.split("\n") ?? [];
+  const questionList = filterQuestions(allQuestions, filters);
   const questionIndex = questionList.findIndex((item) => item.id === id);
   const previousQuestionId = questionIndex > 0 ? questionList[questionIndex - 1].id : null;
   const nextQuestionId = questionIndex >= 0 ? questionList[questionIndex + 1]?.id ?? null : null;
@@ -134,13 +138,13 @@ export default function QuestionPage() {
     <main className="detail-page">
       <div className="detail-toolbar">
         <ThemeToggle />
-        <Link href={path} className="back-link">
+        <Link href={path + suffix} className="back-link">
           <ArrowLeft size={16} /> Back to questions
         </Link>
         {questionIndex >= 0 && questionList.length > 1 && (
           <nav className="question-nav" aria-label="Move between questions">
             {previousQuestionId ? (
-              <Link className="question-step" href={`/questions/${previousQuestionId}`}>
+              <Link className="question-step" href={`/questions/${previousQuestionId}${suffix}`}>
                 <ChevronLeft size={15} /> Previous
               </Link>
             ) : (
@@ -152,7 +156,7 @@ export default function QuestionPage() {
               {questionIndex + 1} of {questionList.length}
             </span>
             {nextQuestionId ? (
-              <Link className="question-step" href={`/questions/${nextQuestionId}`}>
+              <Link className="question-step" href={`/questions/${nextQuestionId}${suffix}`}>
                 Next <ChevronRight size={15} />
               </Link>
             ) : (
@@ -169,7 +173,7 @@ export default function QuestionPage() {
           <div className="question-index-heading">
             <div className="question-index-title-row">
               <h2>Questions</h2>
-              <span className="question-index-count">{questionList.length}</span>
+              <span className="question-index-count">{visibleQuestions.length}</span>
             </div>
             <label className="search-box question-index-search">
               <Search size={15} aria-hidden="true" />
@@ -183,7 +187,7 @@ export default function QuestionPage() {
               />
             </label>
           </div>
-          <nav className="question-index-list" aria-label="All questions">
+          <nav className="question-index-list" aria-label="Matching questions">
             {questionListLoading ? (
               <p className="question-index-empty" role="status">Loading questions…</p>
             ) : questionListError ? (
@@ -194,7 +198,7 @@ export default function QuestionPage() {
                   key={item.id}
                   ref={item.id === id ? activeQuestionRef : undefined}
                   className={`question-index-item${item.id === id ? " active" : ""}`}
-                  href={`/questions/${item.id}`}
+                  href={`/questions/${item.id}${suffix}`}
                   aria-current={item.id === id ? "page" : undefined}
                 >
                   <span className="question-index-source">
@@ -278,7 +282,7 @@ export default function QuestionPage() {
                       {saved && <span className="saved-flag" role="status" aria-live="polite">Saved</span>}
                     </label>
                   ) : (
-                    supabase && <Link href={path} className="text-action">Return to the question bank to sign in</Link>
+                    supabase && <Link href={path + suffix} className="text-action">Return to the question bank to sign in</Link>
                   )}
 
                   {question.url && (
