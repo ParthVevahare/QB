@@ -1,5 +1,8 @@
 export type Status = "unsolved" | "attempted" | "solved";
 
+export type MathStep = { text: string; equations: string[] };
+export type MathSolution = { steps: MathStep[]; final: MathStep };
+
 export type Question = {
   id: string;
   title: string;
@@ -9,7 +12,7 @@ export type Question = {
   status: Status;
   marks: number;
   attempt?: string;
-  solution: string;
+  solution: string | MathSolution;
 };
 
 export function getSourceGroup(sourceTag: string | null): string | null {
