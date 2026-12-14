@@ -25,7 +25,7 @@ Keep regular practice solutions separate. Preserve the original marks, internal 
 
 **Own-world** Reuse the winter landscape in setup, Nunito Sans, warm dark surfaces and QB’s green actions.
 
-**Story** Choose a paper, type under each part, pause privately, then download the locked responses.
+**Story** Choose a paper, type under each part, pause privately, then compare locked responses with worked solutions.
 
 **First viewport** Keep the timer, Pause and Finish in one sticky row. Follow the paper title with instructions and the first response field.
 

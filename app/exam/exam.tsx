@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Atom, Check, Download, Pause, Play, Sigma, Timer } from "lucide-react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Atom, Check, Pause, Play, Sigma, Timer } from "lucide-react";
 import { ThemeToggle } from "@/components/appearance";
 import type { ExamPaper } from "@/lib/exam-papers";
+
+const Comparison = lazy(() => import("./comparison"));
 
 const duration = 120 * 60_000;
 const key = "qb:ese-2025:attempt:v1";
@@ -44,7 +46,7 @@ function Overlay({ paused, left, onReturn, onFinish }: {
   return <dialog className="exam-dialog" ref={dialog} aria-labelledby="exam-interrupt"
     onCancel={event => { event.preventDefault(); if (!paused) onReturn(); }}>
     <h2 id="exam-interrupt">{paused ? "Exam paused" : "Finish exam?"}</h2>
-    {paused ? <Clock left={left} /> : <p>Your answers will be locked. You can download a copy after finishing.</p>}
+    {paused ? <Clock left={left} /> : <p>Your answers will be locked. You can compare them with the worked solutions after finishing.</p>}
     <div className="exam-actions">
       <button className="primary-btn" onClick={onReturn}>
         {paused && <Play size={16} />}{paused ? "Resume exam" : "Keep working"}
@@ -58,6 +60,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
   const initial = useSearchParams().get("subject");
   const [selected, select] = useState(initial === "physics" ? "/physics" : "/maths");
   const [attempt, setAttempt] = useState<Attempt | null>(null);
+  const [review, setReview] = useState(false);
   const [ready, setReady] = useState(false);
   const [left, setLeft] = useState(duration);
   const [confirming, setConfirming] = useState(false);
@@ -82,14 +85,23 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
     setReady(true);
   }, [papers]);
 
-  function save(next: Attempt | null) {
-    setAttempt(next);
+  function persist(next: Attempt | null) {
     try {
       if (next) sessionStorage.setItem(key, JSON.stringify(next));
       else sessionStorage.removeItem(key);
       setStorageError(false);
     } catch { setStorageError(true); }
   }
+
+  function save(next: Attempt | null) {
+    setAttempt(next);
+    if (next?.clock.state !== "finished") persist(next);
+  }
+
+  // Keep expired attempts locked even if the system clock changes before a reload.
+  useEffect(() => {
+    if (attempt?.clock.state === "finished") persist(attempt);
+  }, [attempt]);
 
   useEffect(() => {
     if (clock?.state !== "running") return;
@@ -128,25 +140,11 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
     if (!pause || !time) window.scrollTo(0, 0);
   }
 
-  function download() {
-    if (!attempt || !finished) return;
-    const lines = paper.groups.flatMap(group => group.parts.map(part => {
-      const ref = group.ref + part.label;
-      return [ref + " · " + part.marks + " marks", part.title, attempt.answers[ref]?.trim() || "Unanswered"].join("\n");
-    }));
-    const file = new Blob([[paper.name + " · ESE 2025", ...lines].join("\n\n")], { type: "text/plain;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(file);
-    a.download = paper.path.slice(1) + "-ese-2025-answers.txt";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
-
   if (!ready) return <main className="loading-screen">Loading papers…</main>;
   const answered = Object.values(attempt?.answers ?? {}).filter(value => value.trim()).length;
   const warning = storageError && <p role="alert">Browser storage is unavailable. Keep this page open to retain your answers.</p>;
 
-  if (!attempt || finished) return <main className="exam-lobby">
+  if (!attempt || finished) return <main className={attempt ? "exam-lobby exam-result" : "exam-lobby"}>
     <header>
       <Link className="back-link" href={paper.path}><ArrowLeft size={16} /> Question bank</Link>
       <ThemeToggle />
@@ -159,12 +157,33 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
       <div className="exam-setup">
         {attempt ? <>
           <h2>{paper.name} · ESE 2025</h2>
-          <p role="status">Your paper is locked. You entered answers for {answered} of 13 parts, including optional choices.</p>
-          <div className="exam-actions">
-            <button className="primary-btn" onClick={download}><Download size={17} />Download answers</button>
-            <button className="secondary-btn" onClick={() => save(null)}>Choose another paper</button>
+          <div className="result-tabs" role="tablist" aria-label="Exam results">
+            {["Summary", "Solution vs your answer"].map((label, index) => {
+              const active = review === Boolean(index);
+              return <button key={label} id={`result-tab-${index}`} role="tab"
+                aria-controls={`result-panel-${index}`} aria-selected={active} tabIndex={active ? 0 : -1}
+                onClick={() => setReview(Boolean(index))}
+                onKeyDown={event => {
+                  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+                  event.preventDefault();
+                  const next = event.key === "Home" ? 0 : event.key === "End" ? 1 : 1 - index;
+                  setReview(Boolean(next));
+                  document.getElementById(`result-tab-${next}`)?.focus();
+                }}>{label}</button>;
+            })}
           </div>
-          <p>Download before choosing another paper or closing this tab.</p>
+          <section role="tabpanel" id="result-panel-0" aria-labelledby="result-tab-0" hidden={review} tabIndex={0}>
+            <p role="status">Your paper is locked. You answered {answered} of {paper.groups.flatMap(group => group.parts).length} parts, including optional choices.</p>
+            <p>Choosing another paper or closing this tab clears these answers.</p>
+            <div className="exam-actions">
+              <button className="secondary-btn" onClick={() => save(null)}>Choose another paper</button>
+            </div>
+          </section>
+          <section role="tabpanel" id="result-panel-1" aria-labelledby="result-tab-1" hidden={!review}>
+            {review && <Suspense fallback={<p role="status">Loading solutions…</p>}>
+              <Comparison paper={paper} answers={attempt.answers} />
+            </Suspense>}
+          </section>
         </> : <>
           <h2>Choose your ESE 2025 paper</h2>
           <p>2 hours · 50 marks · 5 questions with internal choices</p>

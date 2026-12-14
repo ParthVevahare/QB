@@ -760,3 +760,30 @@ body:has(.exam-dialog[open]) { overflow: hidden; }
 @media (max-width: 370px) {
   .exam-bar .exam-clock svg { display: none; }
 }
+
+.exam-result { max-width: 1080px; }
+.result-tabs { display: flex; margin: 20px 0; border-bottom: 1px solid var(--line); }
+.result-tabs button {
+  min-height: 46px; padding: 8px 14px; background: transparent; color: var(--muted);
+  border: 0; border-bottom: 3px solid transparent; font-weight: 800; font-size: 16px;
+}
+.result-tabs button[aria-selected="true"] { color: var(--accent); border-color: currentColor; }
+.result-tabs button:hover { background: var(--surface-subtle); }
+.review-controls { display: flex; align-items: center; gap: 8px; }
+.review-controls select {
+  min-width: 0; height: 44px; padding: 0 10px; font-weight: 750; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px;
+}
+.review-controls button { min-width: 44px; min-height: 44px; padding: 0; }
+.review-question { padding: 22px 0 10px; border-bottom: 1px solid var(--line); }
+.review-question strong { color: var(--accent); }
+.review-question p, .review-columns p { color: var(--ink); overflow-wrap: anywhere; }
+.review-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 28px; margin-top: 22px; }
+.review-columns h3 { margin: 0; font-size: 18px; }
+.review-response { align-self: start; border-radius: 12px; padding: 18px; background: var(--surface-subtle); }
+.review-response p { white-space: pre-wrap; }
+@media (max-width: 760px) {
+  .review-columns { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .review-controls select { flex: 1; }
+  .result-tabs button { font-size: 14px; padding-inline: 6px; }
+}
