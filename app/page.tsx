@@ -30,6 +30,7 @@ import {
   LogOut,
   Search,
   Sigma,
+  Timer,
   X,
 } from "lucide-react";
 
@@ -400,6 +401,9 @@ function QuestionBank() {
           <section className="question-section" aria-labelledby="question-section-title">
             <div className="section-heading">
               <span className="question-count" role="status">{loading ? "Loading…" : filtered.length === total ? total + " questions" : filtered.length + " of " + total + " questions"}</span>
+              <Link className="primary-btn exam-launch" href={`/exam?subject=${subject.path.slice(1)}`}>
+                <Timer size={18} aria-hidden="true" /> Exam mode
+              </Link>
               {hasFilters && <button className="text-action clear-filters" onClick={clearFilters}>Clear filters</button>}
               {session && (
                 <a

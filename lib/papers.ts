@@ -3,7 +3,7 @@ import { normalizeTopics, type Question, type Status } from "./questions";
 import { maths } from "./maths";
 import { physics } from "./physics";
 
-type Pyq = (typeof maths)[number] & { attempt?: string };
+type Pyq = ((typeof maths)[number] | (typeof physics)[number]) & { attempt?: string };
 
 export const subjects: { path: string; name: string; rows: Pyq[] }[] = [
   { path: "/maths", name: "Applied Maths - I", rows: maths },
