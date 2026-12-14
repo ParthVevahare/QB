@@ -8,43 +8,20 @@ web
 
 ## Users
 
-First-year engineering students practicing Engineering Drawing who want a focused place to find sheet problems and track their own progress.
+First-year engineering students practising Applied Maths - I and Engineering Physics.
 
 ## Product Purpose
 
-QB is an Engineering Drawing question bank. Visitors browse the shared questions and available source figures. Answer drawings stay hidden until requested; signed-in users can save personal progress.
-
-## Positioning
-
-A course-specific drawing practice bank organized around sheets, topics, and course outcomes.
+Help students find previous exam questions by subject, paper, topic and marks. Keep worked solutions hidden until requested.
 
 ## Operating Context
 
-Users browse by sheet, course outcome, topic, or progress status; open a question to read its full prompt and inspect its reference and answer drawings. The workspace owner maintains question records in Supabase.
+Students browse without signing in. Signed-in students can track progress in the current browser. Preserve filters when opening a question and moving through the sidebar.
 
 ## Capabilities and Constraints
 
-- Visitors can browse without an account.
-- Email/password accounts are optional and allow each user to save personal question progress.
-- Users can search questions and topics and filter by sheet, topic, course outcome, and status.
-- Regular users cannot create or edit shared questions.
-- The app uses Next.js, React, TypeScript, Supabase Auth, and PostgreSQL with row-level security.
+QB uses Next.js, React, TypeScript and optional Supabase Auth. The workspace owner maintains the bundled question sets.
 
 ## Brand Commitments
 
-- Product name: QB — Engineering Drawing Questions.
-- Keep the interface readable for long prompts and detailed drawing images.
-
-## Evidence on Hand
-
-- Question text: ED ACAD Aug Dec 2026.pdf.
-- Submitted answers: Sheet 1–5 answer PDFs.
-- Feature implementation: app/page.tsx and app/questions/[id]/page.tsx.
-- Database structure: supabase/schema.sql.
-
-## Product Principles
-
-- Make it quick to find a question by sheet and topic.
-- Keep source figures readable and reveal verified answer drawings only on request.
-- Let people browse before asking them to create an account.
-- Keep shared question management under the workspace owner's control.
+Keep QB readable in light and dark themes on desktop and mobile.

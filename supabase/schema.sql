@@ -1,4 +1,4 @@
--- Engineering Drawing Questions database setup. Run this in Supabase SQL Editor.
+-- Legacy schema retained for existing records. Current question sets require no database setup.
 create extension if not exists pgcrypto;
 
 create table if not exists public.questions (

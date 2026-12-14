@@ -1,27 +1,26 @@
 "use client";
 
 import { ThemeToggle } from "@/components/appearance";
-import { subjectForQuestion, subjectQuestions, includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
+import { subjectForQuestion, subjectQuestions, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
 import { filterQuestions, filterSuffix, readFilters } from "@/lib/question-filters";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
-import { mapQuestion, getAnswerPdfUrl, getReadableSourceTag, getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
-import { getCommonAutocadSetup, getProcedure } from "@/lib/procedures";
-import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { getShortTitle, STATUS_LABEL, type Question, type Status } from "@/lib/questions";
+import { ArrowLeft, ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 export default function QuestionPage() {
   const { id } = useParams<{ id: string }>();
   const filters = readFilters(useSearchParams());
   const suffix = filterSuffix(filters);
-  const { path, rows } = subjectForQuestion(id);
+  const subject = subjectForQuestion(id);
+  const path = subject?.path ?? "/";
   const [session, setSession] = useState<Session | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
   const [allQuestions, setQuestionList] = useState<Question[]>([]);
   const [questionListLoading, setQuestionListLoading] = useState(true);
-  const [questionListError, setQuestionListError] = useState(false);
   const [questionSearch, setQuestionSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -43,73 +42,18 @@ export default function QuestionPage() {
     setQuestion(null);
     setSaved(false);
     setShowAnswer(false);
-    const paper = paperQuestion(id, session?.user.id);
-    if (paper) {
-      setQuestion(paper);
-      setLoading(false);
-      return;
-    }
-    if (!supabase) {
-      setError("This question is unavailable in the local preview.");
-      setLoading(false);
-      return;
-    }
-    supabase
-      .from("questions")
-      .select("id,title,source_tag,sheet_number,question_number,course_outcome,question_image_url,answer_image_url,topics,url,user_progress(status)")
-      .eq("id", id)
-      .maybeSingle()
-      .then(({ data, error }) => {
-        if (error) setError(error.message);
-        else if (!data) setError("Question not found.");
-        else setQuestion(mapQuestion(data));
-        setLoading(false);
-      });
-  }, [id, session]);
-
-  useEffect(() => {
-    if (rows) {
-      setQuestionList(subjectQuestions(rows, session?.user.id));
-      setQuestionListLoading(false);
-      setQuestionListError(false);
-      return;
-    }
-    if (!supabase) {
-      setQuestionList(includePapers([]));
-      setQuestionListLoading(false);
-      return;
-    }
-    setQuestionListLoading(true);
-    setQuestionListError(false);
-    let cancelled = false;
-    supabase
-      .from("questions")
-      .select("id,title,source_tag,sheet_number,question_number,course_outcome,question_image_url,answer_image_url,topics,url,user_progress(status)")
-      .order("created_at", { ascending: false })
-      .then(({ data, error }) => {
-        if (cancelled) return;
-        if (error) setQuestionListError(true);
-        else setQuestionList(includePapers((data ?? []).map(mapQuestion), session?.user.id));
-        setQuestionListLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [session, rows]);
+    const items = subject ? subjectQuestions(subject.rows, session?.user.id) : [];
+    const current = items.find(item => item.id === id);
+    setQuestionList(items);
+    setQuestionListLoading(false);
+    setQuestion(current ?? null);
+    if (!current) setError("Question not found.");
+    setLoading(false);
+  }, [id, session, subject]);
 
   async function updateStatus(next: Status) {
     if (!supabase || !session || !question) return;
-    const { error } = paperQuestion(question.id)
-      ? savePaperStatus(question.id, session.user.id, next)
-      : await supabase.from("user_progress").upsert(
-      {
-        user_id: session.user.id,
-        question_id: question.id,
-        status: next,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: "user_id,question_id" },
-    );
+    const { error } = savePaperStatus(question.id, session.user.id, next);
     if (error) setError(error.message);
     else {
       setQuestion({ ...question, status: next });
@@ -137,7 +81,6 @@ export default function QuestionPage() {
     </button>
   );
 
-  const procedure = getProcedure(question?.source_tag ?? null);
   const statementLines = question?.title.split("\n") ?? [];
   const questionList = filterQuestions(allQuestions, filters);
   const questionIndex = questionList.findIndex((item) => item.id === id);
@@ -210,8 +153,6 @@ export default function QuestionPage() {
           <nav className="question-index-list" aria-label="Matching questions">
             {questionListLoading ? (
               <p className="question-index-empty" role="status">Loading questions…</p>
-            ) : questionListError ? (
-              <p className="question-index-empty">Question list unavailable. Use Previous and Next to keep moving.</p>
             ) : visibleQuestions.length ? (
               visibleQuestions.map((item) => (
                 <Link
@@ -222,11 +163,7 @@ export default function QuestionPage() {
                   aria-current={item.id === id ? "page" : undefined}
                 >
                   <span className="question-index-source">
-                    {item.source_tag
-                      ? getReadableSourceTag(item.source_tag)
-                      : item.sheet_number != null
-                        ? `Sheet ${item.sheet_number}`
-                        : "Question"}
+                    {item.source_tag}
                   </span>
                   <span className="question-index-title">{getShortTitle(item.title)}</span>
                   {session && (
@@ -262,23 +199,13 @@ export default function QuestionPage() {
               <article className="detail-card">
                 <h1 className="visually-hidden">{question.source_tag || "Question"}</h1>
                 <div className="detail-meta">
-                  {question.source_tag && <span className="source-tag">{getReadableSourceTag(question.source_tag)}</span>}
+                  {question.source_tag && <span className="source-tag">{question.source_tag}</span>}
                   {question.topics.map((topic) => (
                     <span key={topic} className="general-tag">{topic}</span>
                   ))}
                   {question.marks && <span className="general-tag">{question.marks} marks</span>}
                   {question.attempt && <span className="general-tag">{question.attempt}</span>}
-                  {question.course_outcome && <span className="general-tag">{question.course_outcome}</span>}
                 </div>
-
-                {rows ? null : question.question_image_url ? (
-                  <figure className="question-figure">
-                    <img src={question.question_image_url} alt={`Reference figure for ${getShortTitle(question.title)}`} />
-                    <figcaption>Reference figure</figcaption>
-                  </figure>
-                ) : (
-                  <p className="figure-unavailable">No reference figure was supplied for this question.</p>
-                )}
 
                 <div className="detail-statement">
                   {statementLines.map((line, index) => (
@@ -305,15 +232,9 @@ export default function QuestionPage() {
                     supabase && <Link href={path + suffix} className="text-action">Return to the question bank to sign in</Link>
                   )}
 
-                  {question.url && (
-                    <a className="primary-btn" href={question.url} target="_blank" rel="noreferrer">
-                      Open original link <ArrowUpRight size={16} />
-                    </a>
-                  )}
                 </div>
               </article>
 
-              {question.solution ? (
                 <section className="answer-card">
                   <div className="answer-heading-row">
                     <h2>Worked solution</h2>
@@ -326,75 +247,6 @@ export default function QuestionPage() {
                     {question.solution.split("\n").map((line, index) => <p key={index}>{line}</p>)}
                   </div>
                 </section>
-              ) : (
-              <section className="answer-card" aria-labelledby="answer-heading">
-                <div className="answer-heading-row">
-                  <div>
-                    <p className="sample-kicker">{procedure ? "Step-by-step answer" : "Drawing solution"}</p>
-                    <h2 id="answer-heading">{procedure ? "Procedure" : "Answer drawing"}</h2>
-                  </div>
-                  {(question.answer_image_url || procedure) && (
-                    <button
-                      className="secondary-btn"
-                      type="button"
-                      aria-expanded={showAnswer}
-                      aria-controls="answer-drawing"
-                      onClick={() => setShowAnswer((visible) => !visible)}
-                    >
-                      {showAnswer ? (procedure ? "Hide procedure" : "Hide answer") : (procedure ? "Show procedure" : "Show answer")}
-                    </button>
-                  )}
-                </div>
-                {(question.answer_image_url || procedure) ? (
-                  <div id="answer-drawing" hidden={!showAnswer}>
-                    {showAnswer && (
-                      <>
-                        {procedure && (
-                          <div className="procedure-guide">
-                            <details className="procedure-common">
-                              <summary>Common AutoCAD setup and drawing tips</summary>
-                              <pre>{getCommonAutocadSetup()}</pre>
-                            </details>
-                            <div className="procedure-specific">
-                              <p className="procedure-source">Question specific steps</p>
-                              <h3>{procedure.heading}</h3>
-                              <pre className="procedure-instructions">{procedure.instructions}</pre>
-                            </div>
-                          </div>
-                        )}
-                        {["A-Q4","C-Q4","M-Q4","M-Q5","P-Q4","P-Q5","Q-Q4","Q-Q5","R-Q4","R-Q5"].includes(question.source_tag ?? "") && (
-                          <p className="answer-unavailable">This supplied drawing was reconstructed from a low-resolution figure. Dimensions are best-effort and require verification against the original paper.</p>
-                        )}
-                        {question.answer_needs_review && (
-                          <p className="answer-unavailable">
-                            {question.source_tag === "S3-Q2"
-                              ? "Check the dimensions on this submitted drawing: it shows Ø40 mm × 65 mm, while this prompt asks for Ø50 mm × 70 mm."
-                              : "Reference drawing only. Its dimensions differ from this question. Use the dimensions in the procedure above."}
-                          </p>
-                        )}
-                        {question.answer_image_url ? (
-                          <figure className="answer-figure">
-                            <img src={question.answer_image_url} alt={`${procedure ? "Procedure drawing" : "Submitted answer drawing"} for ${getShortTitle(question.title)}`} />
-                            <figcaption>
-                              {procedure ? "Drawing for " : "Submitted drawing for "}{question.source_tag ? getReadableSourceTag(question.source_tag) : "this question"}
-                              {getAnswerPdfUrl(question.source_tag) && (
-                                <> · <a href={getAnswerPdfUrl(question.source_tag)!} target="_blank" rel="noreferrer">Open original PDF to zoom</a></>
-                              )}
-                            </figcaption>
-                          </figure>
-                        ) : (
-                          <p className="answer-unavailable">No drawing has been added for this question yet.</p>
-                        )}
-                      </>
-                    )}
-                  </div>
-                ) : question.answer_needs_review ? (
-                  <p className="answer-unavailable">The submitted drawing does not match this prompt, so it is hidden until a verified answer is available.</p>
-                ) : (
-                  <p className="answer-unavailable">No answer drawing has been added for this question yet.</p>
-                )}
-              </section>
-              )}
             </>
           )}
         </div>
