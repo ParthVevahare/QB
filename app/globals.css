@@ -421,7 +421,7 @@ a { color: inherit; }
   .detail-card { padding: 20px; }
 }
 
-/* ---- Answer drawings ---- */
+/* Worked solutions */
 .answer-card {
   margin-top: 18px; padding: 24px; border: 1px solid var(--line);
   border-radius: 12px; background: var(--surface);
@@ -432,76 +432,6 @@ a { color: inherit; }
 @media (max-width: 520px) {
   .answer-card { padding: 18px; }
 }
-.procedure-guide { display: grid; gap: 14px; margin-top: 18px; }
-.procedure-common, .procedure-specific {
-  border: 1px solid var(--line); border-radius: 9px; background: var(--surface-subtle);
-}
-.procedure-common summary {
-  padding: 14px 16px; color: var(--ink); cursor: pointer; font-size: 12px; font-weight: 650;
-}
-.procedure-common pre, .procedure-instructions {
-  color: var(--ink); font: 15px/1.7 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere;
-}
-.procedure-common pre { margin: 0; padding: 14px 16px 16px; border-top: 1px solid var(--line); }
-.procedure-specific { padding: 16px; }
-.procedure-source { margin: 0 0 8px; color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
-.procedure-specific h3 { margin: 0 0 12px; color: var(--ink); font: 650 14px/1.5 var(--display); }
-.procedure-instructions { margin: 0; }
-@media (max-width: 520px) {
-  .procedure-common summary, .procedure-common pre, .procedure-specific { padding-left: 12px; padding-right: 12px; }
-  .procedure-common pre, .procedure-instructions { font-size: 14px; }
-}
-
-.question-figure, .answer-figure {
-  margin: 18px 0 0;
-  padding: 12px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface-subtle);
-}
-.question-figure img, .answer-figure img {
-  display: block;
-  width: 100%;
-  max-height: 760px;
-  object-fit: contain;
-  background: white;
-}
-.question-figure figcaption, .answer-figure figcaption {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 11px;
-  text-align: center;
-}
-
-.figure-unavailable {
-  margin: 0 0 18px;
-  padding: 12px 14px;
-  color: var(--muted);
-  background: var(--surface-subtle);
-  border: 1px dashed var(--line-strong);
-  border-radius: 8px;
-  font-size: 12px;
-}
-
-.answer-figure figcaption a {
-  display: flex;
-  width: fit-content;
-  max-width: 100%;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  margin: 10px auto 2px;
-  padding: 10px 20px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  background: var(--action);
-  color: var(--on-action);
-  font: 650 14px/1.4 var(--sans);
-  text-decoration: none;
-}
-.answer-figure figcaption a:hover { background: var(--action-hover); }
-.answer-figure figcaption a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 /* Shared navigation and winter landscape */
 .topbar { height: 68px; padding-inline: max(5%, (100% - 1180px) / 2); }
 .side-brand { display: inline-flex; gap: 9px; align-items: center; text-decoration: none; }
@@ -619,8 +549,6 @@ a { color: inherit; }
 .detail-statement { font-size: 18px; max-width: 72ch; }
 .detail-actions .text-action { white-space: normal; }
 .answer-heading-row { flex-wrap: wrap; }
-.question-figure, .answer-figure { margin-bottom: 18px; }
-.question-figure figcaption, .answer-figure figcaption { font-size: 13px; }
 .setup-card .theme-toggle { float: right; margin: 0 0 10px 10px; }
 .modal-card { max-height: 92dvh; overflow-y: auto; border: none; border-radius: 16px; }
 .modal-backdrop { grid-template-columns: minmax(0,1fr); }
@@ -689,7 +617,7 @@ html { scrollbar-color: var(--line-strong) var(--canvas); font-variant-numeric: 
 
 .subjects {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .subjects a {
   --subject-color: var(--accent);

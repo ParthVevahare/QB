@@ -1,24 +1,21 @@
 "use client";
 
 import {
-  ALL_TOPICS, ALL_STATUS, ALL_SOURCES, ALL_OUTCOMES, ESE_ONLY,
+  ALL_TOPICS, ALL_STATUS, ALL_SOURCES, ALL_OUTCOMES,
   readFilters, filterQuestions, filterSuffix,
 } from "@/lib/question-filters";
 import { ThemeToggle } from "@/components/appearance";
 import { usePathname, useSearchParams } from "next/navigation";
-import { subjects, subjectQuestions, includePapers, paperQuestion, savePaperStatus } from "@/lib/papers";
+import { subjects, subjectQuestions, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { PasswordField } from "@/components/password-field";
 import {
   getSourceGroup,
-  getSourceGroupLabel,
   getSourceGroupOrder,
   getShortTitle,
-  getReadableSourceTag,
-  mapQuestion,
   STATUS_LABEL,
   type Question,
   type Status,
@@ -26,7 +23,6 @@ import {
 import {
   ArrowUpRight,
   Atom,
-  DraftingCompass,
   CheckCircle2,
   ChevronRight,
   Layers,
@@ -38,7 +34,6 @@ import {
 } from "lucide-react";
 
 const subjectIcons: Record<string, typeof Layers> = {
-  "/": DraftingCompass,
   "/maths": Sigma,
   "/physics": Atom,
 };
@@ -56,7 +51,7 @@ function QuestionBank() {
   const path = usePathname();
   const subject = subjects.find(item => item.path === path) ?? subjects[0];
   const rows = subject.rows;
-  const marks = [...new Set(rows?.map(row => row.marks))].sort((a, b) => a - b);
+  const marks = [...new Set(rows.map(row => row.marks))].sort((a, b) => a - b);
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup" | "reset">("login");
@@ -68,7 +63,6 @@ function QuestionBank() {
   const [notice, setNotice] = useState("");
   const [noticeTone, setNoticeTone] = useState<NoticeTone>("info");
   const [loading, setLoading] = useState(true);
-  const [loadFailed, setLoadFailed] = useState(false);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [query, setQuery] = useState(initial.query);
   const [statusFilter, setStatusFilter] = useState<Status | typeof ALL_STATUS>(initial.statusFilter);
@@ -84,7 +78,7 @@ function QuestionBank() {
 
   useEffect(() => {
     if (!supabase) {
-      setQuestions(rows ? subjectQuestions(rows) : includePapers([]));
+      setQuestions(subjectQuestions(rows));
       setLoading(false);
       setAuthReady(true);
       return;
@@ -157,34 +151,11 @@ function QuestionBank() {
     };
   }, [showAuth]);
 
-  const loadQuestions = useCallback(async () => {
-    if (rows) {
-      setQuestions(subjectQuestions(rows, session?.user.id));
-      setLoading(false);
-      return;
-    }
-    if (!supabase) return;
-    setLoading(true);
-    const { data, error } = await supabase
-      .from("questions")
-      .select("id,title,source_tag,sheet_number,question_number,course_outcome,question_image_url,answer_image_url,topics,url,user_progress(status)")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      setLoadFailed(true);
-      setNotice("Questions couldn’t be loaded. Check your connection and try again.");
-      setNoticeTone("error");
-    } else {
-      setQuestions(includePapers((data ?? []).map(mapQuestion), session?.user.id));
-      setLoadFailed(false);
-      setNotice("");
-    }
-    setLoading(false);
-  }, [session?.user.id, rows]);
-
   useEffect(() => {
-    if (authReady && isSupabaseConfigured) loadQuestions();
-  }, [authReady, session, loadQuestions]);
+    if (!authReady) return;
+    setQuestions(subjectQuestions(rows, session?.user.id));
+    setLoading(false);
+  }, [authReady, rows, session?.user.id]);
 
   // Topic list with counts, most common first
   const topics = useMemo(() => {
@@ -308,18 +279,7 @@ function QuestionBank() {
     }
     if (!supabase) return;
 
-    const { error } = paperQuestion(question.id)
-      ? savePaperStatus(question.id, session.user.id, next)
-      : await supabase.from("user_progress").upsert(
-      {
-        user_id: session.user.id,
-        question_id: question.id,
-        status: next,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: "user_id,question_id" },
-    );
-
+    const { error } = savePaperStatus(question.id, session.user.id, next);
     if (error) {
       notify(error.message, "error");
     } else {
@@ -470,20 +430,17 @@ function QuestionBank() {
               <label className="select-wrap">
                 <span className="filter-label">Source</span>
                 <select aria-label="Filter by source" value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)}>
-                  <option value={ALL_SOURCES}>{rows ? "All PYQs" : "All sources"}</option>
-                  {!rows && <option value={ESE_ONLY}>ESE only (PYQs)</option>}
+                  <option value={ALL_SOURCES}>All PYQs</option>
                   {sourceGroups.map((group) => (
-                    <option key={group} value={group}>{getSourceGroupLabel(group)}</option>
+                    <option key={group} value={group}>{group}</option>
                   ))}
                 </select>
               </label>
               <label className="select-wrap">
-                <span className="filter-label">{rows ? "Marks" : "Course outcome"}</span>
-                <select aria-label={rows ? "Filter by marks" : "Filter by course outcome"} value={outcomeFilter} onChange={(e) => setOutcomeFilter(e.target.value)}>
-                  <option value={ALL_OUTCOMES}>{rows ? "All marks" : "All outcomes"}</option>
-                  {rows ? marks.map(mark => <option key={mark} value={mark}>{mark} marks</option>) : ["CO 1", "CO 2", "CO 3", "CO 4", "CO 5"].map((outcome) => (
-                    <option key={outcome} value={outcome}>{outcome}</option>
-                  ))}
+                <span className="filter-label">Marks</span>
+                <select aria-label="Filter by marks" value={outcomeFilter} onChange={(e) => setOutcomeFilter(e.target.value)}>
+                  <option value={ALL_OUTCOMES}>All marks</option>
+                  {marks.map(mark => <option key={mark} value={mark}>{mark} marks</option>)}
                 </select>
               </label>
               <label className="select-wrap topic-select-wrap">
@@ -548,11 +505,10 @@ function QuestionBank() {
                     <div className="problem-cell" role="cell">
                       <Link href={`/questions/${question.id}${suffix}`} className="problem-link">
                         <div className="problem-title">
-                          {(question.source_tag || question.course_outcome) && (
+                          {question.source_tag && (
                             <div className="problem-meta-row">
-                              {question.source_tag && <span className="source-tag">{getReadableSourceTag(question.source_tag)}</span>}
+                              {question.source_tag && <span className="source-tag">{question.source_tag}</span>}
                               {question.marks && <span className="general-tag">{question.marks} marks</span>}
-                              {question.course_outcome && <span className="general-tag">{question.course_outcome}</span>}
                             </div>
                           )}
                           <b className="title-clamp">{getShortTitle(question.title)}</b>
@@ -601,42 +557,15 @@ function QuestionBank() {
                     )}
 
                     <div className="open-cell" role="cell">
-                      {question.url ? (
-                        <a
-                          className="open-link"
-                          href={question.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Open original link for ${getShortTitle(question.title)}`}
-                          title="Open original link"
-                        >
-                          <ArrowUpRight size={17} />
-                        </a>
-                      ) : (
-                        <Link className="open-link" href={`/questions/${question.id}${suffix}`} tabIndex={-1} aria-label={`Read ${getShortTitle(question.title)}`}><ChevronRight size={18} /></Link>
-                      )}
+                      <Link className="open-link" href={`/questions/${question.id}${suffix}`} tabIndex={-1} aria-label={`Read ${getShortTitle(question.title)}`}><ChevronRight size={18} /></Link>
                     </div>
                   </div>
                 ))
               ) : (
                 <div className="empty-state">
-                  <b>
-                    {loadFailed
-                      ? "Couldn’t load questions"
-                      : hasFilters
-                        ? "No matching questions"
-                        : "The question bank is empty"}
-                  </b>
-                  <span>
-                    {loadFailed
-                      ? "Check your connection, then try again."
-                      : hasFilters
-                        ? "Try changing your search or clearing filters."
-                        : "Questions will appear here when the workspace administrator adds them."}
-                  </span>
-                  {loadFailed ? (
-                    <button className="secondary-btn" onClick={loadQuestions}>Try again</button>
-                  ) : hasFilters && (
+                  <b>No matching questions</b>
+                  <span>Try changing your search or clearing filters.</span>
+                  {hasFilters && (
                     <button className="secondary-btn" onClick={clearFilters}>Clear filters</button>
                   )}
                 </div>
@@ -662,7 +591,7 @@ function QuestionBank() {
           {!isSupabaseConfigured && (
             <details className="setup-note">
               <summary>Local preview · Connect your workspace</summary>
-              <p>Only bundled questions are available. To load the full collection and enable accounts, set these variables in .env.local and restart QB.</p>
+              <p>To enable accounts, set these variables in .env.local and restart QB.</p>
               <div className="code-panel">
                 <code>NEXT_PUBLIC_SUPABASE_URL=…</code>
                 <code>NEXT_PUBLIC_SUPABASE_ANON_KEY=…</code>

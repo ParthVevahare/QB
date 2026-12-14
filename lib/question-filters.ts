@@ -3,7 +3,6 @@ import { compareQuestionOrder, getSourceGroup, type Question, type Status } from
 export const ALL_TOPICS = "All topics";
 export const ALL_STATUS = "all";
 export const ALL_SOURCES = "all";
-export const ESE_ONLY = "ese-only";
 export const ALL_OUTCOMES = "all";
 
 export type Filters = {
@@ -42,13 +41,13 @@ export function filterQuestions(questions: Question[], filters: Filters) {
   const { query, topicFilter, statusFilter, sourceFilter, outcomeFilter, sortOrder } = filters;
   const needle = query.trim().toLowerCase();
   const matches = questions.filter((q) => {
-    const searchable = `${q.title} ${q.source_tag ?? ""} ${q.topics.join(" ")} ${q.course_outcome ?? ""}`.toLowerCase();
+    const searchable = `${q.title} ${q.source_tag ?? ""} ${q.topics.join(" ")}`.toLowerCase();
     return (
       searchable.includes(needle) &&
       (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
       (statusFilter === ALL_STATUS || q.status === statusFilter) &&
-      (sourceFilter === ALL_SOURCES || (sourceFilter === ESE_ONLY ? getSourceGroup(q.source_tag)?.startsWith("exam-") : getSourceGroup(q.source_tag) === sourceFilter)) &&
-      (outcomeFilter === ALL_OUTCOMES || (q.marks == null ? q.course_outcome : String(q.marks)) === outcomeFilter)
+      (sourceFilter === ALL_SOURCES || getSourceGroup(q.source_tag) === sourceFilter) &&
+      (outcomeFilter === ALL_OUTCOMES || String(q.marks) === outcomeFilter)
     );
   });
   return sortOrder === "sheet" ? matches.sort(compareQuestionOrder) : matches;
