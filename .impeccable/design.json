@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T17:49:36.094492+00:00",
+  "title": "QB field guide",
+  "extensions": {
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Pointer feedback"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "list",
+        "value": "820px"
+      },
+      {
+        "name": "cover",
+        "value": "680px"
+      }
+    ],
+    "colorMeta": {
+      "action": {
+        "role": "primary",
+        "displayName": "Action",
+        "canonical": "#124d39",
+        "tonalRamp": [
+          "#17362b",
+          "#225d49",
+          "#2a8868",
+          "#2fb689",
+          "#49d0a2",
+          "#84d7bb",
+          "#bee4d7",
+          "#eef7f4"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f9f9f4",
+        "tonalRamp": [
+          "#2e2e1f",
+          "#4e4e32",
+          "#707043",
+          "#939353",
+          "#acac6c",
+          "#c1c19a",
+          "#dadac8",
+          "#f4f4f0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#192f29",
+        "tonalRamp": [
+          "#1f2e2a",
+          "#314e46",
+          "#427064",
+          "#519482",
+          "#6bae9b",
+          "#99c2b7",
+          "#c8dbd5",
+          "#f0f4f3"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#fffefa",
+        "tonalRamp": [
+          "#3f350d",
+          "#705c10",
+          "#a5870d",
+          "#e0b406",
+          "#f9ce1f",
+          "#f0d66a",
+          "#f0e4b2",
+          "#f9f6eb"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "canonical": "#14573f",
+        "tonalRamp": [
+          "#17362b",
+          "#225e48",
+          "#2a8967",
+          "#2eb786",
+          "#48d1a0",
+          "#84d7b9",
+          "#bee5d7",
+          "#eef7f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Cover title"
+      },
+      "question": {
+        "displayName": "Question",
+        "purpose": "Question list prompts"
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Practice",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Practice in the light theme.",
+      "html": "<button class=\"ds-button-primary\">Practise 5 questions</button>",
+      "css": ".ds-button-primary{box-sizing:border-box;font:700 14px \"Nunito Sans\",sans-serif;border-radius:8px;background:#124d39;color:#fff;border:0;height:47px;padding:0 18px}.ds-button-primary:hover{border-color:#14573f}.ds-button-primary:focus-visible{outline:3px solid #14573f;outline-offset:2px}.ds-button-primary:active{opacity:.9}"
+    },
+    {
+      "name": "Filters",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Filters in the light theme.",
+      "html": "<button class=\"ds-button-secondary\">Filters</button>",
+      "css": ".ds-button-secondary{box-sizing:border-box;font:700 14px \"Nunito Sans\",sans-serif;border-radius:8px;background:#fffefa;color:#192f29;border:1px solid #bdc8c1;height:46px;padding:0 18px}.ds-button-secondary:hover{border-color:#14573f}.ds-button-secondary:focus-visible{outline:3px solid #14573f;outline-offset:2px}.ds-button-secondary:active{opacity:.9}"
+    },
+    {
+      "name": "Search questions",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "Search questions in the light theme.",
+      "html": "<input type=\"search\" aria-label=\"Search questions\" placeholder=\"Search questions or topics\u00e2\u20ac\u00a6\" class=\"ds-search\">",
+      "css": ".ds-search{box-sizing:border-box;font:700 14px \"Nunito Sans\",sans-serif;border-radius:8px;background:#fffefa;border:1px solid #bdc8c1;height:46px;padding:0 12px;width:100%}.ds-search:hover{border-color:#14573f}.ds-search:focus-visible{outline:3px solid #14573f;outline-offset:2px}.ds-search:active{opacity:.9}"
+    },
+    {
+      "name": "Topic filter",
+      "kind": "chip",
+      "refersTo": "topic",
+      "description": "Topic filter in the light theme.",
+      "html": "<button class=\"ds-topic\">Wave Optics</button>",
+      "css": ".ds-topic{box-sizing:border-box;font:700 14px \"Nunito Sans\",sans-serif;border-radius:8px;background:#f1f3ed;color:#52605a;border:0;min-height:32px;padding:3px 8px;border-radius:6px}.ds-topic:hover{border-color:#14573f}.ds-topic:focus-visible{outline:3px solid #14573f;outline-offset:2px}.ds-topic:active{opacity:.9}"
+    },
+    {
+      "name": "Question panel",
+      "kind": "card",
+      "refersTo": "question-card",
+      "description": "Question panel in the light theme.",
+      "html": "<article class=\"ds-question-card\">What are Newton\u00e2\u20ac\u2122s rings?</article>",
+      "css": ".ds-question-card{box-sizing:border-box;font:700 14px \"Nunito Sans\",sans-serif;border-radius:8px;background:#fffefa;color:#192f29;padding:28px;border:1px solid #dfe4dc;border-radius:12px}.ds-question-card:hover{border-color:#14573f}.ds-question-card:focus-visible{outline:3px solid #14573f;outline-offset:2px}.ds-question-card:active{opacity:.9}"
+    }
+  ],
+  "narrative": {
+    "northStar": "QB field guide",
+    "overview": "The cover belongs to the working bank. A student can choose a subject or search without dismissing an introduction. The winter scene is taken from the supplied QB artwork. A continuous sky gives the two themes the same horizon."
+  }
+}

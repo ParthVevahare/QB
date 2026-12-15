@@ -1,21 +1,47 @@
 "use client";
 
 import {
-  ALL_TOPICS, ALL_STATUS, ALL_SOURCES, ALL_OUTCOMES,
-  readFilters, filterQuestions, filterSuffix,
+  ALL_TOPICS,
+  ALL_STATUS,
+  ALL_SOURCES,
+  ALL_OUTCOMES,
+  readFilters,
+  filterQuestions,
+  filterSuffix,
 } from "@/lib/question-filters";
+import { Sky, SaveButton, Progress } from "@/components/study";
+import { useRouter } from "next/navigation";
+import {
+  Bookmark,
+  SlidersHorizontal,
+  Shuffle,
+  ArrowRight,
+  BookOpen,
+} from "lucide-react";
 import { ThemeToggle } from "@/components/appearance";
 import { usePathname, useSearchParams } from "next/navigation";
-import { subjects, subjectQuestions, savePaperStatus } from "@/lib/papers";
+import {
+  subjects,
+  subjectQuestions,
+  toggleBookmark,
+  savePaperStatus,
+} from "@/lib/papers";
 import Link from "next/link";
-import { Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { PasswordField } from "@/components/password-field";
 import {
   getSourceGroup,
   getSourceGroupOrder,
-  getShortTitle,
   STATUS_LABEL,
   type Question,
   type Status,
@@ -24,7 +50,6 @@ import {
   ArrowUpRight,
   Atom,
   CheckCircle2,
-  ChevronRight,
   Layers,
   LogIn,
   LogOut,
@@ -41,21 +66,55 @@ const subjectIcons: Record<string, typeof Layers> = {
 
 type NoticeTone = "info" | "error";
 
-const PAGE_SIZE = 25;
-
 export default function Home() {
-  return <Suspense fallback={<main className="loading-screen">Loading questions…</main>}><QuestionBank /></Suspense>;
+  return (
+    <Suspense
+      fallback={<main className="loading-screen">Loading questions…</main>}
+    >
+      <QuestionBank />
+    </Suspense>
+  );
 }
 
 function QuestionBank() {
   const initial = readFilters(useSearchParams());
+  const router = useRouter();
+  const [onlySaved, setOnlySaved] = useState(initial.saved);
+  const [expanded, setExpanded] = useState(
+    initial.statusFilter !== "all" ||
+      initial.sourceFilter !== "all" ||
+      initial.outcomeFilter !== "all" ||
+      initial.sortOrder !== "sheet",
+  );
+  const search = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    function shortcut(e: KeyboardEvent) {
+      if (
+        e.key === "/" &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !(e.target instanceof HTMLInputElement) &&
+        !document.querySelector('[role="dialog"]')
+      ) {
+        e.preventDefault();
+        search.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
   const path = usePathname();
-  const subject = subjects.find(item => item.path === path) ?? subjects[0];
+  const subject = subjects.find((item) => item.path === path) ?? subjects[0];
   const rows = subject.rows;
-  const marks = [...new Set(rows.map(row => row.marks))].sort((a, b) => a - b);
+  const marks = [...new Set(rows.map((row) => row.marks))].sort(
+    (a, b) => a - b,
+  );
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [authMode, setAuthMode] = useState<"login" | "signup" | "reset">("login");
+  const [authMode, setAuthMode] = useState<"login" | "signup" | "reset">(
+    "login",
+  );
   const [showAuth, setShowAuth] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -66,41 +125,40 @@ function QuestionBank() {
   const [loading, setLoading] = useState(true);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [query, setQuery] = useState(initial.query);
-  const [statusFilter, setStatusFilter] = useState<Status | typeof ALL_STATUS>(initial.statusFilter);
+  const [statusFilter, setStatusFilter] = useState<Status | typeof ALL_STATUS>(
+    initial.statusFilter,
+  );
   const [topicFilter, setTopicFilter] = useState(initial.topicFilter);
   const [sourceFilter, setSourceFilter] = useState(initial.sourceFilter);
   const [outcomeFilter, setOutcomeFilter] = useState(initial.outcomeFilter);
-  const [sortOrder, setSortOrder] = useState<"recent" | "sheet">(initial.sortOrder);
-  const [visible, setVisible] = useState(PAGE_SIZE);
-  const [recentlyUpdated, setRecentlyUpdated] = useState<string | null>(null);
-  const updateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [sortOrder, setSortOrder] = useState<"recent" | "sheet">(
+    initial.sortOrder,
+  );
+
   const authDialogRef = useRef<HTMLElement | null>(null);
   const authTriggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!supabase) {
-      setQuestions(subjectQuestions(rows));
-      setLoading(false);
       setAuthReady(true);
       return;
     }
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setAuthReady(true);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        setSession(data.session);
+        setAuthReady(true);
+      })
+      .catch(() => {
+        setAuthReady(true);
+        notify("Couldn’t restore sign-in. Refresh to retry.", "error");
+      });
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
-      setShowAuth(false);
+      if (nextSession) setShowAuth(false);
     });
     return () => data.subscription.unsubscribe();
   }, [rows]);
-
-  useEffect(
-    () => () => {
-      if (updateTimer.current) clearTimeout(updateTimer.current);
-    },
-    [],
-  );
 
   // Close auth modal with Escape
   useEffect(() => {
@@ -110,11 +168,12 @@ function QuestionBank() {
     const previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const getFocusable = () => Array.from(
-      dialog?.querySelectorAll<HTMLElement>(
-        'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
-      ) ?? [],
-    ).filter((element) => element.getClientRects().length > 0);
+    const getFocusable = () =>
+      Array.from(
+        dialog?.querySelectorAll<HTMLElement>(
+          'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      ).filter((element) => element.getClientRects().length > 0);
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -132,16 +191,26 @@ function QuestionBank() {
 
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+      if (
+        event.shiftKey &&
+        (document.activeElement === first ||
+          !dialog?.contains(document.activeElement))
+      ) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+      } else if (
+        !event.shiftKey &&
+        (document.activeElement === last ||
+          !dialog?.contains(document.activeElement))
+      ) {
         event.preventDefault();
         first.focus();
       }
     };
 
-    window.requestAnimationFrame(() => dialog?.querySelector<HTMLInputElement>('input[type="email"]')?.focus());
+    window.requestAnimationFrame(() =>
+      dialog?.querySelector<HTMLInputElement>('input[type="email"]')?.focus(),
+    );
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
@@ -154,23 +223,64 @@ function QuestionBank() {
 
   useEffect(() => {
     if (!authReady) return;
-    setQuestions(subjectQuestions(rows, session?.user.id));
+    const refresh = () =>
+      setQuestions(subjectQuestions(rows, session?.user.id));
+    refresh();
     setLoading(false);
+    window.addEventListener("storage", refresh);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      window.removeEventListener("storage", refresh);
+      window.removeEventListener("pageshow", refresh);
+    };
   }, [authReady, rows, session?.user.id]);
 
   // Topic list with counts, most common first
   const topics = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const q of questions) for (const t of q.topics) counts.set(t, (counts.get(t) ?? 0) + 1);
-    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    for (const q of questions)
+      for (const t of q.topics) counts.set(t, (counts.get(t) ?? 0) + 1);
+    return [...counts.entries()].sort(
+      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+    );
   }, [questions]);
 
-  const sourceGroups = useMemo(() => [...new Set(questions.map((q) => getSourceGroup(q.source_tag)).filter((group): group is string => Boolean(group)))].sort((a, b) => getSourceGroupOrder(a) - getSourceGroupOrder(b)), [questions]);
+  const sourceGroups = useMemo(
+    () =>
+      [
+        ...new Set(
+          questions
+            .map((q) => getSourceGroup(q.source_tag))
+            .filter((group): group is string => Boolean(group)),
+        ),
+      ].sort((a, b) => getSourceGroupOrder(a) - getSourceGroupOrder(b)),
+    [questions],
+  );
 
-  const filters = useMemo(() => ({
-    query, topicFilter, statusFilter, sourceFilter, outcomeFilter, sortOrder,
-  }), [query, topicFilter, statusFilter, sourceFilter, outcomeFilter, sortOrder]);
-  const filtered = useMemo(() => filterQuestions(questions, filters), [questions, filters]);
+  const filters = useMemo(
+    () => ({
+      saved: onlySaved,
+      query,
+      topicFilter,
+      statusFilter,
+      sourceFilter,
+      outcomeFilter,
+      sortOrder,
+    }),
+    [
+      onlySaved,
+      query,
+      topicFilter,
+      statusFilter,
+      sourceFilter,
+      outcomeFilter,
+      sortOrder,
+    ],
+  );
+  const filtered = useMemo(
+    () => filterQuestions(questions, filters),
+    [questions, filters],
+  );
   const suffix = filterSuffix(filters);
 
   // Keep browser Back in sync without creating a history entry per keystroke.
@@ -178,21 +288,25 @@ function QuestionBank() {
     const url = new URL(window.location.href);
     const current = filterSuffix(readFilters(url.searchParams));
     if (current === suffix) return;
-    for (const key of new URLSearchParams(current).keys()) url.searchParams.delete(key);
-    new URLSearchParams(suffix).forEach((value, key) => url.searchParams.set(key, value));
+    for (const key of new URLSearchParams(current).keys())
+      url.searchParams.delete(key);
+    new URLSearchParams(suffix).forEach((value, key) =>
+      url.searchParams.set(key, value),
+    );
     window.history.replaceState(null, "", url);
   }, [suffix]);
 
-  // Reset pagination whenever filters change
-  useEffect(() => setVisible(PAGE_SIZE), [query, topicFilter, statusFilter, sourceFilter, outcomeFilter, sortOrder]);
-
-  const shown = filtered.slice(0, visible);
-  const hasFilters = query !== "" || topicFilter !== ALL_TOPICS || statusFilter !== ALL_STATUS ||
-    sourceFilter !== ALL_SOURCES || outcomeFilter !== ALL_OUTCOMES;
+  const shown = filtered;
+  const hasFilters =
+    onlySaved ||
+    sortOrder !== "sheet" ||
+    query !== "" ||
+    topicFilter !== ALL_TOPICS ||
+    statusFilter !== ALL_STATUS ||
+    sourceFilter !== ALL_SOURCES ||
+    outcomeFilter !== ALL_OUTCOMES;
 
   const solved = questions.filter((q) => q.status === "solved").length;
-  const attempted = questions.filter((q) => q.status === "attempted").length;
-  const unsolved = questions.filter((q) => q.status === "unsolved").length;
   const total = questions.length;
   const percent = total ? Math.round((solved / total) * 100) : 0;
 
@@ -203,13 +317,16 @@ function QuestionBank() {
 
   function openAuth(mode: "login" | "signup" = "login") {
     const activeElement = document.activeElement;
-    authTriggerRef.current = activeElement instanceof HTMLElement ? activeElement : null;
+    authTriggerRef.current =
+      activeElement instanceof HTMLElement ? activeElement : null;
     setAuthMode(mode);
     setAuthError("");
     setShowAuth(true);
   }
 
   function clearFilters() {
+    setOnlySaved(false);
+    setSortOrder("sheet");
     setQuery("");
     setTopicFilter(ALL_TOPICS);
     setStatusFilter(ALL_STATUS);
@@ -227,17 +344,19 @@ function QuestionBank() {
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
-        options: { redirectTo: window.location.origin },
+        options: { redirectTo: window.location.href },
       });
       if (error) setAuthError(error.message);
     } catch {
-      setAuthError(`Couldn’t connect to ${provider === "google" ? "Google" : "GitHub"} sign-in. Please try again.`);
+      setAuthError(
+        `Couldn’t connect to ${provider === "google" ? "Google" : "GitHub"} sign-in. Please try again.`,
+      );
     } finally {
       setAuthLoading(false);
     }
   }
 
-  async function handleAuth(event: FormEvent<HTMLFormElement>) {
+  async function submitAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase) return;
     setAuthError("");
@@ -272,92 +391,165 @@ function QuestionBank() {
     setAuthLoading(false);
   }
 
-  async function updateStatus(question: Question, next: Status) {
-    if (!session) {
-      openAuth("login");
-      notify("Sign in to save your personal progress.");
-      return;
+  async function handleAuth(event: FormEvent<HTMLFormElement>) {
+    try {
+      await submitAuth(event);
+    } catch {
+      setAuthError("Unable to connect. Check your connection and try again.");
+    } finally {
+      setAuthLoading(false);
     }
-    if (!supabase) return;
-
-    const { error } = savePaperStatus(question.id, session.user.id, next);
+  }
+  function updateStatus(question: Question, next: Status) {
+    const { error } = savePaperStatus(
+      question.id,
+      session?.user.id ?? "guest",
+      next,
+    );
     if (error) {
       notify(error.message, "error");
     } else {
-      setQuestions((current) => current.map((i) => (i.id === question.id ? { ...i, status: next } : i)));
-      setRecentlyUpdated(question.id);
-      if (updateTimer.current) clearTimeout(updateTimer.current);
-      updateTimer.current = setTimeout(() => setRecentlyUpdated(null), 1100);
+      setQuestions((current) =>
+        current.map((i) => (i.id === question.id ? { ...i, status: next } : i)),
+      );
     }
   }
 
   async function signOut() {
     if (supabase) await supabase.auth.signOut();
-    setQuestions((current) => current.map((q) => ({ ...q, status: "unsolved" })));
     setStatusFilter(ALL_STATUS);
     notify("You’ve signed out. You can still browse the question bank.");
   }
 
-  if (!authReady) {
-    return (
-      <main className="loading-screen">
-        <div className="loader" aria-hidden="true" />
-        <span>Loading questions…</span>
-      </main>
+  function practice() {
+    const pool = [...filtered];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const ids = pool.slice(0, 5).map((q) => q.id);
+    if (!ids.length) return;
+    const params = new URLSearchParams(suffix);
+    params.set("set", ids.join(","));
+    router.push("/questions/" + ids[0] + "?" + params);
+  }
+  function bookmark(item: Question) {
+    if (!toggleBookmark(item, session?.user.id))
+      return notify(
+        "Can’t save bookmarks. Enable browser storage and try again.",
+        "error",
+      );
+    setQuestions((items) =>
+      items.map((q) =>
+        q.id === item.id ? { ...q, bookmarked: !q.bookmarked } : q,
+      ),
     );
   }
-
+  const extra = [
+    statusFilter !== "all",
+    sourceFilter !== "all",
+    outcomeFilter !== "all",
+    sortOrder !== "sheet",
+  ].filter(Boolean).length;
   return (
     <main className="app-shell">
+      <a className="skip" href="#questions">
+        Skip to questions
+      </a>
       <section className="main-area">
         <header className="topbar">
           <Link className="side-brand" href="/">
-            <Layers size={23} aria-hidden="true" />
-            <span className="brand-name">QB<span className="brand-dot">.</span></span>
+            <BookOpen size={25} aria-hidden="true" />
+            <span className="brand-name">
+              QB<span className="brand-dot">.</span>
+            </span>
             <span className="brand-byline">by Parth V</span>
           </Link>
           <div className="top-actions">
-            {session && <span className="live-indicator" title={session.user.email}>{session.user.email}</span>}
-            {isSupabaseConfigured && (session ? (
-              <button className="secondary-btn account-top" onClick={signOut}>
-                <LogOut size={15} />
-                Sign out
-              </button>
-            ) : (
-              <button className="primary-btn add-top" onClick={() => openAuth("login")}>
-                <LogIn size={16} />
-                Sign in
-              </button>
-            ))}
+            <Link
+              className="exam-link"
+              href={`/exam?subject=${subject.path.slice(1)}`}
+            >
+              <Timer size={18} aria-hidden /> Exam mode
+            </Link>
+            {session && (
+              <span className="live-indicator" title={session.user.email}>
+                {session.user.email}
+              </span>
+            )}
+            {isSupabaseConfigured &&
+              (session ? (
+                <button className="secondary-btn account-top" onClick={signOut}>
+                  <LogOut size={15} />
+                  Sign out
+                </button>
+              ) : (
+                <button
+                  className="primary-btn add-top"
+                  onClick={() => openAuth("login")}
+                >
+                  <LogIn size={16} />
+                  Sign in
+                </button>
+              ))}
             <ThemeToggle />
           </div>
         </header>
 
+        <div className="cover">
+          <Sky />
+          <div className="cover-copy">
+            <h1>
+              Question Bank<span className="brand-dot">.</span>
+            </h1>
+            <p>Past exam questions with worked solutions.</p>
+            <button
+              className="primary-btn practice"
+              title="Shuffle up to five matching questions"
+              disabled={!filtered.length}
+              onClick={practice}
+            >
+              <Shuffle size={17} aria-hidden />{" "}
+              {filtered.length
+                ? "Practise " +
+                  Math.min(5, filtered.length) +
+                  (filtered.length === 1 ? " question" : " questions")
+                : "Quick practice"}{" "}
+              <ArrowRight size={17} aria-hidden />
+            </button>
+          </div>
+        </div>
         <div className="page-content">
-          <div className="bank-header">
-            <div className="welcome-row">
-              <div>
-                <h1>Question Bank<span className="brand-dot">.</span></h1>
-                <h2 className="visually-hidden" id="question-section-title">{subject.name}</h2>
-                {!session && isSupabaseConfigured && (
-                  <p>
-                    <button className="text-action" onClick={() => openAuth("login")}>Sign in to save progress</button>
-                  </p>
-                )}
-              </div>
-              <div className="landscape" aria-hidden="true" />
-            </div>
+          <div className="switcher">
             <nav className="subjects" aria-label="Change section">
-              {subjects.map(item => {
+              {subjects.map((item) => {
                 const Icon = subjectIcons[item.path] ?? Layers;
                 return (
-                  <Link key={item.path} href={item.path} data-subject={item.path} aria-current={item === subject ? "page" : undefined}>
+                  <Link
+                    key={item.path}
+                    href={item.path}
+                    data-subject={item.path}
+                    aria-current={item === subject ? "page" : undefined}
+                  >
                     <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
                     <span>{item.name}</span>
                   </Link>
                 );
               })}
             </nav>
+            <div className="completion">
+              <span>
+                <strong>
+                  {solved} / {total}
+                </strong>{" "}
+                completed
+              </span>
+              <progress
+                aria-label="Subject completion"
+                value={percent}
+                max={100}
+              />
+            </div>
           </div>
 
           {notice && (
@@ -373,149 +565,202 @@ function QuestionBank() {
             </div>
           )}
 
-          {session && (<div className="summary-strip" aria-label="Question progress summary">
-            <div className="summary-item">
-              <span>Total questions</span>
-              <strong>{total}</strong>
-            </div>
-            <div className="summary-item solved">
-              <span>Completed</span>
-              <strong>{solved}</strong>
-            </div>
-            <div className="summary-item attempted">
-              <span>In progress</span>
-              <strong>{attempted}</strong>
-            </div>
-            <div className="summary-item remaining-summary">
-              <span>Not started</span>
-              <strong>{unsolved}</strong>
-            </div>
-            <div className="summary-context">
-              <span className="summary-progress">
-                <span style={{ width: `${percent}%` }} />
-              </span>
-              <small>{percent + "% completed"}</small>
-            </div>
-          </div>)}
-
-          <section className="question-section" aria-labelledby="question-section-title">
-            <div className="section-heading">
-              <span className="question-count" role="status">{loading ? "Loading…" : filtered.length === total ? total + " questions" : filtered.length + " of " + total + " questions"}</span>
-              <Link className="primary-btn exam-launch" href={`/exam?subject=${subject.path.slice(1)}`}>
-                <Timer size={18} aria-hidden="true" /> Exam mode
-              </Link>
-              {hasFilters && <button className="text-action clear-filters" onClick={clearFilters}>Clear filters</button>}
-              {session && (
-                <a
-                  className="text-action feedback-link"
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSeHWM4Stj2-9yZHFaoLvrlQ_gyJG49MBzFckClachgjmW1Ebw/viewform?usp=publish-editor"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Give feedback
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                  <span className="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              )}
-            </div>
-
-            <div className="filter-row" data-tracking={Boolean(session)}>
+          <section
+            id="questions"
+            className="question-section"
+            aria-label={subject.name}
+          >
+            <div className="tools">
               <label className="search-box">
                 <Search size={17} aria-hidden="true" />
-                <span className="visually-hidden">Search questions or topics</span>
+                <span className="visually-hidden">
+                  Search questions or topics
+                </span>
                 <input
+                  ref={search}
                   type="search"
+                  name="q"
+                  autoComplete="off"
+                  aria-keyshortcuts="/"
                   aria-label="Search questions or topics"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search questions or topics…"
                 />
               </label>
+              <label className="select-wrap topic-select-wrap">
+                <span className="filter-label">Topic</span>
+                <select
+                  aria-label="Filter by topic"
+                  value={topicFilter}
+                  onChange={(e) => setTopicFilter(e.target.value)}
+                >
+                  <option value={ALL_TOPICS}>All topics</option>
+                  {topics.map(([topic, count]) => (
+                    <option key={topic} value={topic}>
+                      {topic} ·{" "}
+                      {
+                        questions.filter(
+                          (item) =>
+                            item.status === "solved" &&
+                            item.topics.includes(topic),
+                        ).length
+                      }
+                      /{count} completed
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                className="secondary-btn refine"
+                aria-controls="more"
+                aria-expanded={expanded}
+                onClick={() => setExpanded(!expanded)}
+              >
+                <SlidersHorizontal size={16} aria-hidden />
+                Filters {extra || ""}
+              </button>
+              <button
+                className="secondary-btn saved-toggle"
+                aria-pressed={onlySaved}
+                onClick={() => setOnlySaved(!onlySaved)}
+              >
+                <Bookmark size={16} aria-hidden />
+                Saved ({questions.filter((q) => q.bookmarked).length})
+              </button>
+            </div>
+            <div id="more" className="more" hidden={!expanded}>
               <label className="select-wrap">
-                <span className="filter-label">Source</span>
-                <select aria-label="Filter by source" value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)}>
-                  <option value={ALL_SOURCES}>All PYQs</option>
-                  {sourceGroups.map((group) => (
-                    <option key={group} value={group}>{group}</option>
+                Paper
+                <select
+                  aria-label="Filter by source"
+                  value={sourceFilter}
+                  onChange={(e) => setSourceFilter(e.target.value)}
+                >
+                  <option value="all">All papers</option>
+                  {sourceGroups.map((g) => (
+                    <option key={g}>{g}</option>
                   ))}
                 </select>
               </label>
               <label className="select-wrap">
-                <span className="filter-label">Marks</span>
-                <select aria-label="Filter by marks" value={outcomeFilter} onChange={(e) => setOutcomeFilter(e.target.value)}>
-                  <option value={ALL_OUTCOMES}>All marks</option>
-                  {marks.map(mark => <option key={mark} value={mark}>{mark} marks</option>)}
-                </select>
-              </label>
-              <label className="select-wrap topic-select-wrap">
-                <span className="filter-label">Topic</span>
-                <select aria-label="Filter by topic" value={topicFilter} onChange={(e) => setTopicFilter(e.target.value)}>
-                  <option value={ALL_TOPICS}>All topics ({total})</option>
-                  {topics.map(([topic, count]) => (
-                    <option key={topic} value={topic}>{topic} ({count})</option>
+                Marks
+                <select
+                  aria-label="Filter by marks"
+                  value={outcomeFilter}
+                  onChange={(e) => setOutcomeFilter(e.target.value)}
+                >
+                  <option value="all">All marks</option>
+                  {marks.map((m) => (
+                    <option key={m} value={m}>
+                      {m} marks
+                    </option>
                   ))}
                 </select>
               </label>
               <label className="select-wrap sort-select-wrap">
+                Order
                 <span className="filter-label">Sort by</span>
                 <select
                   aria-label="Sort questions"
                   value={sortOrder}
-                  onChange={(e) => setSortOrder(e.target.value as "recent" | "sheet")}
+                  onChange={(e) =>
+                    setSortOrder(e.target.value as "recent" | "sheet")
+                  }
                 >
                   <option value="sheet">Source order</option>
-                  <option value="recent">Recently added</option>
+                  <option value="recent">Bank order</option>
                 </select>
               </label>
-              {session && (
-                <label className="select-wrap">
-                  <span className="filter-label">Status</span>
-                  <select
-                    aria-label="Filter by progress status"
-                    value={statusFilter}
-                    onChange={(e) => setStatusFilter(e.target.value as Status | typeof ALL_STATUS)}
-                  >
-                    <option value={ALL_STATUS}>All progress</option>
-                    <option value="solved">{STATUS_LABEL.solved}</option>
-                    <option value="attempted">{STATUS_LABEL.attempted}</option>
-                    <option value="unsolved">{STATUS_LABEL.unsolved}</option>
-                  </select>
-                </label>
+              <label className="select-wrap">
+                Progress
+                <span className="filter-label">Status</span>
+                <select
+                  aria-label="Filter by progress status"
+                  value={statusFilter}
+                  onChange={(e) =>
+                    setStatusFilter(
+                      e.target.value as Status | typeof ALL_STATUS,
+                    )
+                  }
+                >
+                  <option value={ALL_STATUS}>All progress</option>
+                  <option value="solved">{STATUS_LABEL.solved}</option>
+                  <option value="attempted">{STATUS_LABEL.attempted}</option>
+                  <option value="unsolved">{STATUS_LABEL.unsolved}</option>
+                </select>
+              </label>
+            </div>
+            <div className="matches">
+              <h2 aria-live="polite" aria-atomic="true">
+                {loading
+                  ? "Loading…"
+                  : filtered.length +
+                    (hasFilters ? " of " + total : "") +
+                    (filtered.length === 1 && !hasFilters
+                      ? " question"
+                      : " questions")}
+              </h2>
+              {hasFilters && (
+                <button
+                  className="text-action clear-filters"
+                  onClick={clearFilters}
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+            <div
+              className="table-wrap"
+              data-tracking="true"
+              role={loading || !shown.length ? "group" : "table"}
+              aria-label="Questions"
+            >
+              {!loading && shown.length > 0 && (
+                <div className="table-head" role="row">
+                  <span role="columnheader">Question</span>
+                  <span role="columnheader">Topics</span>
+                  <span role="columnheader">Progress</span>
+                  <span className="open-heading" role="columnheader">
+                    <span className="visually-hidden">Save</span>
+                  </span>
+                </div>
               )}
 
-            </div>
-
-            <div className="table-wrap" data-tracking={Boolean(session)} role={loading || !shown.length ? "group" : "table"} aria-label="Questions">
-              {!loading && shown.length > 0 && <div className="table-head" role="row">
-                <span role="columnheader">Question</span>
-                <span role="columnheader">Topics</span>
-                {session && <span role="columnheader">Your status</span>}
-                <span className="open-heading" role="columnheader"><span className="visually-hidden">Open</span></span>
-              </div>}
-
               {loading ? (
-                <div className="empty-state loading-state" role="status" aria-live="polite">
+                <div
+                  className="empty-state loading-state"
+                  role="status"
+                  aria-live="polite"
+                >
                   <div className="loader" aria-hidden="true" />
                   <b>Loading questions</b>
                   <span>Your question bank is on its way.</span>
                 </div>
               ) : shown.length ? (
                 shown.map((question) => (
-                  <div
-                    className={`question-row${recentlyUpdated === question.id ? " updated" : ""}`}
-                    key={question.id}
-                    role="row"
-                  >
+                  <div className="question-row" key={question.id} role="row">
                     <div className="problem-cell" role="cell">
-                      <Link href={`/questions/${question.id}${suffix}`} className="problem-link">
+                      <Link
+                        href={`/questions/${question.id}${suffix}`}
+                        className="problem-link"
+                      >
                         <div className="problem-title">
                           {question.source_tag && (
                             <div className="problem-meta-row">
-                              {question.source_tag && <span className="source-tag">{question.source_tag}</span>}
-                              {question.marks && <span className="general-tag">{question.marks} marks</span>}
+                              {question.source_tag && (
+                                <span className="source-tag">
+                                  {question.source_tag}
+                                </span>
+                              )}
+                              {question.marks && (
+                                <span className="general-tag">
+                                  {question.marks} marks
+                                </span>
+                              )}
                             </div>
                           )}
-                          <b className="title-clamp">{getShortTitle(question.title)}</b>
+                          <b className="title-clamp">{question.title}</b>
                         </div>
                       </Link>
                     </div>
@@ -527,7 +772,11 @@ function QuestionBank() {
                             key={`${question.id}-${topic}`}
                             aria-pressed={topicFilter === topic}
                             className={`tag-btn${topicFilter === topic ? " active" : ""}`}
-                            onClick={() => setTopicFilter(topic)}
+                            onClick={() =>
+                              setTopicFilter(
+                                topicFilter === topic ? ALL_TOPICS : topic,
+                              )
+                            }
                             title={`Filter by ${topic}`}
                           >
                             {topic}
@@ -537,70 +786,71 @@ function QuestionBank() {
                         <span className="general-tag">General</span>
                       )}
                       {question.topics.length > 3 && (
-                        <span className="general-tag">+{question.topics.length - 3}</span>
+                        <span className="general-tag">
+                          +{question.topics.length - 3}
+                        </span>
                       )}
                     </div>
 
-                    {session && (
-                      <div className="status-cell" role="cell">
-                        <label className="status-control">
-                          <span className="visually-hidden">
-                            Progress for {getShortTitle(question.title)}
-                          </span>
-                          <select
-                            className={`status-select ${question.status}`}
-                            value={question.status}
-                            onChange={(e) => updateStatus(question, e.target.value as Status)}
-                          >
-                            <option value="unsolved">{STATUS_LABEL.unsolved}</option>
-                            <option value="attempted">{STATUS_LABEL.attempted}</option>
-                            <option value="solved">{STATUS_LABEL.solved}</option>
-                          </select>
-                        </label>
-                      </div>
-                    )}
-
+                    <div className="status-cell" role="cell">
+                      <Progress
+                        item={question}
+                        change={(s) => updateStatus(question, s)}
+                      />
+                    </div>
                     <div className="open-cell" role="cell">
-                      <Link className="open-link" href={`/questions/${question.id}${suffix}`} tabIndex={-1} aria-label={`Read ${getShortTitle(question.title)}`}><ChevronRight size={18} /></Link>
+                      <SaveButton
+                        item={question}
+                        toggle={() => bookmark(question)}
+                      />
                     </div>
                   </div>
                 ))
               ) : (
                 <div className="empty-state">
-                  <b>No matching questions</b>
-                  <span>Try changing your search or clearing filters.</span>
+                  <b>
+                    {onlySaved && !questions.some((q) => q.bookmarked)
+                      ? "No saved questions yet"
+                      : "No matching questions"}
+                  </b>
+                  <span>
+                    {onlySaved && !questions.some((q) => q.bookmarked)
+                      ? "Use the bookmark beside a question to save it here."
+                      : "Try another topic or clear the filters."}
+                  </span>
                   {hasFilters && (
-                    <button className="secondary-btn" onClick={clearFilters}>Clear filters</button>
+                    <button className="secondary-btn" onClick={clearFilters}>
+                      Clear filters
+                    </button>
                   )}
                 </div>
               )}
             </div>
 
-            {filtered.length > shown.length && (
-              <div className="load-more">
-                <button className="secondary-btn" onClick={() => setVisible((v) => v + PAGE_SIZE)}>
-                  Show more ({filtered.length - shown.length} left)
-                </button>
-              </div>
-            )}
-
             <div className="table-footer">
-              <span>Showing {shown.length} of {filtered.length} questions</span>
+              <span>
+                {questions.filter((item) => item.status === "attempted").length}{" "}
+                in progress ·{" "}
+                {questions.filter((item) => item.status === "unsolved").length}{" "}
+                not started
+              </span>
               <span className="footer-status">
                 <CheckCircle2 size={15} aria-hidden="true" />
-                {!isSupabaseConfigured ? "Local preview" : session ? "Tracking progress" : "Sign-in is optional"}
+                {session
+                  ? "Account progress in this browser"
+                  : "Guest progress in this browser"}
               </span>
             </div>
           </section>
-          {!isSupabaseConfigured && (
-            <details className="setup-note">
-              <summary>Local preview · Connect your workspace</summary>
-              <p>To enable accounts, set these variables in .env.local and restart QB.</p>
-              <div className="code-panel">
-                <code>NEXT_PUBLIC_SUPABASE_URL=…</code>
-                <code>NEXT_PUBLIC_SUPABASE_ANON_KEY=…</code>
-              </div>
-            </details>
+          {session && (
+            <a
+              className="text-action feedback-link"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSeHWM4Stj2-9yZHFaoLvrlQ_gyJG49MBzFckClachgjmW1Ebw/viewform?usp=publish-editor"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Give feedback <ArrowUpRight size={16} aria-hidden />
+            </a>
           )}
         </div>
       </section>
@@ -618,19 +868,31 @@ function QuestionBank() {
           >
             <div className="modal-heading">
               <div>
-                <p className="modal-context">{authMode === "reset" ? "Password recovery" : "Optional account"}</p>
+                <p className="modal-context">
+                  {authMode === "reset"
+                    ? "Password recovery"
+                    : "Optional account"}
+                </p>
                 <h2 id="auth-title">
-                  {authMode === "login" ? "Welcome back." : authMode === "signup" ? "Create your account." : "Reset your password."}
+                  {authMode === "login"
+                    ? "Welcome back."
+                    : authMode === "signup"
+                      ? "Create your account."
+                      : "Reset your password."}
                 </h2>
               </div>
-              <button className="icon-btn modal-close" onClick={() => setShowAuth(false)} aria-label="Close">
+              <button
+                className="icon-btn modal-close"
+                onClick={() => setShowAuth(false)}
+                aria-label="Close"
+              >
                 <X size={19} />
               </button>
             </div>
             <p className="muted auth-modal-copy">
               {authMode === "reset"
                 ? "Enter the email address on your account and we’ll send you a reset link."
-                : "Browse questions without signing in. An account lets you save your progress."}
+                : "Account progress and guest progress stay separate in this browser."}
             </p>
             <form onSubmit={handleAuth} className="auth-form">
               {authMode !== "reset" && (
@@ -641,14 +903,17 @@ function QuestionBank() {
                     onClick={() => handleOAuthSignIn("google")}
                     disabled={authLoading}
                   >
-                    <img
+                    <Image
+                      unoptimized
                       src="https://developers.google.com/static/identity/images/g-logo.png"
                       width="18"
                       height="18"
                       alt=""
                       aria-hidden="true"
                     />
-                    <span>{authLoading ? "Please wait…" : "Continue with Google"}</span>
+                    <span>
+                      {authLoading ? "Please wait…" : "Continue with Google"}
+                    </span>
                   </button>
                   <button
                     type="button"
@@ -656,10 +921,21 @@ function QuestionBank() {
                     onClick={() => handleOAuthSignIn("github")}
                     disabled={authLoading}
                   >
-                    <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
-                      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.56 7.56 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+                    <svg
+                      viewBox="0 0 16 16"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        fill="currentColor"
+                        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.56 7.56 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                      />
                     </svg>
-                    <span>{authLoading ? "Please wait…" : "Continue with GitHub"}</span>
+                    <span>
+                      {authLoading ? "Please wait…" : "Continue with GitHub"}
+                    </span>
                   </button>
                 </>
               )}
@@ -667,6 +943,8 @@ function QuestionBank() {
                 Email address
                 <input
                   type="email"
+                  name="email"
+                  spellCheck={false}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
@@ -683,7 +961,9 @@ function QuestionBank() {
                   onChange={setPassword}
                   placeholder="At least 6 characters"
                   minLength={6}
-                  autoComplete={authMode === "login" ? "current-password" : "new-password"}
+                  autoComplete={
+                    authMode === "login" ? "current-password" : "new-password"
+                  }
                 />
               )}
               {authMode === "login" && (
@@ -699,7 +979,11 @@ function QuestionBank() {
                   Forgot password?
                 </button>
               )}
-              {authError && <p className="error-text" role="alert">{authError}</p>}
+              {authError && (
+                <p className="error-text" role="alert">
+                  {authError}
+                </p>
+              )}
               <button className="primary-btn full-btn" disabled={authLoading}>
                 {authLoading
                   ? "Please wait…"
@@ -712,7 +996,11 @@ function QuestionBank() {
               </button>
             </form>
             <p className="auth-switch">
-              {authMode === "login" ? "New to QB?" : authMode === "signup" ? "Already have an account?" : "Remembered it?"}{" "}
+              {authMode === "login"
+                ? "New to QB?"
+                : authMode === "signup"
+                  ? "Already have an account?"
+                  : "Remembered it?"}{" "}
               <button
                 type="button"
                 onClick={() => {
