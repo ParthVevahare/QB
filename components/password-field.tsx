@@ -30,7 +30,7 @@ export function PasswordField({
       <label htmlFor={id}>{label}</label>
       <div className="password-input-wrap">
         <input
-          id={id}
+          id={id} name={id}
           className="password-input"
           type={visible ? "text" : "password"}
           value={value}

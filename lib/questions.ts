@@ -15,6 +15,7 @@ export type Question = {
   question_number: number | null;
   topics: string[];
   status: Status;
+  bookmarked: boolean;
   marks: number;
   attempt?: string;
   solution: WorkedSolution;

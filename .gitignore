@@ -9,3 +9,8 @@ next-env.d.ts
 .impeccable/questions/
 app/fonts/NeueMetanaNext-SemiBold.otf
 app/fonts/Dirtyline Studio-EULA.pdf
+
+tests/screens/
+
+.impeccable/config.local.json
+.impeccable/hook.cache.json

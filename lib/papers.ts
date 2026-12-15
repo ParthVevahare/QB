@@ -3,7 +3,9 @@ import { normalizeTopics, type Question, type Status } from "./questions";
 import { maths } from "./maths";
 import { physics } from "./physics";
 
-type Pyq = ((typeof maths)[number] | (typeof physics)[number]) & { attempt?: string };
+type Pyq = ((typeof maths)[number] | (typeof physics)[number]) & {
+  attempt?: string;
+};
 
 export const subjects: { path: string; name: string; rows: Pyq[] }[] = [
   { path: "/maths", name: "Applied Maths - I", rows: maths },
@@ -11,14 +13,23 @@ export const subjects: { path: string; name: string; rows: Pyq[] }[] = [
 ];
 
 export function subjectForQuestion(id: string) {
-  return subjects.find(subject => subject.rows.some(row => row.id === id));
+  return subjects.find((subject) => subject.rows.some((row) => row.id === id));
 }
 
-export function subjectQuestions(rows: Pyq[], user?: string): Question[] {
-  return rows.map(row => {
-    const saved = user && localStorage.getItem("qb:" + user + ":" + row.id);
+export function subjectQuestions(rows: Pyq[], user = "guest"): Question[] {
+  return rows.map((row) => {
+    let saved = null,
+      bookmarked = false;
+    try {
+      saved = localStorage.getItem("qb:" + user + ":" + row.id);
+      bookmarked =
+        localStorage.getItem("qb:star:" + user + ":" + row.id) === "1";
+    } catch {
+      /* Browsing still works with storage disabled. */
+    }
     return {
       id: row.id,
+      bookmarked,
       title: row.title,
       topics: normalizeTopics([row.topic]),
       question_number: row.number,
@@ -29,6 +40,17 @@ export function subjectQuestions(rows: Pyq[], user?: string): Question[] {
       solution: row.solution,
     };
   });
+}
+
+export function toggleBookmark(item: Question, user = "guest") {
+  try {
+    const key = "qb:star:" + user + ":" + item.id;
+    if (item.bookmarked) localStorage.removeItem(key);
+    else localStorage.setItem(key, "1");
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function savePaperStatus(id: string, user: string, status: Status) {
