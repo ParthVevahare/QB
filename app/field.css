@@ -131,12 +131,6 @@ a.primary-btn,
   letter-spacing: -0.04em;
   margin: 0;
 }
-.cover-copy p {
-  margin: 12px 0 25px;
-  color: var(--ink);
-  font-size: clamp(16px, 1.3vw, 19px);
-  font-weight: 530;
-}
 .sky,
 .light,
 .ridge {
@@ -215,6 +209,7 @@ a.primary-btn,
   font-weight: 750;
 }
 .practice {
+  margin-top: clamp(16px, 2vw, 26px);
   height: 47px;
   padding-inline: 18px;
   gap: 10px;
@@ -539,9 +534,6 @@ progress::-webkit-progress-value {
   .ridge {
     width: 59%;
   }
-  .cover-copy p {
-    max-width: 36ch;
-  }
   .subjects {
     gap: 18px;
   }
@@ -591,9 +583,6 @@ progress::-webkit-progress-value {
   .progress-picker {
     font-size: 13px;
   }
-  .cover-copy p {
-    max-width: 29ch;
-  }
   .table-head {
     height: 1px;
   }
@@ -621,11 +610,6 @@ progress::-webkit-progress-value {
   }
   .cover h1 {
     font-size: clamp(36px, 10vw, 54px);
-  }
-  .cover-copy p {
-    font-size: 15px;
-    margin: 9px 0 15px;
-    max-width: 100%;
   }
   .practice {
     height: 44px;
@@ -759,9 +743,6 @@ progress::-webkit-progress-value {
   }
   .tools .refine {
     padding-inline: 10px;
-  }
-  .cover-copy p {
-    text-wrap: balance;
   }
 }
 @media (max-width: 365px) {
