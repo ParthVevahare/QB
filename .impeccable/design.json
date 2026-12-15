@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T17:58:24.669818+00:00",
+  "generatedAt": "2026-12-15T18:03:11.310917+00:00",
   "title": "QB field guide",
   "extensions": {
     "motion": [
@@ -108,7 +108,7 @@
       },
       "heading": {
         "displayName": "Heading",
-        "purpose": "Result count and solution headings"
+        "purpose": "Nunito Sans for all headings, including practice, exams and worked solutions"
       }
     }
   },

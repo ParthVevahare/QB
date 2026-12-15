@@ -1,12 +1,5 @@
-@font-face {
-  font-family: Fraunces;
-  src: url("./fonts/fraunces-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
 :root {
   --page: min(89%, 1160px);
-  --serif: Fraunces, Georgia, serif;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --canvas: #f9f9f4;
   --surface: #fffefa;
@@ -77,9 +70,6 @@ a.primary-btn,
   background: var(--canvas);
   border: none;
 }
-.brand-name {
-  font: 680 29px/1 var(--serif);
-}
 .brand-byline {
   margin-left: 4px;
 }
@@ -122,13 +112,6 @@ a.primary-btn,
 .cover h1 {
   font: 900 clamp(48px, 5.6vw, 84px)/1.05 var(--display);
   letter-spacing: -0.035em;
-  margin: 0;
-}
-.welcome-row h1,
-.exam-lobby .welcome-row h1,
-.detail-card h1:not(.visually-hidden) {
-  font: 540 clamp(48px, 5.6vw, 84px)/1.05 var(--serif);
-  letter-spacing: -0.04em;
   margin: 0;
 }
 .sky,
@@ -324,7 +307,7 @@ progress::-webkit-progress-value {
   justify-content: space-between;
 }
 .matches h2 {
-  font: 550 23px var(--serif);
+  font: 850 23px var(--display);
   letter-spacing: -0.025em;
   margin: 0;
 }
@@ -438,7 +421,7 @@ progress::-webkit-progress-value {
 .exam-setup h2,
 .exam-sheet h1,
 .detail-card h1:not(.visually-hidden) {
-  font: 550 26px/1.25 var(--serif);
+  font: 850 26px/1.25 var(--display);
   letter-spacing: -0.025em;
 }
 .focus-mode {
