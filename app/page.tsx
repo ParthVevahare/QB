@@ -502,7 +502,6 @@ function QuestionBank() {
             <h1>
               Question Bank<span className="brand-dot">.</span>
             </h1>
-            <p>Past exam questions with worked solutions.</p>
             <button
               className="primary-btn practice"
               title="Shuffle up to five matching questions"
