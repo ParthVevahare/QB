@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T17:49:36.094492+00:00",
+  "generatedAt": "2026-12-15T17:58:24.669818+00:00",
   "title": "QB field guide",
   "extensions": {
     "motion": [
@@ -100,11 +100,15 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Cover title"
+        "purpose": "Question Bank cover title in Nunito Sans at weight 900"
       },
       "question": {
         "displayName": "Question",
         "purpose": "Question list prompts"
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Result count and solution headings"
       }
     }
   },
