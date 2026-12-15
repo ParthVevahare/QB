@@ -1,6 +1,7 @@
 export type Status = "unsolved" | "attempted" | "solved";
 
 export type SolutionStep = {
+  heading?: string;
   text: string;
   equations: string[];
   diagram?: import("@/components/physics-diagram").DiagramId;

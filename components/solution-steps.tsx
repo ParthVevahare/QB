@@ -6,9 +6,12 @@ import type { WorkedSolution, SolutionStep } from "@/lib/questions";
 function Explanation({ step }: { step: SolutionStep }) {
   return (
     <>
-      <p>{step.text.split(/\b([A-Za-z])_([A-Za-z])\b/).map((part, index) =>
-        index % 3 === 2 ? <sub key={index}>{part}</sub> : part
-      )}</p>
+      <p>
+        {step.heading && <><strong>{step.heading}:</strong>{" "}</>}
+        {step.text.split(/\b([A-Za-z])_([A-Za-z])\b/).map((part, index) =>
+          index % 3 === 2 ? <sub key={index}>{part}</sub> : part
+        )}
+      </p>
       {step.diagram && <PhysicsDiagram id={step.diagram} />}
       {step.equations.map((formula, i) => (
         <div key={i} className="formula" dangerouslySetInnerHTML={{

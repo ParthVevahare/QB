@@ -25,36 +25,42 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
-          "text": "Identify the two reflecting surfaces. Newton’s rings are alternating bright and dark circular fringes seen in reflected light. A thin air film separates the curved face of a plano-convex lens from a flat glass plate. The two reflected rays come from the upper and lower boundaries of that same film.",
+          "heading": "Identify the two reflecting surfaces",
+          "text": "Newton’s rings are alternating bright and dark circular fringes seen in reflected light. A thin air film separates the curved face of a plano-convex lens from a flat glass plate. The two reflected rays come from the upper and lower boundaries of that same film.",
           "equations": []
         },
         {
+          "heading": "Set up the apparatus",
+          "text": "Rest the convex side of a large-radius lens on a clean optical flat. Use a glass plate inclined at 45° to direct monochromatic light nearly normally onto the film. Focus a travelling microscope through the inclined plate onto the film.",
           "diagram": "rings",
-          "text": "Set up the apparatus. Rest the convex side of a large-radius lens on a clean optical flat. Use a glass plate inclined at 45° to direct monochromatic light nearly normally onto the film. Focus a travelling microscope through the inclined plate onto the film.",
           "equations": []
         },
         {
-          "text": "Explain the dark centre. Reflection at the air-to-glass boundary introduces a phase change of π. The other reflection has no phase reversal. At normal incidence the rays therefore have an effective path difference of twice the air thickness t plus half a wavelength.",
+          "heading": "Explain the dark centre",
+          "text": "Reflection at the air-to-glass boundary introduces a phase change of π. The other reflection has no phase reversal. At normal incidence the rays therefore have an effective path difference of twice the air thickness t plus half a wavelength.",
           "equations": [
             "\\Delta=2t+\\frac{\\lambda}{2}"
           ]
         },
         {
-          "text": "Apply the interference conditions in reflected light. At contact t = 0, so the central rays cancel. A gap or dust at the point of contact can spoil this dark centre.",
+          "heading": "Apply the interference conditions in reflected light",
+          "text": "At contact t = 0, so the central rays cancel. A gap or dust at the point of contact can spoil this dark centre.",
           "equations": [
             "\\text{Dark: }2t=m\\lambda,\\quad m=0,1,2,\\ldots",
             "\\text{Bright: }2t=(m+\\tfrac12)\\lambda"
           ]
         },
         {
-          "text": "Relate thickness to radius. At a distance r from contact, the lens surface is part of a sphere of radius R. Neglect t² because the film is very thin compared with R.",
+          "heading": "Relate thickness to radius",
+          "text": "At a distance r from contact, the lens surface is part of a sphere of radius R. Neglect t² because the film is very thin compared with R.",
           "equations": [
             "r^2+(R-t)^2=R^2",
             "r^2=2Rt-t^2\\approx2Rt"
           ]
         },
         {
-          "text": "Substitute the dark-fringe condition. All points at the same radius have equal thickness and hence the same phase difference. Increasing the order by one increases r² by a constant, so successive rings get closer together.",
+          "heading": "Substitute the dark-fringe condition",
+          "text": "All points at the same radius have equal thickness and hence the same phase difference. Increasing the order by one increases r² by a constant, so successive rings get closer together.",
           "equations": [
             "r_m^2=m\\lambda R,\\qquad D_m^2=4m\\lambda R"
           ]
@@ -80,31 +86,36 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
-          "text": "Define the grating. A plane transmission grating has many parallel, equally spaced transparent slits. If a is the width of a clear slit and b is the width of the opaque strip beside it, their sum is the centre-to-centre spacing d.",
+          "heading": "Define the grating",
+          "text": "A plane transmission grating has many parallel, equally spaced transparent slits. If a is the width of a clear slit and b is the width of the opaque strip beside it, their sum is the centre-to-centre spacing d.",
           "equations": [
             "d=a+b=\\frac1N"
           ]
         },
         {
+          "heading": "Set up the incident beam",
           "text": "Here N is the number of lines per unit length. Shine a parallel monochromatic beam normally onto the grating. A converging lens collects rays travelling at the same angle and focuses them at the same point in its focal plane.",
           "equations": []
         },
         {
+          "heading": "Compare neighbouring slits A and B",
+          "text": "Their incident waves are in phase. Draw AC perpendicular to the ray leaving B. The extra distance BC travelled from B is the projection of AB onto the diffracted direction. Measure θ from the grating normal.",
           "diagram": "grating",
-          "text": "Compare neighbouring slits A and B. Their incident waves are in phase. Draw AC perpendicular to the ray leaving B. The extra distance BC travelled from B is the projection of AB onto the diffracted direction. Measure θ from the grating normal.",
           "equations": [
             "AB=d,\\qquad BC=d\\sin\\theta"
           ]
         },
         {
-          "text": "Convert path difference to phase difference. For constructive interference the phase difference must be a whole number of complete cycles.",
+          "heading": "Convert path difference to phase difference",
+          "text": "For constructive interference the phase difference must be a whole number of complete cycles.",
           "equations": [
             "\\delta=\\frac{2\\pi}{\\lambda}d\\sin\\theta",
             " \\delta=2\\pi m\\quad\\Rightarrow\\quad d\\sin\\theta_m=m\\lambda"
           ]
         },
         {
-          "text": "Interpret the orders. The wavelength is λ, the signed order is m and θₘ is the direction of its principal maximum. The central beam is undeviated. Positive and negative orders occur symmetrically on the two sides.",
+          "heading": "Interpret the orders",
+          "text": "The wavelength is λ, the signed order is m and θₘ is the direction of its principal maximum. The central beam is undeviated. Positive and negative orders occur symmetrically on the two sides.",
           "equations": [
             "m=0,\\pm1,\\pm2,\\ldots,\\qquad \\sin\\theta_m=\\frac{m\\lambda}{d}"
           ]
@@ -130,28 +141,32 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
-          "text": "Convert the wavelength to metres. One ångström is 10⁻¹⁰ metre.",
+          "heading": "Convert the wavelength to metres",
+          "text": "One ångström is 10⁻¹⁰ metre.",
           "equations": [
             "\\lambda=6200\\times10^{-10}\\ \\mathrm{m}=6.20\\times10^{-7}\\ \\mathrm{m}"
           ]
         },
         {
-          "text": "Convert line density to lines per metre. Then take its reciprocal to find the slit spacing.",
+          "heading": "Convert line density to lines per metre",
+          "text": "Then take its reciprocal to find the slit spacing.",
           "equations": [
             "N=6000\\times100=6.00\\times10^5\\ \\mathrm{m}^{-1}",
             "d=\\frac1N=1.6667\\times10^{-6}\\ \\mathrm{m}"
           ]
         },
         {
-          "text": "Use the grating equation at normal incidence. Because sin θ cannot exceed 1, the order has an upper bound.",
+          "heading": "Use the grating equation at normal incidence",
+          "text": "Because sin θ cannot exceed 1, the order has an upper bound.",
           "equations": [
             "m\\lambda=d\\sin\\theta\\le d",
             "m\\le\\frac{d}{\\lambda}=\\frac{1.6667\\times10^{-6}}{6.20\\times10^{-7}}\\approx2.688"
           ]
         },
         {
+          "heading": "Test the two nearest integers",
+          "text": "Rounding up to 3 would require an impossible sine. The second order is allowed on both sides of the central beam.",
           "diagram": "orders",
-          "text": "Test the two nearest integers. Rounding up to 3 would require an impossible sine. The second order is allowed on both sides of the central beam.",
           "equations": [
             "\\sin\\theta_2=2(0.372)=0.744",
             "\\sin\\theta_3=3(0.372)=1.116>1"
@@ -178,46 +193,53 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
-          "text": "Set up a two-level atom. Let E₁ and E₂ be the lower and upper energies. N₁ and N₂ are their populations, g₁ and g₂ are their degeneracies, and ρ(ν) is the radiation energy density per unit frequency. A resonant photon has energy",
+          "heading": "Set up a two-level atom",
+          "text": "Let E₁ and E₂ be the lower and upper energies. N₁ and N₂ are their populations, g₁ and g₂ are their degeneracies, and ρ(ν) is the radiation energy density per unit frequency. A resonant photon has energy",
           "equations": [
             "h\\nu=E_2-E_1"
           ]
         },
         {
+          "heading": "Absorption",
+          "text": "An atom initially at E₁ absorbs a resonant photon and rises to E₂. The rate is proportional to both the lower-state population and the available radiation. B₁₂ is the absorption coefficient.",
           "diagram": "transitions",
-          "text": "Absorption. An atom initially at E₁ absorbs a resonant photon and rises to E₂. The rate is proportional to both the lower-state population and the available radiation. B₁₂ is the absorption coefficient.",
           "equations": [
             "R_{\\rm abs}=N_1B_{12}\\rho(\\nu)"
           ]
         },
         {
-          "text": "Spontaneous emission. An excited atom drops to E₁ without an incident photon. The emitted photon has a random phase and direction across the ensemble. A₂₁ is the probability per unit time of this transition.",
+          "heading": "Spontaneous emission",
+          "text": "An excited atom drops to E₁ without an incident photon. The emitted photon has a random phase and direction across the ensemble. A₂₁ is the probability per unit time of this transition.",
           "equations": [
             "R_{\\rm sp}=N_2A_{21}"
           ]
         },
         {
-          "text": "Stimulated emission. An incident resonant photon induces a downward transition. The added photon occupies the same optical mode, with the same frequency, direction and polarization and a definite phase relation. B₂₁ describes this process.",
+          "heading": "Stimulated emission",
+          "text": "An incident resonant photon induces a downward transition. The added photon occupies the same optical mode, with the same frequency, direction and polarization and a definite phase relation. B₂₁ describes this process.",
           "equations": [
             "R_{\\rm st}=N_2B_{21}\\rho(\\nu)"
           ]
         },
         {
-          "text": "Impose thermal equilibrium. The upward rate balances the sum of the two downward rates. Collect the terms in ρ and divide by N₂B₂₁.",
+          "heading": "Impose thermal equilibrium",
+          "text": "The upward rate balances the sum of the two downward rates. Collect the terms in ρ and divide by N₂B₂₁.",
           "equations": [
             "N_1B_{12}\\rho=N_2A_{21}+N_2B_{21}\\rho",
             "\\rho=\\frac{A_{21}/B_{21}}{(N_1/N_2)(B_{12}/B_{21})-1}"
           ]
         },
         {
-          "text": "Use the Boltzmann distribution at absolute temperature T. The ratio includes the number of states at each energy. Here k is Boltzmann’s constant.",
+          "heading": "Use the Boltzmann distribution at absolute temperature T",
+          "text": "The ratio includes the number of states at each energy. Here k is Boltzmann’s constant.",
           "equations": [
             " \\frac{N_1}{N_2}=\\frac{g_1}{g_2}e^{h\\nu/(kT)}",
             "\\rho=\\frac{A_{21}/B_{21}}{\\dfrac{g_1 B_{12}}{g_2 B_{21}}e^{h\\nu/(kT)}-1}"
           ]
         },
         {
-          "text": "Compare with Planck’s law in free space. For the two expressions to agree at every temperature, the exponential coefficients and the numerators must separately match.",
+          "heading": "Compare with Planck’s law in free space",
+          "text": "For the two expressions to agree at every temperature, the exponential coefficients and the numerators must separately match.",
           "equations": [
             "\\rho(\\nu)=\\frac{8\\pi h\\nu^3/c^3}{e^{h\\nu/(kT)}-1}"
           ]
@@ -244,34 +266,40 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
+          "heading": "Compare the refractive-index profiles",
+          "text": "In a step-index fibre, the core has constant index n₁ up to radius a. At the boundary the index drops abruptly to the lower cladding value n₂. In a graded-index fibre, the index is highest on the axis and decreases smoothly towards n₂, often with a nearly parabolic profile.",
           "diagram": "profiles",
-          "text": "Compare the refractive-index profiles. In a step-index fibre, the core has constant index n₁ up to radius a. At the boundary the index drops abruptly to the lower cladding value n₂. In a graded-index fibre, the index is highest on the axis and decreases smoothly towards n₂, often with a nearly parabolic profile.",
           "equations": []
         },
         {
+          "heading": "Trace the rays",
+          "text": "In the step-index core a guided meridional ray travels in straight segments and reflects internally at the boundary. In the graded core, continuous refraction bends rays back towards the higher index near the axis.",
           "diagram": "rays",
-          "text": "Trace the rays. In the step-index core a guided meridional ray travels in straight segments and reflects internally at the boundary. In the graded core, continuous refraction bends rays back towards the higher index near the axis.",
           "equations": []
         },
         {
-          "text": "Explain the effect on pulses. In a multimode step-index fibre, oblique rays travel farther than axial rays, so parts of a pulse arrive at different times. In a graded fibre, rays away from the axis travel faster because n is lower. This partly compensates for their longer paths and reduces intermodal dispersion.",
+          "heading": "Explain the effect on pulses",
+          "text": "In a multimode step-index fibre, oblique rays travel farther than axial rays, so parts of a pulse arrive at different times. In a graded fibre, rays away from the axis travel faster because n is lower. This partly compensates for their longer paths and reduces intermodal dispersion.",
           "equations": [
             "v\\approx\\frac{c}{n}"
           ]
         },
         {
-          "text": "Calculate the input-to-output power ratio. Both readings are in mW, so the units cancel. The surviving fraction is 4%.",
+          "heading": "Calculate the input-to-output power ratio",
+          "text": "Both readings are in mW, so the units cancel. The surviving fraction is 4%.",
           "equations": [
             "\\frac{P_{\\rm in}}{P_{\\rm out}}=\\frac{5}{0.2}=25,\\qquad\\frac{P_{\\rm out}}{P_{\\rm in}}=0.04"
           ]
         },
         {
-          "text": "Convert the ratio to total loss in decibels. The factor is 10 because the readings are powers.",
+          "heading": "Convert the ratio to total loss in decibels",
+          "text": "The factor is 10 because the readings are powers.",
           "equations": [
             "L_{\\rm dB}=10\\log_{10}(25)=13.9794\\ \\mathrm{dB}"
           ]
         },
         {
+          "heading": "Find the attenuation coefficient",
           "text": "Divide the total loss by the fibre length to obtain the loss per kilometre.",
           "equations": [
             "\\alpha=\\frac{13.9794}{50}=0.279588\\ \\mathrm{dB/km}"
@@ -298,47 +326,54 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
-          "text": "State de Broglie’s hypothesis. A particle of momentum p has an associated matter wave. Its wavelength is inversely proportional to the magnitude of that momentum. Planck’s constant h sets the scale.",
+          "heading": "State de Broglie’s hypothesis",
+          "text": "A particle of momentum p has an associated matter wave. Its wavelength is inversely proportional to the magnitude of that momentum. Planck’s constant h sets the scale.",
           "equations": [
             "h=6.62607015\\times10^{-34}\\ \\mathrm{J\\,s}"
           ]
         },
         {
-          "text": "Relate wavelength to momentum. For a photon, combine the quantum energy formula with the photon energy–momentum relation. De Broglie proposed extending the resulting wavelength relation to material particles.",
+          "heading": "Relate wavelength to momentum",
+          "text": "For a photon, combine the quantum energy formula with the photon energy–momentum relation. De Broglie proposed extending the resulting wavelength relation to material particles.",
           "equations": [
             "E=h\\nu=\\frac{hc}{\\lambda},\\quad E=pc",
             "\\lambda=\\frac hp"
           ]
         },
         {
+          "heading": "Use classical momentum",
           "text": "For a slowly moving material particle of mass m and speed v, substitute the classical momentum. The general h/p relation still holds when relativistic momentum is needed.",
           "equations": [
             "p=mv\\quad\\Rightarrow\\quad\\lambda=\\frac h{mv}"
           ]
         },
         {
-          "text": "Eliminate momentum in favour of nonrelativistic kinetic energy K. Take the positive root because p here denotes magnitude.",
+          "heading": "Eliminate momentum in favour of nonrelativistic kinetic energy K",
+          "text": "Take the positive root because p here denotes magnitude.",
           "equations": [
             "K=\\frac{p^2}{2m}\\implies p=\\sqrt{2mK}",
             "\\lambda=\\frac h{\\sqrt{2mK}}"
           ]
         },
         {
+          "heading": "Relate voltage to kinetic energy",
           "text": "Start a particle with charge q from rest and accelerate it through a potential difference of magnitude V. Neglect losses. The electrical work becomes kinetic energy.",
           "equations": [
             "K=\\lvert q\\rvert V,\\quad\\lambda=\\frac h{\\sqrt{2m\\lvert q\\rvert V}}"
           ]
         },
         {
+          "heading": "Apply the result to an electron accelerated through 100 V",
+          "text": "With electron mass 9.11 × 10⁻³¹ kg and charge magnitude 1.602 × 10⁻¹⁹ C, the wavelength is comparable to crystal spacings. This explains why crystals can diffract electrons.",
           "diagram": "matter",
-          "text": "Apply the result to an electron accelerated through 100 V. With electron mass 9.11 × 10⁻³¹ kg and charge magnitude 1.602 × 10⁻¹⁹ C, the wavelength is comparable to crystal spacings. This explains why crystals can diffract electrons.",
           "equations": [
             "\\lambda_e\\approx\\frac{12.27}{\\sqrt{V\\ [\\mathrm{volts}]}}\\ \\text{Å}",
             "\\lambda_e(100\\ \\mathrm V)\\approx1.23\\ \\text{Å}"
           ]
         },
         {
-          "text": "Compare a 0.1 kg ball moving at 10 m/s. Its momentum is enormous on the atomic scale. Its wavelength is far too small to resolve with ordinary apertures.",
+          "heading": "Compare a 0.1 kg ball moving at 10 m/s",
+          "text": "Its momentum is enormous on the atomic scale. Its wavelength is far too small to resolve with ordinary apertures.",
           "equations": [
             "\\lambda=\\frac{6.626\\times10^{-34}}{0.1\\times10}\\ \\mathrm m=6.626\\times10^{-34}\\ \\mathrm m"
           ]
@@ -364,13 +399,15 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
-          "text": "State the principle. A quantum state cannot have arbitrarily small spreads in both position and the corresponding component of momentum. Here Δ denotes a standard deviation in an ensemble of identically prepared systems.",
+          "heading": "State the principle",
+          "text": "A quantum state cannot have arbitrarily small spreads in both position and the corresponding component of momentum. Here Δ denotes a standard deviation in an ensemble of identically prepared systems.",
           "equations": [
             "\\Delta x\\,\\Delta p_x\\ge\\frac{\\hbar}{2}=\\frac{h}{4\\pi}",
             "\\Delta y\\,\\Delta p_y\\ge\\frac{\\hbar}{2},\\quad\\Delta z\\,\\Delta p_z\\ge\\frac{\\hbar}{2}"
           ]
         },
         {
+          "heading": "Write the related uncertainty bounds",
           "text": "The general bound uses the commutator [A,B] = AB − BA of two observables. For example, two angular momentum components obey the second inequality below. Since pₓ = mvₓ for nonrelativistic motion, there is also a velocity form. In the energy–time relation, the time scale describes how quickly the state changes.",
           "equations": [
             "\\Delta A\\,\\Delta B\\ge\\tfrac12\\lvert\\langle[A,B]\\rangle\\rvert",
@@ -379,34 +416,39 @@ export const physics: PhysicsQuestion[] = [
           ]
         },
         {
+          "heading": "Direct a beam of electrons normally onto a slit",
+          "text": "Measure its width a along the transverse x direction. The slit localizes transmitted electrons to a region of width a. Their matter wavelength is h/p. The first diffraction minima determine the angular width of the central lobe.",
           "diagram": "slit",
-          "text": "Direct a beam of electrons normally onto a slit. Measure its width a along the transverse x direction. The slit localizes transmitted electrons to a region of width a. Their matter wavelength is h/p. The first diffraction minima determine the angular width of the central lobe.",
           "equations": [
             "a\\sin\\theta_1=\\lambda,\\quad\\lambda=\\frac hp"
           ]
         },
         {
-          "text": "Estimate the transverse momentum scale at the first minimum. Narrowing the slit increases the angular spread. This estimate uses the lobe width, so it illustrates the inverse relation without deriving the exact standard-deviation factor.",
+          "heading": "Estimate the transverse momentum scale at the first minimum",
+          "text": "Narrowing the slit increases the angular spread. This estimate uses the lobe width, so it illustrates the inverse relation without deriving the exact standard-deviation factor.",
           "equations": [
             "\\delta p_x\\sim p\\sin\\theta_1=\\frac{p\\lambda}{a}=\\frac ha",
             "\\delta x\\sim a\\implies\\delta x\\,\\delta p_x\\sim h"
           ]
         },
         {
-          "text": "For the exact lower bound, substitute the canonical commutator into the general inequality.",
+          "heading": "Find the exact lower bound",
+          "text": "Substitute the canonical commutator into the general inequality.",
           "equations": [
             "[x,p_x]=i\\hbar\\implies \\Delta x\\,\\Delta p_x\\ge\\tfrac12\\lvert i\\hbar\\rvert=\\frac{\\hbar}{2}"
           ]
         },
         {
-          "text": "Check the printed wave function before finding a probability. Assume it vanishes outside [0,1]. Its squared magnitude integrates to π/6, so it needs normalization.",
+          "heading": "Check the printed wave function before finding a probability",
+          "text": "Assume it vanishes outside [0,1]. Its squared magnitude integrates to π/6, so it needs normalization.",
           "equations": [
             "\\phi(x)=\\sqrt{\\frac\\pi2}\\,x,\\qquad \\int_0^1\\lvert\\phi\\rvert^2 dx=\\frac\\pi2\\left[\\frac{x^3}3\\right]_0^1=\\frac\\pi6"
           ]
         },
         {
+          "heading": "Divide the wave function by its norm",
+          "text": "The normalized density is 3x². The desired probability is the area under this curve between the stated limits.",
           "diagram": "probability",
-          "text": "Divide the wave function by its norm. The normalized density is 3x². The desired probability is the area under this curve between the stated limits.",
           "equations": [
             "\\psi(x)=\\frac{\\phi(x)}{\\sqrt{\\pi/6}}=\\sqrt3\\,x",
             "P=\\int_{0.45}^{0.55}3x^2\\,dx=\\left[x^3\\right]_{0.45}^{0.55}"
@@ -433,23 +475,27 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
-          "text": "State the distribution. At thermal equilibrium, f(E) is the probability that an available single-electron state of energy E is occupied. E_F is the Fermi level, k is Boltzmann’s constant and T is absolute temperature in kelvin.",
+          "heading": "State the distribution",
+          "text": "At thermal equilibrium, f(E) is the probability that an available single-electron state of energy E is occupied. E_F is the Fermi level, k is Boltzmann’s constant and T is absolute temperature in kelvin.",
           "equations": [
             "f(E)=\\frac1{1+\\exp[(E-E_F)/(kT)]}"
           ]
         },
         {
+          "heading": "Interpret the curve",
+          "text": "At any positive temperature a state at E_F has a 50% chance of being occupied. Far below E_F the probability approaches one. Far above it the probability approaches zero. In the zero-temperature limit the curve becomes a step. The probability of an empty state is 1 − f(E).",
           "diagram": "fermi",
-          "text": "Interpret the curve. At any positive temperature a state at E_F has a 50% chance of being occupied. Far below E_F the probability approaches one. Far above it the probability approaches zero. In the zero-temperature limit the curve becomes a step. The probability of an empty state is 1 − f(E).",
           "equations": [
             "f(E_F)=\\tfrac12"
           ]
         },
         {
-          "text": "Explain its importance. The density of allowed states tells us how many states exist. Multiplying by f(E) counts occupied states. For holes, use the empty-state probability. This connects band structure to carrier concentrations and therefore to conductivity.",
+          "heading": "Explain its importance",
+          "text": "The density of allowed states tells us how many states exist. Multiplying by f(E) counts occupied states. For holes, use the empty-state probability. This connects band structure to carrier concentrations and therefore to conductivity.",
           "equations": []
         },
         {
+          "heading": "Write the carrier concentrations",
           "text": "For a nondegenerate semiconductor, E_F lies several kT away from either band edge. Let E_c and E_v be the conduction-band minimum and valence-band maximum. The Boltzmann approximations give the following electron and hole densities, where N_c and N_v are the effective densities of states.",
           "equations": [
             "n=N_c e^{-(E_c-E_F)/(kT)}",
@@ -457,6 +503,7 @@ export const physics: PhysicsQuestion[] = [
           ]
         },
         {
+          "heading": "Equate electron and hole concentrations",
           "text": "In an intrinsic crystal, thermal excitation creates electrons and holes in pairs. Set n = p and take natural logarithms.",
           "equations": [
             "N_c e^{(E_F-E_c)/(kT)}=N_v e^{(E_v-E_F)/(kT)}",
@@ -464,15 +511,17 @@ export const physics: PhysicsQuestion[] = [
           ]
         },
         {
-          "text": "Collect both terms containing E_F on one side. This gives the general intrinsic level in this approximation.",
+          "heading": "Solve for the intrinsic Fermi level",
+          "text": "Collect both terms containing E_F on one side to obtain the intrinsic level in this approximation.",
           "equations": [
             "2E_F=E_c+E_v+kT\\ln\\frac{N_v}{N_c}",
             "E_i=\\frac{E_c+E_v}{2}+\\frac{kT}{2}\\ln\\frac{N_v}{N_c}"
           ]
         },
         {
+          "heading": "Apply the midgap assumption",
+          "text": "If N_c = N_v, the logarithmic correction vanishes. In an n-type crystal donors raise the electron concentration and shift E_F towards E_c. In a p-type crystal acceptors increase the hole concentration and shift E_F towards E_v.",
           "diagram": "bands",
-          "text": "Apply the midgap assumption. If N_c = N_v, the logarithmic correction vanishes. In an n-type crystal donors raise the electron concentration and shift E_F towards E_c. In a p-type crystal acceptors increase the hole concentration and shift E_F towards E_v.",
           "equations": []
         }
       ],
@@ -496,18 +545,21 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
+          "heading": "Define drift velocity",
+          "text": "Carriers move randomly even without an electric field, but the average of their thermal velocities is zero at equilibrium. An applied field gives them a small net average velocity called drift velocity.",
           "diagram": "drift",
-          "text": "Define drift velocity. Carriers move randomly even without an electric field, but the average of their thermal velocities is zero at equilibrium. An applied field gives them a small net average velocity called drift velocity.",
           "equations": []
         },
         {
-          "text": "Identify the direction. The electric force equals charge times field. Negative electrons drift opposite to the field, whereas positive holes drift along it. In a weak field the speed is proportional to the field magnitude.",
+          "heading": "Identify the direction",
+          "text": "The electric force equals charge times field. Negative electrons drift opposite to the field, whereas positive holes drift along it. In a weak field the speed is proportional to the field magnitude.",
           "equations": [
             "\\vec v_{d,n}=-\\mu_n\\vec E,\\qquad\\vec v_{d,p}=+\\mu_p\\vec E"
           ]
         },
         {
-          "text": "Define mobility. It is the magnitude of the drift velocity per unit electric field. Divide the speed unit by the field unit.",
+          "heading": "Define mobility",
+          "text": "It is the magnitude of the drift velocity per unit electric field. Divide the speed unit by the field unit.",
           "equations": [
             "[\\mu]=\\frac{\\mathrm{m/s}}{\\mathrm{V/m}}=\\mathrm{m^2\\,V^{-1}\\,s^{-1}}"
           ]
@@ -533,20 +585,23 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
-          "text": "Define curl. It is a vector describing local circulation of a vector field F. Its component normal to a small loop measures circulation per unit area in the limit as the loop shrinks to a point.",
+          "heading": "Define curl",
+          "text": "It is a vector describing local circulation of a vector field F. Its component normal to a small loop measures circulation per unit area in the limit as the loop shrinks to a point.",
           "equations": [
             "(\\nabla\\times\\mathbf F)\\cdot\\hat{\\mathbf n}=\\lim_{S\\to0}\\frac1S\\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf l"
           ]
         },
         {
-          "text": "To compute it in Cartesian coordinates, expand the determinant along the first row. The sign of the middle term reverses.",
+          "heading": "Expand the determinant",
+          "text": "In Cartesian coordinates, expand along the first row. The sign of the middle term reverses.",
           "equations": [
             "\\nabla\\times\\mathbf F=\\begin{vmatrix}\\hat{\\mathbf i}&\\hat{\\mathbf j}&\\hat{\\mathbf k}\\\\\\partial_x&\\partial_y&\\partial_z\\\\F_x&F_y&F_z\\end{vmatrix}"
           ]
         },
         {
-          "diagram": "curl",
+          "heading": "Check the direction of the curl",
           "text": "For example, take F = (−y, x, 0). The x and y components of its curl vanish. The z component is positive, consistent with counterclockwise circulation in the xy-plane viewed from +z.",
+          "diagram": "curl",
           "equations": [
             "(\\nabla\\times\\mathbf F)_z=\\frac{\\partial x}{\\partial x}-\\frac{\\partial(-y)}{\\partial y}=1-(-1)=2"
           ]
@@ -572,26 +627,30 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
-          "text": "Use the two-dimensional gradient operator. The gradient of a scalar function is a vector pointing towards the steepest local increase.",
+          "heading": "Use the two-dimensional gradient operator",
+          "text": "The gradient of a scalar function is a vector pointing towards the steepest local increase.",
           "equations": [
             "\\nabla f=\\frac{\\partial f}{\\partial x}\\hat{\\mathbf i}+\\frac{\\partial f}{\\partial y}\\hat{\\mathbf j}"
           ]
         },
         {
-          "text": "Differentiate with respect to x, treating y² as constant.",
+          "heading": "Differentiate with respect to x",
+          "text": "Treat y² as a constant.",
           "equations": [
             "\\frac{\\partial}{\\partial x}(x+y^2)=1+0=1"
           ]
         },
         {
-          "text": "Differentiate with respect to y, treating x as constant.",
+          "heading": "Differentiate with respect to y",
+          "text": "Treat x as a constant.",
           "equations": [
             "\\frac{\\partial}{\\partial y}(x+y^2)=0+2y=2y"
           ]
         },
         {
+          "heading": "Combine the components",
+          "text": "As a check, at (1,1) the gradient is (1,2). A tangent to the level curve x + y² = 2 there is (−2,1). Their dot product is zero, as required.",
           "diagram": "gradient",
-          "text": "Combine the components. As a check, at (1,1) the gradient is (1,2). A tangent to the level curve x + y² = 2 there is (−2,1). Their dot product is zero, as required.",
           "equations": [
             "(1,2)\\cdot(-2,1)=-2+2=0"
           ]
@@ -617,21 +676,24 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
+          "heading": "Identify the quantities",
+          "text": "The acceptance angle is the largest entrance angle relative to the fibre axis for a guided meridional ray. Assume a step-index fibre in air, so the outside index n₀ is approximately 1. The core index is n₁ and the cladding index is n₂.",
           "diagram": "acceptance",
-          "text": "Identify the quantities. The acceptance angle is the largest entrance angle relative to the fibre axis for a guided meridional ray. Assume a step-index fibre in air, so the outside index n₀ is approximately 1. The core index is n₁ and the cladding index is n₂.",
           "equations": [
             "\\theta_a=25^\\circ,\\qquad n_1=1.52"
           ]
         },
         {
-          "text": "Use the numerical aperture relation and square both sides.",
+          "heading": "Use the numerical aperture relation",
+          "text": "Square both sides and rearrange to isolate the cladding index.",
           "equations": [
             "\\mathrm{NA}=n_0\\sin\\theta_a=\\sqrt{n_1^2-n_2^2}",
             "n_2=\\sqrt{n_1^2-n_0^2\\sin^2\\theta_a}"
           ]
         },
         {
-          "text": "Substitute using degrees. The positive square root gives the physical index.",
+          "heading": "Substitute using degrees",
+          "text": "The positive square root gives the physical index.",
           "equations": [
             "\\sin25^\\circ\\approx0.422618",
             "n_2=\\sqrt{2.3104-0.178606}=\\sqrt{2.131794}"
@@ -658,23 +720,27 @@ export const physics: PhysicsQuestion[] = [
     "solution": {
       "steps": [
         {
+          "heading": "Define diffusion",
+          "text": "Thermal motion carries particles in both directions. When one side has more carriers, more particles cross from that side, producing a net particle flow towards lower concentration even without an applied field.",
           "diagram": "diffusion",
-          "text": "Define diffusion. Thermal motion carries particles in both directions. When one side has more carriers, more particles cross from that side, producing a net particle flow towards lower concentration even without an applied field.",
           "equations": []
         },
         {
-          "text": "Write Fick’s first law in one dimension. Here n is the carrier number per unit volume and Γ is the number crossing unit area per unit time. The minus sign puts the net particle flux opposite to the concentration gradient.",
+          "heading": "Write Fick’s first law in one dimension",
+          "text": "Here n is the carrier number per unit volume and Γ is the number crossing unit area per unit time. The minus sign puts the net particle flux opposite to the concentration gradient.",
           "equations": [
             "\\Gamma_x=-D\\frac{dn}{dx}"
           ]
         },
         {
-          "text": "Define the diffusion coefficient D as the proportionality constant between the magnitude of particle flux and concentration gradient. The units follow by dividing particle flux by the gradient.",
+          "heading": "Define the diffusion coefficient",
+          "text": "D is the proportionality constant between the magnitudes of the particle flux and the concentration gradient. The units follow by dividing particle flux by the gradient.",
           "equations": [
             "[D]=\\frac{\\mathrm{m^{-2}\\,s^{-1}}}{\\mathrm{m^{-4}}}=\\mathrm{m^2/s}"
           ]
         },
         {
+          "heading": "Determine the current direction",
           "text": "For a negative concentration slope, particles diffuse towards +x. Electrons carry negative charge, so their conventional diffusion current points oppositely. With e the positive elementary charge,",
           "equations": [
             "J_{n,x}=(-e)\\Gamma_x=eD_n\\frac{dn}{dx}"
