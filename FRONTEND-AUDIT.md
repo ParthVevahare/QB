@@ -22,7 +22,7 @@ Based on the 15 December QB.zip supplied through the earlier workspace. The arch
 
 ## Visual review
 
-Used the running original and two revised builds in Playwright with headless Chrome. The brief gave creative discretion and no approved mockup, so visual review compared rendered builds with the study goals. The original cover occupied a narrow panel. The new cover extends the existing engraved artwork across a continuous sky. Fraunces headings and Nunito Sans body copy separate wayfinding from study text. Impeccable flagged Fraunces as common. I kept it for the curved serif forms that suit this illustration.
+Used the running original and two revised builds in Playwright with headless Chrome. The brief gave creative discretion and no approved mockup, so visual review compared rendered builds with the study goals. The original cover occupied a narrow panel. The new cover extends the existing engraved artwork across a continuous sky. All titles, the QB wordmark and body text use the original Nunito Sans family. Weight and size distinguish headings from study text.
 
 | Check | Evidence and refinement |
 | --- | --- |

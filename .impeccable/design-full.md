@@ -13,8 +13,8 @@ typography:
     lineHeight: 1.05
     letterSpacing: "-0.035em"
   heading:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontWeight: 550
+    fontFamily: "Nunito Sans, sans-serif"
+    fontWeight: 850
   question:
     fontFamily: "Nunito Sans, sans-serif"
     fontWeight: 650
@@ -56,7 +56,7 @@ Use the light palette above for daytime reading. In dark mode, use #12181c for t
 
 ## Typography
 
-The Question Bank title uses Nunito Sans at weight 900. Fraunces sets the result count and solution headings. The broad serifs echo the engraved mountain contours. Nunito Sans carries controls and equations in the question list. KaTeX handles typeset working.
+The Question Bank title uses Nunito Sans at weight 900. Use Nunito Sans for every title and heading, including the QB wordmark at 26px and weight 950. Nunito Sans carries controls and equations in the question list. KaTeX handles typeset working.
 
 Scale the desktop cover title from 48px to 84px. Keep the list count at 23px and source details at 13px. Use 15px question text on small screens.
 
