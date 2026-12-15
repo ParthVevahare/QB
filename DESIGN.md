@@ -8,10 +8,13 @@ colors:
   accent: "#14573f"
 typography:
   display:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontWeight: 540
+    fontFamily: "Nunito Sans, sans-serif"
+    fontWeight: 900
     lineHeight: 1.05
-    letterSpacing: "-0.04em"
+    letterSpacing: "-0.035em"
+  heading:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontWeight: 550
   question:
     fontFamily: "Nunito Sans, sans-serif"
     fontWeight: 650
@@ -45,7 +48,7 @@ components:
 <!-- impeccable:design-map -->
 Name: QB field guide
 Colors: action #124d39, paper #f9f9f4, ink #192f29, surface #fffefa, accent #14573f
-Fonts: Fraunces (display); Nunito Sans (question)
+Fonts: Nunito Sans (display, question); Fraunces (heading)
 Type sizes: question 16px
 Radius: control 8px, card 12px
 Components (5): Practice, Filters, Search questions, Topic filter, Question panel

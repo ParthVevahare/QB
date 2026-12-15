@@ -7,6 +7,7 @@ import {
   Pause,
   Play,
 } from "lucide-react";
+import { animateLandscape } from "./landscape";
 import { useEffect, useRef, useState } from "react";
 import { STATUS_LABEL, type Question, type Status } from "@/lib/questions";
 
@@ -63,7 +64,9 @@ export function Progress({
 }
 
 export function Sky() {
+  const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<HTMLDivElement>(null);
+  useEffect(() => animateLandscape(scene.current!, canvas.current!), []);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     const layer = scene.current!;
@@ -92,7 +95,9 @@ export function Sky() {
     <>
       <div className="sky" ref={scene} aria-hidden>
         <div className="light" />
-        <div className="ridge" />
+        <div className="ridge">
+          <canvas ref={canvas} width={1280} height={427} />
+        </div>
       </div>
       <button
         className="motion"

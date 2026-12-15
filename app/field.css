@@ -119,7 +119,11 @@ a.primary-btn,
   margin: auto;
   padding: clamp(36px, 3.8vw, 60px) 0;
 }
-.cover h1,
+.cover h1 {
+  font: 900 clamp(48px, 5.6vw, 84px)/1.05 var(--display);
+  letter-spacing: -0.035em;
+  margin: 0;
+}
 .welcome-row h1,
 .exam-lobby .welcome-row h1,
 .detail-card h1:not(.visually-hidden) {
@@ -164,7 +168,20 @@ a.primary-btn,
   width: min(62%, 1000px);
   aspect-ratio: 3;
   background: var(--mountains) bottom right / contain no-repeat;
-  transform-origin: right bottom;
+}
+.ridge canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  visibility: hidden;
+}
+.sky[data-painted] .ridge {
+  background: none;
+}
+.sky[data-painted] canvas {
+  visibility: visible;
 }
 .motion {
   position: absolute;
@@ -473,9 +490,7 @@ progress::-webkit-progress-value {
   .light {
     animation: curtains 14s ease-in-out infinite alternate paused;
   }
-  .ridge {
-    animation: summit 24s ease-in-out infinite alternate paused;
-  }
+
   .sky[data-play="true"] > * {
     animation-play-state: running;
   }
@@ -490,11 +505,6 @@ progress::-webkit-progress-value {
     100% {
       transform: translateX(10%) skew(-31deg);
       opacity: 0.72;
-    }
-  }
-  @keyframes summit {
-    to {
-      transform: scale(1.035);
     }
   }
   button:not(:focus-visible):active {

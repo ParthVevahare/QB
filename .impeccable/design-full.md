@@ -8,10 +8,13 @@ colors:
   accent: "#14573f"
 typography:
   display:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontWeight: 540
+    fontFamily: "Nunito Sans, sans-serif"
+    fontWeight: 900
     lineHeight: 1.05
-    letterSpacing: "-0.04em"
+    letterSpacing: "-0.035em"
+  heading:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontWeight: 550
   question:
     fontFamily: "Nunito Sans, sans-serif"
     fontWeight: 650
@@ -53,7 +56,7 @@ Use the light palette above for daytime reading. In dark mode, use #12181c for t
 
 ## Typography
 
-Fraunces sets the book title, result count and solution headings. The broad serifs echo the engraved mountain contours. Nunito Sans carries controls and equations in the question list. KaTeX handles typeset working.
+The Question Bank title uses Nunito Sans at weight 900. Fraunces sets the result count and solution headings. The broad serifs echo the engraved mountain contours. Nunito Sans carries controls and equations in the question list. KaTeX handles typeset working.
 
 Scale the desktop cover title from 48px to 84px. Keep the list count at 23px and source details at 13px. Use 15px question text on small screens.
 
@@ -72,4 +75,4 @@ A 1160px maximum measure aligns the masthead, cover, subject navigation, control
 
 Practice starts from the current matches, with up to five unique IDs in the URL. Keep the sequence fixed as progress changes. Never reveal answers automatically. Separate self-reported completion from assessed marks. Keep account and guest storage separate.
 
-Apply slow, independent transforms to the sky and ridge. Stop when paused, hidden or outside the viewport. Reduced motion uses the static scene. Frequent operations such as typing and question navigation should respond immediately. Reserve short ease-out movement for pointer feedback and occasional dialogs.
+Keep the mountain ridge still. Let the sun and moon rise and fall behind the peaks, sway the firs, and move reflections downstream. Show drifting snow only at night. Stop when paused, hidden or outside the viewport. Reduced motion uses the static scene. Frequent operations such as typing and question navigation should respond immediately. Reserve short ease-out movement for pointer feedback and occasional dialogs.
