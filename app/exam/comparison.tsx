@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { WorkedMath } from "@/components/worked-math";
+import { SolutionSteps } from "@/components/solution-steps";
 import { subjects } from "@/lib/papers";
 import type { ExamPaper } from "@/lib/exam-papers";
 
@@ -40,9 +40,7 @@ export default function Comparison({ paper, answers }: Props) {
       <section className="worked-solution">
         <h3>Worked solution</h3>
         {!solution ? <p>No solution available for this part.</p>
-          : typeof solution === "string"
-            ? solution.split("\n").map((line, i) => <p key={i}>{line}</p>)
-            : <WorkedMath solution={solution} />}
+          : <SolutionSteps solution={solution} />}
       </section>
     </div>
   </>;

@@ -1,4 +1,18 @@
-export const physics = [
+import type { WorkedSolution } from "./questions";
+
+type PhysicsQuestion = {
+  id: string;
+  paper: string;
+  ref: string;
+  number: number;
+  marks: number;
+  topic: string;
+  attempt: string;
+  title: string;
+  solution: WorkedSolution;
+};
+
+export const physics: PhysicsQuestion[] = [
   {
     "id": "ep-ese-2025-q1-i",
     "paper": "ESE 2025",
@@ -8,7 +22,57 @@ export const physics = [
     "topic": "Wave Optics",
     "attempt": "Attempt any two of three",
     "title": "What are Newton's rings? Explain with a diagram the experimental arrangement. Why are the rings circular?",
-    "solution": "Newton's rings are concentric circular bright and dark interference fringes formed by the interference of light reflected from the top and bottom surfaces of the thin air film between a plano-convex lens (large radius of curvature R) and a flat glass plate.\nArrangement (diagram).\n• A plano-convex lens L rests with its convex face on an optically flat glass plate P.\n• Monochromatic light from an extended source S falls on a glass plate G inclined at 45°. G reflects it vertically down onto the lens and plate.\n• Light reflected from the top and bottom surfaces of the air film returns upward through G and is viewed through a travelling microscope M.\nTheory. For normal incidence, the path difference is 2μt cos r + λ/2, where the extra λ/2 comes from reflection at the denser glass surface.\n• The centre (t = 0) is dark.\n• Dark rings: 2μt = nλ. Bright rings: 2μt = (2n−1)λ/2.\n• With t = r²/2R: Dₙ² = 4nλR (dark rings), and Dₙ² ∝ n.\n• So λ = (Dₙ₊ₖ² − Dₙ²)/(4kR).\nWhy circular. The film thickness t depends only on the distance r from the point of contact (t = r²/2R). Points with equal r have equal thickness, so they have the same path difference. The locus of constant thickness is a circle about the contact point, so the fringes are circular."
+    "solution": {
+      "steps": [
+        {
+          "heading": "Identify the two reflecting surfaces",
+          "text": "Newton’s rings are alternating bright and dark circular fringes seen in reflected light. A thin air film separates the curved face of a plano-convex lens from a flat glass plate. The two reflected rays come from the upper and lower boundaries of that same film.",
+          "equations": []
+        },
+        {
+          "heading": "Set up the apparatus",
+          "text": "Rest the convex side of a large-radius lens on a clean optical flat. Use a glass plate inclined at 45° to direct monochromatic light nearly normally onto the film. Focus a travelling microscope through the inclined plate onto the film.",
+          "diagram": "rings",
+          "equations": []
+        },
+        {
+          "heading": "Explain the dark centre",
+          "text": "Reflection at the air-to-glass boundary introduces a phase change of π. The other reflection has no phase reversal. At normal incidence the rays therefore have an effective path difference of twice the air thickness t plus half a wavelength.",
+          "equations": [
+            "\\Delta=2t+\\frac{\\lambda}{2}"
+          ]
+        },
+        {
+          "heading": "Apply the interference conditions in reflected light",
+          "text": "At contact t = 0, so the central rays cancel. A gap or dust at the point of contact can spoil this dark centre.",
+          "equations": [
+            "\\text{Dark: }2t=m\\lambda,\\quad m=0,1,2,\\ldots",
+            "\\text{Bright: }2t=(m+\\tfrac12)\\lambda"
+          ]
+        },
+        {
+          "heading": "Relate thickness to radius",
+          "text": "At a distance r from contact, the lens surface is part of a sphere of radius R. Neglect t² because the film is very thin compared with R.",
+          "equations": [
+            "r^2+(R-t)^2=R^2",
+            "r^2=2Rt-t^2\\approx2Rt"
+          ]
+        },
+        {
+          "heading": "Substitute the dark-fringe condition",
+          "text": "All points at the same radius have equal thickness and hence the same phase difference. Increasing the order by one increases r² by a constant, so successive rings get closer together.",
+          "equations": [
+            "r_m^2=m\\lambda R,\\qquad D_m^2=4m\\lambda R"
+          ]
+        }
+      ],
+      "final": {
+        "text": "The rings are circular because the film thickness depends only on distance from the point of contact. The reflected pattern has a dark centre, and the diameter of its mth dark ring is",
+        "equations": [
+          "D_m=2\\sqrt{m\\lambda R}"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q1-ii",
@@ -19,7 +83,51 @@ export const physics = [
     "topic": "Wave Optics",
     "attempt": "Attempt any two of three",
     "title": "Explain the plane transmission grating, with diagram, and write the formula for the maxima with the meaning of all terms.",
-    "solution": "A plane transmission grating is a large number of equidistant, parallel, narrow transparent slits ruled on an opaque or glass plate. A slit has width a, an opaque part has width b, and the grating element is e = a + b. For N lines per cm, e = 1/N cm.\nDiagram. A parallel beam of monochromatic light of wavelength λ falls normally on the grating. A lens focuses the light diffracted at angle θ onto a screen. The undeviated central maximum is at θ = 0, with principal maxima on both sides.\nCondition for principal maxima:\n(a + b) sin θₙ = nλ, n = 0, 1, 2, …\n• (a + b) = grating element (slit width + opaque width)\n• θₙ = angle of diffraction for the n-th order\n• n = order of the spectrum\n• λ = wavelength of light\nThe maximum possible order is nₘₐₓ = ⌊(a + b)/λ⌋, since sin θ ≤ 1."
+    "solution": {
+      "steps": [
+        {
+          "heading": "Define the grating",
+          "text": "A plane transmission grating has many parallel, equally spaced transparent slits. If a is the width of a clear slit and b is the width of the opaque strip beside it, their sum is the centre-to-centre spacing d.",
+          "equations": [
+            "d=a+b=\\frac1N"
+          ]
+        },
+        {
+          "heading": "Set up the incident beam",
+          "text": "Here N is the number of lines per unit length. Shine a parallel monochromatic beam normally onto the grating. A converging lens collects rays travelling at the same angle and focuses them at the same point in its focal plane.",
+          "equations": []
+        },
+        {
+          "heading": "Compare neighbouring slits A and B",
+          "text": "Their incident waves are in phase. Draw AC perpendicular to the ray leaving B. The extra distance BC travelled from B is the projection of AB onto the diffracted direction. Measure θ from the grating normal.",
+          "diagram": "grating",
+          "equations": [
+            "AB=d,\\qquad BC=d\\sin\\theta"
+          ]
+        },
+        {
+          "heading": "Convert path difference to phase difference",
+          "text": "For constructive interference the phase difference must be a whole number of complete cycles.",
+          "equations": [
+            "\\delta=\\frac{2\\pi}{\\lambda}d\\sin\\theta",
+            " \\delta=2\\pi m\\quad\\Rightarrow\\quad d\\sin\\theta_m=m\\lambda"
+          ]
+        },
+        {
+          "heading": "Interpret the orders",
+          "text": "The wavelength is λ, the signed order is m and θₘ is the direction of its principal maximum. The central beam is undeviated. Positive and negative orders occur symmetrically on the two sides.",
+          "equations": [
+            "m=0,\\pm1,\\pm2,\\ldots,\\qquad \\sin\\theta_m=\\frac{m\\lambda}{d}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "At normal incidence the principal maxima satisfy the grating equation. Only orders with a physically possible sine can occur.",
+        "equations": [
+          "(a+b)\\sin\\theta_m=m\\lambda,\\qquad \\lvert m\\rvert\\lambda\\le d"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q1-iii",
@@ -30,7 +138,48 @@ export const physics = [
     "topic": "Wave Optics",
     "attempt": "Attempt any two of three",
     "title": "Calculate the highest spectral order obtainable with monochromatic light of wavelength 6200 Å and a grating of 6000 lines/cm.",
-    "solution": "Grating element e = 1/6000 cm = 1.667 × 10⁻⁴ cm. λ = 6200 Å = 6.2 × 10⁻⁵ cm.\nUsing e sin θ = nλ with sin θ ≤ 1: n ≤ e/λ = 1.667 × 10⁻⁴ / 6.2 × 10⁻⁵ = 2.69.\nThe highest order is n = 2."
+    "solution": {
+      "steps": [
+        {
+          "heading": "Convert the wavelength to metres",
+          "text": "One ångström is 10⁻¹⁰ metre.",
+          "equations": [
+            "\\lambda=6200\\times10^{-10}\\ \\mathrm{m}=6.20\\times10^{-7}\\ \\mathrm{m}"
+          ]
+        },
+        {
+          "heading": "Convert line density to lines per metre",
+          "text": "Then take its reciprocal to find the slit spacing.",
+          "equations": [
+            "N=6000\\times100=6.00\\times10^5\\ \\mathrm{m}^{-1}",
+            "d=\\frac1N=1.6667\\times10^{-6}\\ \\mathrm{m}"
+          ]
+        },
+        {
+          "heading": "Use the grating equation at normal incidence",
+          "text": "Because sin θ cannot exceed 1, the order has an upper bound.",
+          "equations": [
+            "m\\lambda=d\\sin\\theta\\le d",
+            "m\\le\\frac{d}{\\lambda}=\\frac{1.6667\\times10^{-6}}{6.20\\times10^{-7}}\\approx2.688"
+          ]
+        },
+        {
+          "heading": "Test the two nearest integers",
+          "text": "Rounding up to 3 would require an impossible sine. The second order is allowed on both sides of the central beam.",
+          "diagram": "orders",
+          "equations": [
+            "\\sin\\theta_2=2(0.372)=0.744",
+            "\\sin\\theta_3=3(0.372)=1.116>1"
+          ]
+        }
+      ],
+      "final": {
+        "text": "The highest possible order is the second order. The five possible directions are 0, ±1 and ±2.",
+        "equations": [
+          "m_{\\max}=2,\\qquad \\theta_2\\approx48.1^\\circ"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q2-i",
@@ -41,7 +190,69 @@ export const physics = [
     "topic": "Photonics",
     "attempt": "Attempt either part",
     "title": "Explain absorption, spontaneous emission and stimulated emission. Obtain the relation between Einstein's coefficients.",
-    "solution": "Absorption. An atom in the lower level E₁ absorbs a photon of energy hν = E₂ − E₁ and goes to E₂. The rate is R₁₂ = B₁₂ N₁ ρ(ν).\nSpontaneous emission. An atom in E₂ falls to E₁ on its own, emitting a photon of energy hν in a random direction, with random phase. The rate is R₂₁(sp) = A₂₁ N₂. This light is incoherent.\nStimulated emission. An incident photon of energy hν triggers an atom in E₂ to drop to E₁. The emitted photon has the same frequency, phase, direction and polarization, so the light is coherent. The rate is R₂₁(st) = B₂₁ N₂ ρ(ν).\nHere N₁, N₂ are the populations of the two levels, and ρ(ν) is the energy density of radiation at frequency ν.\nRelations. At thermal equilibrium, upward rate = downward rate: B₁₂ N₁ ρ = A₂₁ N₂ + B₂₁ N₂ ρ\nSo ρ = (A₂₁/B₂₁) · 1 / [(B₁₂/B₂₁)(N₁/N₂) − 1].\nFor equally degenerate levels, the Boltzmann distribution gives N₁/N₂ = e^(hν/kT). Planck's law is ρ = (8πhν³/c³) · 1/(e^(hν/kT) − 1).\nComparing the two expressions:\nB₁₂ = B₂₁ and A₂₁/B₂₁ = 8πhν³/c³.\nThe ratio A₂₁/B₂₁ grows as ν³, so spontaneous emission dominates at high frequency, which is why X-ray and UV lasers are hard to build."
+    "solution": {
+      "steps": [
+        {
+          "heading": "Set up a two-level atom",
+          "text": "Let E₁ and E₂ be the lower and upper energies. N₁ and N₂ are their populations, g₁ and g₂ are their degeneracies, and ρ(ν) is the radiation energy density per unit frequency. A resonant photon has energy",
+          "equations": [
+            "h\\nu=E_2-E_1"
+          ]
+        },
+        {
+          "heading": "Absorption",
+          "text": "An atom initially at E₁ absorbs a resonant photon and rises to E₂. The rate is proportional to both the lower-state population and the available radiation. B₁₂ is the absorption coefficient.",
+          "diagram": "transitions",
+          "equations": [
+            "R_{\\rm abs}=N_1B_{12}\\rho(\\nu)"
+          ]
+        },
+        {
+          "heading": "Spontaneous emission",
+          "text": "An excited atom drops to E₁ without an incident photon. The emitted photon has a random phase and direction across the ensemble. A₂₁ is the probability per unit time of this transition.",
+          "equations": [
+            "R_{\\rm sp}=N_2A_{21}"
+          ]
+        },
+        {
+          "heading": "Stimulated emission",
+          "text": "An incident resonant photon induces a downward transition. The added photon occupies the same optical mode, with the same frequency, direction and polarization and a definite phase relation. B₂₁ describes this process.",
+          "equations": [
+            "R_{\\rm st}=N_2B_{21}\\rho(\\nu)"
+          ]
+        },
+        {
+          "heading": "Impose thermal equilibrium",
+          "text": "The upward rate balances the sum of the two downward rates. Collect the terms in ρ and divide by N₂B₂₁.",
+          "equations": [
+            "N_1B_{12}\\rho=N_2A_{21}+N_2B_{21}\\rho",
+            "\\rho=\\frac{A_{21}/B_{21}}{(N_1/N_2)(B_{12}/B_{21})-1}"
+          ]
+        },
+        {
+          "heading": "Use the Boltzmann distribution at absolute temperature T",
+          "text": "The ratio includes the number of states at each energy. Here k is Boltzmann’s constant.",
+          "equations": [
+            " \\frac{N_1}{N_2}=\\frac{g_1}{g_2}e^{h\\nu/(kT)}",
+            "\\rho=\\frac{A_{21}/B_{21}}{\\dfrac{g_1 B_{12}}{g_2 B_{21}}e^{h\\nu/(kT)}-1}"
+          ]
+        },
+        {
+          "heading": "Compare with Planck’s law in free space",
+          "text": "For the two expressions to agree at every temperature, the exponential coefficients and the numerators must separately match.",
+          "equations": [
+            "\\rho(\\nu)=\\frac{8\\pi h\\nu^3/c^3}{e^{h\\nu/(kT)}-1}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "The Einstein relations are shown below. For equally degenerate levels the absorption and stimulated-emission coefficients are equal.",
+        "equations": [
+          "g_1B_{12}=g_2B_{21},\\qquad\\frac{A_{21}}{B_{21}}=\\frac{8\\pi h\\nu^3}{c^3}",
+          "g_1=g_2\\implies B_{12}=B_{21}"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q2-ii",
@@ -52,7 +263,56 @@ export const physics = [
     "topic": "Photonics",
     "attempt": "Attempt either part",
     "title": "What are step-index and graded-index fibres? Draw the refractive index profile and ray trajectories. Input power 5 mW falls to 0.2 mW after 50 km. Find the attenuation coefficient.",
-    "solution": "Step-index fibre. The core has uniform refractive index n₁ and is surrounded by cladding of lower index n₂ (n₁ > n₂), so the index drops abruptly at the core–cladding boundary.\n• Index profile: a rectangular \"step\".\n• Ray path: meridional rays zigzag by total internal reflection, with sharp reflections at the boundary. This causes modal dispersion.\nGraded-index fibre. The core index is highest at the axis and decreases gradually (nearly parabolically) toward the cladding.\n• Index profile: a parabola, highest at the centre.\n• Ray path: rays bend smoothly in sinusoidal or helical paths around the axis. Rays travelling farther go through lower-index regions, where they move faster, so the arrival times equalise. This gives much lower modal dispersion and higher bandwidth than step-index.\nNumerical. Pᵢ = 5 mW, Pₒ = 0.2 mW, L = 50 km.\nα = (10/L) log₁₀(Pᵢ/Pₒ) = (10/50) × log₁₀(25) = 0.2 × 1.398\nα ≈ 0.28 dB/km (total loss ≈ 13.98 dB)."
+    "solution": {
+      "steps": [
+        {
+          "heading": "Compare the refractive-index profiles",
+          "text": "In a step-index fibre, the core has constant index n₁ up to radius a. At the boundary the index drops abruptly to the lower cladding value n₂. In a graded-index fibre, the index is highest on the axis and decreases smoothly towards n₂, often with a nearly parabolic profile.",
+          "diagram": "profiles",
+          "equations": []
+        },
+        {
+          "heading": "Trace the rays",
+          "text": "In the step-index core a guided meridional ray travels in straight segments and reflects internally at the boundary. In the graded core, continuous refraction bends rays back towards the higher index near the axis.",
+          "diagram": "rays",
+          "equations": []
+        },
+        {
+          "heading": "Explain the effect on pulses",
+          "text": "In a multimode step-index fibre, oblique rays travel farther than axial rays, so parts of a pulse arrive at different times. In a graded fibre, rays away from the axis travel faster because n is lower. This partly compensates for their longer paths and reduces intermodal dispersion.",
+          "equations": [
+            "v\\approx\\frac{c}{n}"
+          ]
+        },
+        {
+          "heading": "Calculate the input-to-output power ratio",
+          "text": "Both readings are in mW, so the units cancel. The surviving fraction is 4%.",
+          "equations": [
+            "\\frac{P_{\\rm in}}{P_{\\rm out}}=\\frac{5}{0.2}=25,\\qquad\\frac{P_{\\rm out}}{P_{\\rm in}}=0.04"
+          ]
+        },
+        {
+          "heading": "Convert the ratio to total loss in decibels",
+          "text": "The factor is 10 because the readings are powers.",
+          "equations": [
+            "L_{\\rm dB}=10\\log_{10}(25)=13.9794\\ \\mathrm{dB}"
+          ]
+        },
+        {
+          "heading": "Find the attenuation coefficient",
+          "text": "Divide the total loss by the fibre length to obtain the loss per kilometre.",
+          "equations": [
+            "\\alpha=\\frac{13.9794}{50}=0.279588\\ \\mathrm{dB/km}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "The 50 km fibre has a total loss of about 13.98 dB. Its attenuation coefficient is",
+        "equations": [
+          "\\alpha\\approx0.28\\ \\mathrm{dB/km}"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q3-i",
@@ -63,7 +323,69 @@ export const physics = [
     "topic": "Quantum Mechanics",
     "attempt": "Attempt either part",
     "title": "State and explain de Broglie's hypothesis. Derive the wavelength in terms of (i) momentum, (ii) kinetic energy, (iii) accelerating potential. Discuss the significance for microscopic and macroscopic particles with suitable examples.",
-    "solution": "Hypothesis. Since radiation shows particle nature (photons), matter should show wave nature. A moving particle is associated with a wave, the matter wave, whose wavelength is determined by its momentum.\nDerivation. For a photon, E = hν = hc/λ and E = pc, so λ = h/p. De Broglie applied this to matter:\n(i) λ = h/p = h/mv\n(ii) Kinetic energy K = p²/2m gives p = √(2mK), so λ = h/√(2mK).\n(iii) For a charge q accelerated through potential V, K = qV, so λ = h/√(2mqV). For an electron, λ = h/√(2meV) = 12.27/√V Å.\nSignificance.\n• Micro particles: an electron accelerated through 100 V has λ ≈ 1.23 Å, comparable to atomic spacing. This is observable as electron diffraction by crystals (Davisson–Germer), so the electron microscope is possible.\n• Macro particles: a 0.1 kg ball at 10 m/s has λ = 6.63 × 10⁻³⁴/(0.1 × 10) ≈ 6.6 × 10⁻³⁴ m. This is far smaller than any measurable length, so wave nature is unobservable and classical mechanics applies."
+    "solution": {
+      "steps": [
+        {
+          "heading": "State de Broglie’s hypothesis",
+          "text": "A particle of momentum p has an associated matter wave. Its wavelength is inversely proportional to the magnitude of that momentum. Planck’s constant h sets the scale.",
+          "equations": [
+            "h=6.62607015\\times10^{-34}\\ \\mathrm{J\\,s}"
+          ]
+        },
+        {
+          "heading": "Relate wavelength to momentum",
+          "text": "For a photon, combine the quantum energy formula with the photon energy–momentum relation. De Broglie proposed extending the resulting wavelength relation to material particles.",
+          "equations": [
+            "E=h\\nu=\\frac{hc}{\\lambda},\\quad E=pc",
+            "\\lambda=\\frac hp"
+          ]
+        },
+        {
+          "heading": "Use classical momentum",
+          "text": "For a slowly moving material particle of mass m and speed v, substitute the classical momentum. The general h/p relation still holds when relativistic momentum is needed.",
+          "equations": [
+            "p=mv\\quad\\Rightarrow\\quad\\lambda=\\frac h{mv}"
+          ]
+        },
+        {
+          "heading": "Eliminate momentum in favour of nonrelativistic kinetic energy K",
+          "text": "Take the positive root because p here denotes magnitude.",
+          "equations": [
+            "K=\\frac{p^2}{2m}\\implies p=\\sqrt{2mK}",
+            "\\lambda=\\frac h{\\sqrt{2mK}}"
+          ]
+        },
+        {
+          "heading": "Relate voltage to kinetic energy",
+          "text": "Start a particle with charge q from rest and accelerate it through a potential difference of magnitude V. Neglect losses. The electrical work becomes kinetic energy.",
+          "equations": [
+            "K=\\lvert q\\rvert V,\\quad\\lambda=\\frac h{\\sqrt{2m\\lvert q\\rvert V}}"
+          ]
+        },
+        {
+          "heading": "Apply the result to an electron accelerated through 100 V",
+          "text": "With electron mass 9.11 × 10⁻³¹ kg and charge magnitude 1.602 × 10⁻¹⁹ C, the wavelength is comparable to crystal spacings. This explains why crystals can diffract electrons.",
+          "diagram": "matter",
+          "equations": [
+            "\\lambda_e\\approx\\frac{12.27}{\\sqrt{V\\ [\\mathrm{volts}]}}\\ \\text{Å}",
+            "\\lambda_e(100\\ \\mathrm V)\\approx1.23\\ \\text{Å}"
+          ]
+        },
+        {
+          "heading": "Compare a 0.1 kg ball moving at 10 m/s",
+          "text": "Its momentum is enormous on the atomic scale. Its wavelength is far too small to resolve with ordinary apertures.",
+          "equations": [
+            "\\lambda=\\frac{6.626\\times10^{-34}}{0.1\\times10}\\ \\mathrm m=6.626\\times10^{-34}\\ \\mathrm m"
+          ]
+        }
+      ],
+      "final": {
+        "text": "All moving particles have a matter wavelength. The kinetic-energy and accelerating-voltage forms below assume nonrelativistic motion, with acceleration from rest for the last form.",
+        "equations": [
+          "\\lambda=\\frac hp=\\frac h{\\sqrt{2mK}}=\\frac h{\\sqrt{2m\\lvert q\\rvert V}}"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q3-ii",
@@ -74,7 +396,72 @@ export const physics = [
     "topic": "Quantum Mechanics",
     "attempt": "Attempt either part",
     "title": "State and explain the uncertainty principle, with all associated formulae. Derive the uncertainty product using single-slit diffraction of electrons. A wave function is φ(x) = √(π/2)·x for 0 ≤ x ≤ 1. Find the probability of finding the particle between x = 0.45 and x = 0.55.",
-    "solution": "Statement. It is impossible to determine simultaneously and exactly both members of certain conjugate pairs of observables. The more precisely one is fixed, the less precisely the other is known.\nFormulae (ħ = h/2π):\n• Position–momentum: Δx · Δpₓ ≥ ħ/2\n• Energy–time: ΔE · Δt ≥ ħ/2\n• Angular position–angular momentum: Δθ · ΔL ≥ ħ/2\nDerivation by single-slit diffraction. Electrons of wavelength λ = h/p pass through a slit of width a and form a diffraction pattern.\n• An electron passing through the slit has position uncertainty Δx = a.\n• The first minimum is at a sin θ = λ, so sin θ = λ/a.\n• Most electrons land within the central maximum (|θ| ≤ θ₁), so the spread of the transverse momentum is Δpₓ ≈ p sin θ = pλ/a = h/a.\n• Hence Δx · Δpₓ ≈ h, which is of the order of h, and exact treatment gives ≥ ħ/2. ∎\nNumerical. For the printed function, the integral of |φ|² over [0, 1] is π/6. Normalize by dividing the interval integral by this total.\n∫₀.₄₅⁰.⁵⁵ |φ|² dx = (π/6)(0.55³ − 0.45³) ≈ 0.0394.\nP = 0.55³ − 0.45³ = 0.07525 ≈ 7.53%."
+    "solution": {
+      "steps": [
+        {
+          "heading": "State the principle",
+          "text": "A quantum state cannot have arbitrarily small spreads in both position and the corresponding component of momentum. Here Δ denotes a standard deviation in an ensemble of identically prepared systems.",
+          "equations": [
+            "\\Delta x\\,\\Delta p_x\\ge\\frac{\\hbar}{2}=\\frac{h}{4\\pi}",
+            "\\Delta y\\,\\Delta p_y\\ge\\frac{\\hbar}{2},\\quad\\Delta z\\,\\Delta p_z\\ge\\frac{\\hbar}{2}"
+          ]
+        },
+        {
+          "heading": "Write the related uncertainty bounds",
+          "text": "The general bound uses the commutator [A,B] = AB − BA of two observables. For example, two angular momentum components obey the second inequality below. Since pₓ = mvₓ for nonrelativistic motion, there is also a velocity form. In the energy–time relation, the time scale describes how quickly the state changes.",
+          "equations": [
+            "\\Delta A\\,\\Delta B\\ge\\tfrac12\\lvert\\langle[A,B]\\rangle\\rvert",
+            "\\Delta L_x\\,\\Delta L_y\\ge\\frac{\\hbar}{2}\\lvert\\langle L_z\\rangle\\rvert",
+            "\\Delta x\\,\\Delta v_x\\ge\\frac{\\hbar}{2m},\\qquad\\Delta E\\,\\Delta t\\gtrsim\\frac{\\hbar}{2}"
+          ]
+        },
+        {
+          "heading": "Direct a beam of electrons normally onto a slit",
+          "text": "Measure its width a along the transverse x direction. The slit localizes transmitted electrons to a region of width a. Their matter wavelength is h/p. The first diffraction minima determine the angular width of the central lobe.",
+          "diagram": "slit",
+          "equations": [
+            "a\\sin\\theta_1=\\lambda,\\quad\\lambda=\\frac hp"
+          ]
+        },
+        {
+          "heading": "Estimate the transverse momentum scale at the first minimum",
+          "text": "Narrowing the slit increases the angular spread. This estimate uses the lobe width, so it illustrates the inverse relation without deriving the exact standard-deviation factor.",
+          "equations": [
+            "\\delta p_x\\sim p\\sin\\theta_1=\\frac{p\\lambda}{a}=\\frac ha",
+            "\\delta x\\sim a\\implies\\delta x\\,\\delta p_x\\sim h"
+          ]
+        },
+        {
+          "heading": "Find the exact lower bound",
+          "text": "Substitute the canonical commutator into the general inequality.",
+          "equations": [
+            "[x,p_x]=i\\hbar\\implies \\Delta x\\,\\Delta p_x\\ge\\tfrac12\\lvert i\\hbar\\rvert=\\frac{\\hbar}{2}"
+          ]
+        },
+        {
+          "heading": "Check the printed wave function before finding a probability",
+          "text": "Assume it vanishes outside [0,1]. Its squared magnitude integrates to π/6, so it needs normalization.",
+          "equations": [
+            "\\phi(x)=\\sqrt{\\frac\\pi2}\\,x,\\qquad \\int_0^1\\lvert\\phi\\rvert^2 dx=\\frac\\pi2\\left[\\frac{x^3}3\\right]_0^1=\\frac\\pi6"
+          ]
+        },
+        {
+          "heading": "Divide the wave function by its norm",
+          "text": "The normalized density is 3x². The desired probability is the area under this curve between the stated limits.",
+          "diagram": "probability",
+          "equations": [
+            "\\psi(x)=\\frac{\\phi(x)}{\\sqrt{\\pi/6}}=\\sqrt3\\,x",
+            "P=\\int_{0.45}^{0.55}3x^2\\,dx=\\left[x^3\\right]_{0.45}^{0.55}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "Subtract the endpoint cubes. The unnormalized integral of about 0.0394 is only a weight. The normalized probability is",
+        "equations": [
+          "P=0.166375-0.091125=0.07525=7.525\\%"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q4",
@@ -85,7 +472,66 @@ export const physics = [
     "topic": "Basics of Semiconductors and Electromagnetism",
     "attempt": "Compulsory",
     "title": "State the Fermi–Dirac distribution function with meanings of all terms, and its importance. Show that for an intrinsic semiconductor E_F = (E_c + E_v)/2. Show the positions of the Fermi level for P-type and N-type semiconductors.",
-    "solution": "Fermi–Dirac function.\nf(E) = 1 / [1 + e^((E − E_F)/kT)]\n• f(E) = probability that an energy state E is occupied by an electron\n• E_F = Fermi energy (level at which f = 1/2)\n• k = Boltzmann constant, T = absolute temperature\nAt T = 0 K, f = 1 for E < E_F and 0 for E > E_F. At E = E_F, f = 1/2 at any T.\nImportance. It gives the occupation probability of electron states for fermions (which obey Pauli's exclusion principle). It is the basis for computing carrier concentrations in metals and semiconductors, and for locating the Fermi level.\nIntrinsic semiconductor: E_F = (E_c + E_v)/2.\nIn the conduction band, E − E_F ≫ kT, so f(E) ≈ e^(−(E − E_F)/kT). Then the electron concentration is n = N_c e^(−(E_c − E_F)/kT).\nThe hole probability is 1 − f(E) ≈ e^(−(E_F − E)/kT), so the hole concentration is p = N_v e^(−(E_F − E_v)/kT).\nFor an intrinsic semiconductor n = p: N_c e^(−(E_c − E_F)/kT) = N_v e^(−(E_F − E_v)/kT)\nTaking logs: E_F = (E_c + E_v)/2 + (kT/2) ln(N_v/N_c).\nFor equal effective masses of electrons and holes, N_c = N_v, so the log term vanishes:\nE_F = (E_c + E_v)/2 ∎\nThe Fermi level lies at the middle of the band gap.\nExtrinsic semiconductors (diagram).\n• N-type (donor impurities): donor levels E_d lie just below E_c. The Fermi level moves up, lying between E_d and E_c, just below the conduction band.\n• P-type (acceptor impurities): acceptor levels E_a lie just above E_v. The Fermi level moves down, lying between E_v and E_a, just above the valence band.\nAt T = 0 K, E_F is exactly midway between E_d and E_c (N-type), or between E_v and E_a (P-type). With rising temperature, both shift toward the mid-gap value."
+    "solution": {
+      "steps": [
+        {
+          "heading": "State the distribution",
+          "text": "At thermal equilibrium, f(E) is the probability that an available single-electron state of energy E is occupied. E_F is the Fermi level, k is Boltzmann’s constant and T is absolute temperature in kelvin.",
+          "equations": [
+            "f(E)=\\frac1{1+\\exp[(E-E_F)/(kT)]}"
+          ]
+        },
+        {
+          "heading": "Interpret the curve",
+          "text": "At any positive temperature a state at E_F has a 50% chance of being occupied. Far below E_F the probability approaches one. Far above it the probability approaches zero. In the zero-temperature limit the curve becomes a step. The probability of an empty state is 1 − f(E).",
+          "diagram": "fermi",
+          "equations": [
+            "f(E_F)=\\tfrac12"
+          ]
+        },
+        {
+          "heading": "Explain its importance",
+          "text": "The density of allowed states tells us how many states exist. Multiplying by f(E) counts occupied states. For holes, use the empty-state probability. This connects band structure to carrier concentrations and therefore to conductivity.",
+          "equations": []
+        },
+        {
+          "heading": "Write the carrier concentrations",
+          "text": "For a nondegenerate semiconductor, E_F lies several kT away from either band edge. Let E_c and E_v be the conduction-band minimum and valence-band maximum. The Boltzmann approximations give the following electron and hole densities, where N_c and N_v are the effective densities of states.",
+          "equations": [
+            "n=N_c e^{-(E_c-E_F)/(kT)}",
+            "p=N_v e^{-(E_F-E_v)/(kT)}"
+          ]
+        },
+        {
+          "heading": "Equate electron and hole concentrations",
+          "text": "In an intrinsic crystal, thermal excitation creates electrons and holes in pairs. Set n = p and take natural logarithms.",
+          "equations": [
+            "N_c e^{(E_F-E_c)/(kT)}=N_v e^{(E_v-E_F)/(kT)}",
+            "\\ln N_c+\\frac{E_F-E_c}{kT}=\\ln N_v+\\frac{E_v-E_F}{kT}"
+          ]
+        },
+        {
+          "heading": "Solve for the intrinsic Fermi level",
+          "text": "Collect both terms containing E_F on one side to obtain the intrinsic level in this approximation.",
+          "equations": [
+            "2E_F=E_c+E_v+kT\\ln\\frac{N_v}{N_c}",
+            "E_i=\\frac{E_c+E_v}{2}+\\frac{kT}{2}\\ln\\frac{N_v}{N_c}"
+          ]
+        },
+        {
+          "heading": "Apply the midgap assumption",
+          "text": "If N_c = N_v, the logarithmic correction vanishes. In an n-type crystal donors raise the electron concentration and shift E_F towards E_c. In a p-type crystal acceptors increase the hole concentration and shift E_F towards E_v.",
+          "diagram": "bands",
+          "equations": []
+        }
+      ],
+      "final": {
+        "text": "The intrinsic Fermi level is exactly at midgap in the equal-density-of-states approximation. The shift is upward for n-type and downward for p-type material relative to the intrinsic level.",
+        "equations": [
+          "N_c=N_v\\implies E_i=\\frac{E_c+E_v}{2}"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q5-1",
@@ -96,7 +542,36 @@ export const physics = [
     "topic": "Basics of Semiconductors and Electromagnetism",
     "attempt": "Attempt all five parts",
     "title": "Define drift velocity and mobility for charged particles in semiconductors.",
-    "solution": "Drift velocity is the mean velocity acquired by charge carriers under an electric field. Holes drift along the field and electrons drift against it. Mobility is the drift speed per unit field strength, μ = |v_d|/|E|, in m²/(V·s)."
+    "solution": {
+      "steps": [
+        {
+          "heading": "Define drift velocity",
+          "text": "Carriers move randomly even without an electric field, but the average of their thermal velocities is zero at equilibrium. An applied field gives them a small net average velocity called drift velocity.",
+          "diagram": "drift",
+          "equations": []
+        },
+        {
+          "heading": "Identify the direction",
+          "text": "The electric force equals charge times field. Negative electrons drift opposite to the field, whereas positive holes drift along it. In a weak field the speed is proportional to the field magnitude.",
+          "equations": [
+            "\\vec v_{d,n}=-\\mu_n\\vec E,\\qquad\\vec v_{d,p}=+\\mu_p\\vec E"
+          ]
+        },
+        {
+          "heading": "Define mobility",
+          "text": "It is the magnitude of the drift velocity per unit electric field. Divide the speed unit by the field unit.",
+          "equations": [
+            "[\\mu]=\\frac{\\mathrm{m/s}}{\\mathrm{V/m}}=\\mathrm{m^2\\,V^{-1}\\,s^{-1}}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "Drift velocity is the average directed carrier velocity. Mobility is a positive measure of how readily the carrier moves in a weak field.",
+        "equations": [
+          "\\mu=\\frac{\\lvert\\vec v_d\\rvert}{\\lvert\\vec E\\rvert}"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q5-2",
@@ -107,7 +582,38 @@ export const physics = [
     "topic": "Basics of Semiconductors and Electromagnetism",
     "attempt": "Attempt all five parts",
     "title": "Explain briefly the curl of the field.",
-    "solution": "The curl of a vector field F is the vector ∇ × F = (∂F_z/∂y − ∂F_y/∂z) i + (∂F_x/∂z − ∂F_z/∂x) j + (∂F_y/∂x − ∂F_x/∂y) k. It measures the rotation (circulation per unit area) of the field at a point. Its direction is the axis of rotation by the right-hand rule. A field with ∇ × F = 0 is irrotational (conservative), for example the electrostatic field."
+    "solution": {
+      "steps": [
+        {
+          "heading": "Define curl",
+          "text": "It is a vector describing local circulation of a vector field F. Its component normal to a small loop measures circulation per unit area in the limit as the loop shrinks to a point.",
+          "equations": [
+            "(\\nabla\\times\\mathbf F)\\cdot\\hat{\\mathbf n}=\\lim_{S\\to0}\\frac1S\\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf l"
+          ]
+        },
+        {
+          "heading": "Expand the determinant",
+          "text": "In Cartesian coordinates, expand along the first row. The sign of the middle term reverses.",
+          "equations": [
+            "\\nabla\\times\\mathbf F=\\begin{vmatrix}\\hat{\\mathbf i}&\\hat{\\mathbf j}&\\hat{\\mathbf k}\\\\\\partial_x&\\partial_y&\\partial_z\\\\F_x&F_y&F_z\\end{vmatrix}"
+          ]
+        },
+        {
+          "heading": "Check the direction of the curl",
+          "text": "For example, take F = (−y, x, 0). The x and y components of its curl vanish. The z component is positive, consistent with counterclockwise circulation in the xy-plane viewed from +z.",
+          "diagram": "curl",
+          "equations": [
+            "(\\nabla\\times\\mathbf F)_z=\\frac{\\partial x}{\\partial x}-\\frac{\\partial(-y)}{\\partial y}=1-(-1)=2"
+          ]
+        }
+      ],
+      "final": {
+        "text": "Curl is the local circulation density, directed by the right-hand rule. A field with zero curl is irrotational. For the example,",
+        "equations": [
+          "\\nabla\\times\\mathbf F=2\\hat{\\mathbf k}"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q5-3",
@@ -118,7 +624,45 @@ export const physics = [
     "topic": "Basics of Semiconductors and Electromagnetism",
     "attempt": "Attempt all five parts",
     "title": "Find the gradient of f(x, y) = x + y².",
-    "solution": "∇f = (∂f/∂x) i + (∂f/∂y) j = i + 2y j."
+    "solution": {
+      "steps": [
+        {
+          "heading": "Use the two-dimensional gradient operator",
+          "text": "The gradient of a scalar function is a vector pointing towards the steepest local increase.",
+          "equations": [
+            "\\nabla f=\\frac{\\partial f}{\\partial x}\\hat{\\mathbf i}+\\frac{\\partial f}{\\partial y}\\hat{\\mathbf j}"
+          ]
+        },
+        {
+          "heading": "Differentiate with respect to x",
+          "text": "Treat y² as a constant.",
+          "equations": [
+            "\\frac{\\partial}{\\partial x}(x+y^2)=1+0=1"
+          ]
+        },
+        {
+          "heading": "Differentiate with respect to y",
+          "text": "Treat x as a constant.",
+          "equations": [
+            "\\frac{\\partial}{\\partial y}(x+y^2)=0+2y=2y"
+          ]
+        },
+        {
+          "heading": "Combine the components",
+          "text": "As a check, at (1,1) the gradient is (1,2). A tangent to the level curve x + y² = 2 there is (−2,1). Their dot product is zero, as required.",
+          "diagram": "gradient",
+          "equations": [
+            "(1,2)\\cdot(-2,1)=-2+2=0"
+          ]
+        }
+      ],
+      "final": {
+        "text": "At any point (x,y) the gradient is",
+        "equations": [
+          "\\nabla f=\\hat{\\mathbf i}+2y\\,\\hat{\\mathbf j}"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q5-4",
@@ -129,7 +673,40 @@ export const physics = [
     "topic": "Photonics",
     "attempt": "Attempt all five parts",
     "title": "The acceptance angle of an optical fibre is 25°. Find the refractive index of the cladding if the core index is 1.52.",
-    "solution": "For air outside, sin θ₀ = √(n₁² − n₂²).\nsin 25° = 0.4226, so n₂² = n₁² − sin²θ₀ = (1.52)² − (0.4226)² = 2.3104 − 0.1786 = 2.1318.\nn₂ ≈ 1.46"
+    "solution": {
+      "steps": [
+        {
+          "heading": "Identify the quantities",
+          "text": "The acceptance angle is the largest entrance angle relative to the fibre axis for a guided meridional ray. Assume a step-index fibre in air, so the outside index n₀ is approximately 1. The core index is n₁ and the cladding index is n₂.",
+          "diagram": "acceptance",
+          "equations": [
+            "\\theta_a=25^\\circ,\\qquad n_1=1.52"
+          ]
+        },
+        {
+          "heading": "Use the numerical aperture relation",
+          "text": "Square both sides and rearrange to isolate the cladding index.",
+          "equations": [
+            "\\mathrm{NA}=n_0\\sin\\theta_a=\\sqrt{n_1^2-n_2^2}",
+            "n_2=\\sqrt{n_1^2-n_0^2\\sin^2\\theta_a}"
+          ]
+        },
+        {
+          "heading": "Substitute using degrees",
+          "text": "The positive square root gives the physical index.",
+          "equations": [
+            "\\sin25^\\circ\\approx0.422618",
+            "n_2=\\sqrt{2.3104-0.178606}=\\sqrt{2.131794}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "The result is below the core index, as required for total internal reflection. Refractive index is dimensionless.",
+        "equations": [
+          "n_2\\approx1.46"
+        ]
+      }
+    }
   },
   {
     "id": "ep-ese-2025-q5-5",
@@ -140,6 +717,42 @@ export const physics = [
     "topic": "Basics of Semiconductors and Electromagnetism",
     "attempt": "Attempt all five parts",
     "title": "What is diffusion of charge carriers? Define the diffusion coefficient.",
-    "solution": "Diffusion is the movement of charge carriers from a region of higher concentration to a region of lower concentration, caused by a concentration gradient (not by an electric field). Diffusion coefficient D is the constant of proportionality in the particle flux law Γ = −D (dn/dx); it is the number of carriers crossing unit area per unit time per unit concentration gradient (units m²/s). It is related to mobility by the Einstein relation D/μ = kT/q."
+    "solution": {
+      "steps": [
+        {
+          "heading": "Define diffusion",
+          "text": "Thermal motion carries particles in both directions. When one side has more carriers, more particles cross from that side, producing a net particle flow towards lower concentration even without an applied field.",
+          "diagram": "diffusion",
+          "equations": []
+        },
+        {
+          "heading": "Write Fick’s first law in one dimension",
+          "text": "Here n is the carrier number per unit volume and Γ is the number crossing unit area per unit time. The minus sign puts the net particle flux opposite to the concentration gradient.",
+          "equations": [
+            "\\Gamma_x=-D\\frac{dn}{dx}"
+          ]
+        },
+        {
+          "heading": "Define the diffusion coefficient",
+          "text": "D is the proportionality constant between the magnitudes of the particle flux and the concentration gradient. The units follow by dividing particle flux by the gradient.",
+          "equations": [
+            "[D]=\\frac{\\mathrm{m^{-2}\\,s^{-1}}}{\\mathrm{m^{-4}}}=\\mathrm{m^2/s}"
+          ]
+        },
+        {
+          "heading": "Determine the current direction",
+          "text": "For a negative concentration slope, particles diffuse towards +x. Electrons carry negative charge, so their conventional diffusion current points oppositely. With e the positive elementary charge,",
+          "equations": [
+            "J_{n,x}=(-e)\\Gamma_x=eD_n\\frac{dn}{dx}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "Diffusion is net particle motion from higher to lower concentration. The diffusion coefficient measures particle flux per unit concentration gradient and has units of m²/s.",
+        "equations": [
+          "\\Gamma_x=-D\\,\\frac{dn}{dx}"
+        ]
+      }
+    }
   }
 ];
