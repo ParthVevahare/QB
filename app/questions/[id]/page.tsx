@@ -1,6 +1,6 @@
 "use client";
 
-import { WorkedMath } from "@/components/worked-math";
+import { SolutionSteps } from "@/components/solution-steps";
 import { ThemeToggle } from "@/components/appearance";
 import { subjectForQuestion, subjectQuestions, savePaperStatus } from "@/lib/papers";
 import Link from "next/link";
@@ -245,9 +245,7 @@ export default function QuestionPage() {
                     </button>
                   </div>
                   <div id="worked-solution" hidden={!showAnswer} className="worked-solution">
-                    {showAnswer && (typeof question.solution === "string"
-                      ? question.solution.split("\n").map((line, index) => <p key={index}>{line}</p>)
-                      : <WorkedMath solution={question.solution} />)}
+                    {showAnswer && <SolutionSteps solution={question.solution} />}
                   </div>
                 </section>
             </>

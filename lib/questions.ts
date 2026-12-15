@@ -1,7 +1,11 @@
 export type Status = "unsolved" | "attempted" | "solved";
 
-export type MathStep = { text: string; equations: string[] };
-export type MathSolution = { steps: MathStep[]; final: MathStep };
+export type SolutionStep = {
+  text: string;
+  equations: string[];
+  diagram?: import("@/components/physics-diagram").DiagramId;
+};
+export type WorkedSolution = { steps: SolutionStep[]; final: SolutionStep };
 
 export type Question = {
   id: string;
@@ -12,7 +16,7 @@ export type Question = {
   status: Status;
   marks: number;
   attempt?: string;
-  solution: string | MathSolution;
+  solution: WorkedSolution;
 };
 
 export function getSourceGroup(sourceTag: string | null): string | null {

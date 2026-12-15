@@ -1,11 +1,15 @@
 import katex from "katex";
 import "katex/dist/katex.min.css";
-import type { MathSolution, MathStep } from "@/lib/questions";
+import { PhysicsDiagram } from "./physics-diagram";
+import type { WorkedSolution, SolutionStep } from "@/lib/questions";
 
-function Explanation({ step }: { step: MathStep }) {
+function Explanation({ step }: { step: SolutionStep }) {
   return (
     <>
-      <p>{step.text}</p>
+      <p>{step.text.split(/\b([A-Za-z])_([A-Za-z])\b/).map((part, index) =>
+        index % 3 === 2 ? <sub key={index}>{part}</sub> : part
+      )}</p>
+      {step.diagram && <PhysicsDiagram id={step.diagram} />}
       {step.equations.map((formula, i) => (
         <div key={i} className="formula" dangerouslySetInnerHTML={{
           __html: katex.renderToString(formula, { displayMode: true, throwOnError: false, trust: false }),
@@ -15,7 +19,7 @@ function Explanation({ step }: { step: MathStep }) {
   );
 }
 
-export function WorkedMath({ solution }: { solution: MathSolution }) {
+export function SolutionSteps({ solution }: { solution: WorkedSolution }) {
   return (
     <>
       <ol className="math-steps">
