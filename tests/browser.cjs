@@ -46,7 +46,7 @@ const assert = require("node:assert/strict");
   try {
     await go("/");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 37);
+    assert.equal(await p.locator(".question-row").count(), 13);
     await shot("Bank");
     await audit("bank");
     const frames = await p.evaluate(async () => {
@@ -60,7 +60,7 @@ const assert = require("node:assert/strict");
     assert.equal(await el(".sky").getAttribute("data-play"), "false");
     await p.keyboard.press("/");
     assert(await el("input").evaluate((e) => e === document.activeElement));
-    await el("input").fill("2025 cosec");
+    await el("input").fill("2025 Newton");
     await wait(".question-row");
     console.log("search", await el(".matches").innerText());
     await click(".question-row .bookmark");
@@ -169,8 +169,9 @@ const assert = require("node:assert/strict");
     await go("/questions/missing");
     await wait("[role=alert]");
     const ids = new Set();
-    for (const path of ["/maths", "/physics"]) {
-      await go(path);
+    await go("/maths");
+    assert.equal(new URL(p.url()).pathname, "/physics");
+    {
       await wait(".problem-link");
       const links = await p
         .locator(".problem-link")
@@ -189,9 +190,9 @@ const assert = require("node:assert/strict");
         );
       }
     }
-    assert.equal(ids.size, 50);
-    console.log("All 50 worked solutions rendered at 320px");
-    await go("/maths?progress=unsolved");
+    assert.equal(ids.size, 13);
+    console.log("All 13 worked solutions rendered at 320px");
+    await go("/physics?progress=unsolved");
     await wait(".problem-link");
     await click(".problem-link");
     await el(".progress-picker select").selectOption("solved");
@@ -201,7 +202,7 @@ const assert = require("node:assert/strict");
     await wait(".detail-card");
     await click(".back-link");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 35);
+    assert.equal(await p.locator(".question-row").count(), 11);
     console.log("filtered navigation and history passed");
     assert.deepEqual(errors, []);
     console.log("PASS");

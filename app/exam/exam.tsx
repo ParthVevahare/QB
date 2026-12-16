@@ -10,7 +10,6 @@ import {
   Check,
   Pause,
   Play,
-  Sigma,
   Timer,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/appearance";
@@ -107,7 +106,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
   const initial = useSearchParams().get("subject");
   const [minutes, setMinutes] = useState(120);
   const [selected, select] = useState(
-    initial === "physics" ? "/physics" : "/maths",
+    papers.find((item) => item.path === `/${initial}`)?.path ?? papers[0].path,
   );
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [review, setReview] = useState(false);
@@ -354,10 +353,9 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
                 <fieldset className="paper-options">
                   <legend className="visually-hidden">Exam paper</legend>
                   {papers.map((item) => {
-                    const Icon = item.path === "/physics" ? Atom : Sigma;
                     return (
                       <label key={item.path}>
-                        <Icon aria-hidden="true" size={23} />
+                        <Atom aria-hidden="true" size={23} />
                         {item.name}
                         <input
                           type="radio"

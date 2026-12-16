@@ -1,6 +1,6 @@
 # QB — Question Bank
 
-QB includes Applied Maths - I and Engineering Physics. The home page opens Maths. Students can search previous exam questions, filter by paper, marks and topic, and reveal worked solutions. The sidebar follows the active filters.
+QB opens Engineering Physics. Students can search previous exam questions, filter by paper, marks and topic, and reveal worked solutions. The sidebar follows the active filters.
 
 ## Local setup
 
@@ -8,7 +8,7 @@ QB includes Applied Maths - I and Engineering Physics. The home page opens Maths
 2. For optional sign-in, copy `.env.example` to `.env.local` and add your Supabase URL and publishable key.
 3. Run `npm run dev` and open http://localhost:3000.
 
-The questions are bundled in `lib/maths.ts` and `lib/physics.ts`. Progress and bookmarks are stored separately for guests and each account in the current browser. No SQL import is required.
+The questions are bundled in `lib/physics.ts`. Progress and bookmarks are stored separately for guests and each account in the current browser. No SQL import is required.
 
 ## Supabase settings
 For optional accounts, enable Email under Authentication > Providers. Add your deployed URL to Authentication > URL Configuration > Redirect URLs. Visitors can browse without an account; signing in switches to separate local progress.

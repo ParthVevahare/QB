@@ -54,13 +54,11 @@ import {
   LogIn,
   LogOut,
   Search,
-  Sigma,
   Timer,
   X,
 } from "lucide-react";
 
 const subjectIcons: Record<string, typeof Layers> = {
-  "/maths": Sigma,
   "/physics": Atom,
 };
 

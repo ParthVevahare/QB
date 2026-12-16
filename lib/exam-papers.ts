@@ -1,13 +1,6 @@
 import { subjects } from "@/lib/papers";
 
 const rules = {
-  "/maths": [
-    "Attempt any two parts.",
-    "Attempt any two parts.",
-    "Attempt both parts of (a) or answer (b).",
-    "Attempt either (a) or (b).",
-    "Answer both parts.",
-  ],
   "/physics": [
     "Attempt any two parts.",
     "Attempt either part.",
