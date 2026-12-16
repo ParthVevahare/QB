@@ -46,12 +46,20 @@ const assert = require("node:assert/strict");
   try {
     await go("/");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 24);
+    assert.equal(await p.locator(".question-row").count(), 20);
     await click(".refine");
     const source = el('select[aria-label="Filter by source"]');
     await source.selectOption("ESE 2024");
-    await p.waitForFunction(() => document.querySelectorAll(".question-row").length === 11);
-    assert.equal(await p.locator(".question-row").filter({ hasText: "ESE 2024" }).count(), 11);
+    await p.waitForFunction(() => document.querySelectorAll(".question-row").length === 7);
+    assert.equal(await p.locator(".question-row").filter({ hasText: "ESE 2024" }).count(), 7);
+    const filtered = await p.locator(".problem-link").evaluateAll(links =>
+      links.map(link => new URL(link.href).pathname.split("/").pop()),
+    );
+    assert.deepEqual(filtered, [
+      "ep-ese-2024-q1-i", "ep-ese-2024-q1-ii", "ep-ese-2024-q1-iii",
+      "ep-ese-2024-q2-i", "ep-ese-2024-q3-i", "ep-ese-2024-q3-ii",
+      "ep-ese-2024-q4-ii",
+    ]);
     await source.selectOption("all");
     await click(".refine");
     await shot("Bank");
@@ -114,7 +122,7 @@ const assert = require("node:assert/strict");
     await wait(".question-row");
     await click('[data-subject="/physics"]');
     await p.waitForFunction(
-      () => document.querySelectorAll(".question-row").length === 24,
+      () => document.querySelectorAll(".question-row").length === 20,
     );
     await click(".theme-toggle");
     await size(390);
@@ -197,8 +205,8 @@ const assert = require("node:assert/strict");
         );
       }
     }
-    assert.equal(ids.size, 24);
-    console.log("All 24 worked solutions rendered at 320px");
+    assert.equal(ids.size, 20);
+    console.log("All 20 worked solutions rendered at 320px");
     await go("/physics?progress=unsolved");
     await wait(".problem-link");
     await click(".problem-link");
@@ -213,7 +221,7 @@ const assert = require("node:assert/strict");
     await wait(".detail-card");
     await click(".back-link");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 22);
+    assert.equal(await p.locator(".question-row").count(), 18);
     console.log("filtered navigation and history passed");
     assert.deepEqual(errors, []);
     console.log("PASS");

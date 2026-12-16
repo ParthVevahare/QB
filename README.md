@@ -1,6 +1,6 @@
 # QB — Question Bank
 
-QB opens Engineering Physics with 13 ESE 2025 and 11 ESE 2024 question parts. Students can search previous exam questions, filter by paper, marks and topic, and reveal worked solutions. The sidebar follows the active filters.
+QB opens Engineering Physics with 13 ESE 2025 and 7 ESE 2024 entries. The 2024 selection includes five complete parts, a fibre profile exercise adapted from Q1(iii) and the probability excerpt from Q3(ii). Marks refer to the original parts. Students can search previous exam questions, filter by paper, marks and topic, and reveal worked solutions. The sidebar follows the active filters.
 
 ## Local setup
 
