@@ -46,7 +46,14 @@ const assert = require("node:assert/strict");
   try {
     await go("/");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 13);
+    assert.equal(await p.locator(".question-row").count(), 24);
+    await click(".refine");
+    const source = el('select[aria-label="Filter by source"]');
+    await source.selectOption("ESE 2024");
+    await p.waitForFunction(() => document.querySelectorAll(".question-row").length === 11);
+    assert.equal(await p.locator(".question-row").filter({ hasText: "ESE 2024" }).count(), 11);
+    await source.selectOption("all");
+    await click(".refine");
     await shot("Bank");
     await audit("bank");
     const frames = await p.evaluate(async () => {
@@ -107,7 +114,7 @@ const assert = require("node:assert/strict");
     await wait(".question-row");
     await click('[data-subject="/physics"]');
     await p.waitForFunction(
-      () => document.querySelectorAll(".question-row").length === 13,
+      () => document.querySelectorAll(".question-row").length === 24,
     );
     await click(".theme-toggle");
     await size(390);
@@ -190,19 +197,23 @@ const assert = require("node:assert/strict");
         );
       }
     }
-    assert.equal(ids.size, 13);
-    console.log("All 13 worked solutions rendered at 320px");
+    assert.equal(ids.size, 24);
+    console.log("All 24 worked solutions rendered at 320px");
     await go("/physics?progress=unsolved");
     await wait(".problem-link");
     await click(".problem-link");
     await el(".progress-picker select").selectOption("solved");
+    const current = p.url();
+    const next = new URL(await el(".question-nav a").getAttribute("href"), current);
     await click(".question-nav a");
+    await p.waitForURL(next.href);
     await wait(".detail-card");
     await p.goBack();
+    await p.waitForURL(current);
     await wait(".detail-card");
     await click(".back-link");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 11);
+    assert.equal(await p.locator(".question-row").count(), 22);
     console.log("filtered navigation and history passed");
     assert.deepEqual(errors, []);
     console.log("PASS");

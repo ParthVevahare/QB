@@ -754,5 +754,437 @@ export const physics: PhysicsQuestion[] = [
         ]
       }
     }
+  },
+  {
+    "id": "ep-ese-2024-q1-i",
+    "paper": "ESE 2024",
+    "ref": "Q1(i)",
+    "number": 1,
+    "marks": 5,
+    "topic": "Photonics",
+    "attempt": "Attempt any two of three",
+    "title": "How does an optical resonator work? Find the ratio of populations of the two states in a He-Ne laser that produces light of wavelength 6328 Å at 27 °C.",
+    "solution": {
+      "steps": [
+        {
+          "heading": "Explain optical feedback",
+          "text": "Two aligned mirrors surround the gain medium. Light makes repeated passes, stimulating emission. Waves that return in phase reinforce one another. A partially transmitting mirror releases the output beam.",
+          "equations": [
+            "2nL=m\\lambda"
+          ]
+        },
+        {
+          "heading": "Find the energy gap",
+          "text": "Use 300 K and the constants printed on the paper. Convert the wavelength to metres and the photon energy to electronvolts.",
+          "equations": [
+            "\\lambda=6.328\\times10^{-7}\\,\\mathrm m",
+            "\\Delta E=hc/\\lambda\\approx1.965\\,\\mathrm{eV}"
+          ]
+        },
+        {
+          "heading": "Apply the Boltzmann distribution",
+          "text": "Assume equal degeneracies and thermal equilibrium. A working laser needs pumping to invert the populations, so its actual operating ratio cannot be inferred from temperature alone.",
+          "equations": [
+            "kT=8.625\\times10^{-5}(300)\\,\\mathrm{eV}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "The equilibrium upper-to-lower population ratio is extremely small.",
+        "equations": [
+          "N_2/N_1=e^{-\\Delta E/kT}\\approx1.07\\times10^{-33}"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ep-ese-2024-q1-ii",
+    "paper": "ESE 2024",
+    "ref": "Q1(ii)",
+    "number": 2,
+    "marks": 5,
+    "topic": "Photonics",
+    "attempt": "Attempt any two of three",
+    "title": "What is an optical window? State the factors responsible for attenuation losses in an optical fibre.",
+    "solution": {
+      "steps": [
+        {
+          "heading": "Identify the transmission bands",
+          "text": "An optical window is a range of wavelengths where fibre attenuation is low. Common silica fibre windows lie near 850, 1310 and 1550 nm.",
+          "equations": []
+        },
+        {
+          "heading": "Account for lost power",
+          "text": "Intrinsic material absorption and impurities such as OH⁻ absorb light. Microscopic density variations cause Rayleigh scattering. Larger defects also scatter light.",
+          "equations": []
+        },
+        {
+          "heading": "Include bending losses",
+          "text": "Sharp bends and small local distortions can couple guided light into radiation modes. Measure loss over length L in dB per unit length.",
+          "equations": [
+            "\\alpha=\\frac{10}{L}\\log_{10}\\frac{P_{in}}{P_{out}}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "Low absorption and scattering create optical windows. Macrobending and microbending add further losses.",
+        "equations": []
+      }
+    }
+  },
+  {
+    "id": "ep-ese-2024-q1-iii",
+    "paper": "ESE 2024",
+    "ref": "Q1(iii)",
+    "number": 3,
+    "marks": 5,
+    "topic": "Photonics",
+    "attempt": "Attempt any two of three",
+    "title": "A step-index multimode optical fibre has core and cladding refractive indices of 1.46 and 1.42 respectively. Calculate the maximum bit rate for optical data transmission through 20 km of this fibre. What would the bit rate be if the fibre were graded-index? Assume material dispersion of 1.7 ns/km in both cases.",
+    "solution": {
+      "steps": [
+        {
+          "heading": "Find the relative index difference",
+          "text": "Use the weak-guidance approximation and assume a parabolic graded profile. Multiply the material spread per kilometre by the length.",
+          "equations": [
+            "\\Delta=(1.46-1.42)/1.46=0.0274",
+            "t_m=1.7(20)=34\\,\\mathrm{ns}"
+          ],
+          "diagram": "profiles"
+        },
+        {
+          "heading": "Estimate intermodal spread",
+          "text": "Different paths give different transit times. In a graded core the lower outer index lets longer rays travel faster.",
+          "equations": [
+            "t_s\\approx n_1 L\\Delta/c=2667\\,\\mathrm{ns}",
+            "t_g\\approx n_1 L\\Delta^2/(2c)=36.53\\,\\mathrm{ns}"
+          ]
+        },
+        {
+          "heading": "Combine independent spreads",
+          "text": "Add the modal and material widths in quadrature. Use a bit interval equal to twice the total width.",
+          "equations": [
+            "t=\\sqrt{t_{mode}^2+t_m^2}",
+            "t_{step}\\approx2667\\,\\mathrm{ns},\\quad t_{graded}\\approx49.9\\,\\mathrm{ns}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "With this pulse separation criterion the step-index rate is about 188 kb/s and the graded-index rate is about 10.0 Mb/s.",
+        "equations": [
+          "B_{max}\\approx1/(2t)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ep-ese-2024-q2-i",
+    "paper": "ESE 2024",
+    "ref": "Q2(i)",
+    "number": 4,
+    "marks": 10,
+    "topic": "Basics of Semiconductors and Electromagnetism",
+    "attempt": "Attempt either part",
+    "title": "Discuss the effect of increasing the dopant concentration in an n-type extrinsic semiconductor with a properly labelled schematic diagram. Pure germanium at 300 K has an intrinsic carrier density of 2.5 × 10¹⁹ m⁻³. One donor atom is added for every 10⁶ germanium atoms. Assuming complete ionization, find the resistivity. Electron and hole mobilities are 0.36 and 0.18 m²/(V·s), respectively. The germanium atom density is 4.2 × 10²⁸ m⁻³.",
+    "solution": {
+      "steps": [
+        {
+          "heading": "Trace the Fermi level",
+          "text": "Donors introduce levels just below the conduction band. At fixed temperature, increasing donor density raises the Fermi level toward the conduction band. The electron density rises and the hole density falls. At high densities impurity scattering can reduce mobility.",
+          "equations": [],
+          "diagram": "bands"
+        },
+        {
+          "heading": "Count ionized donors",
+          "text": "Divide the atom density by one million. Since the result greatly exceeds the intrinsic density, charge neutrality gives n approximately equal to the donor density.",
+          "equations": [
+            "n\\approx N_D=4.2\\times10^{22}\\,\\mathrm{m}^{-3}",
+            "p=n_i^2/n\\approx1.49\\times10^{16}\\,\\mathrm{m}^{-3}"
+          ]
+        },
+        {
+          "heading": "Sum the carrier conductivities",
+          "text": "Both carriers contribute positively. The electron contribution dominates here.",
+          "equations": [
+            "\\sigma=e(n\\mu_n+p\\mu_p)",
+            "\\sigma\\approx2419.2\\,\\mathrm{S/m}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "The doped germanium has a resistivity of about 0.413 mΩ·m.",
+        "equations": [
+          "\\rho=1/\\sigma\\approx4.13\\times10^{-4}\\,\\Omega\\,\\mathrm m"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ep-ese-2024-q2-ii",
+    "paper": "ESE 2024",
+    "ref": "Q2(ii)",
+    "number": 5,
+    "marks": 10,
+    "topic": "Dielectrics and Liquid Crystals",
+    "attempt": "Attempt either part",
+    "title": "Sketch the variation of total polarizability of a dielectric with frequency. Explain the physical origin of the various contributions and their relevant frequency ranges. Explain how the nematic phase of matter is used in a liquid crystal display.",
+    "solution": {
+      "steps": [
+        {
+          "heading": "Read the falling response",
+          "text": "At low frequency all four mechanisms can follow the applied field. Each contribution drops out as its response becomes too slow. The crossover frequencies depend on the material.",
+          "equations": [
+            "\\alpha=\\alpha_{sc}+\\alpha_o+\\alpha_i+\\alpha_e"
+          ],
+          "diagram": "polarization"
+        },
+        {
+          "heading": "Separate slow and fast mechanisms",
+          "text": "Space charge builds at interfaces at low frequencies, often below kHz. Permanent dipoles rotate up to radio or microwave frequencies. Relative shifts of positive and negative ions persist into infrared frequencies near 10¹³ Hz. Electron clouds shift relative to nuclei up to optical or ultraviolet frequencies near 10¹⁵ Hz.",
+          "equations": []
+        },
+        {
+          "heading": "Switch a twisted nematic pixel",
+          "text": "Crossed polarizers sandwich a nematic layer whose surface alignment twists through 90°. With no voltage, the molecules rotate the polarization so light passes the second polarizer. An applied field aligns the molecules along the field, removing the twist and darkening the pixel.",
+          "equations": []
+        }
+      ],
+      "final": {
+        "text": "Faster mechanisms persist to higher frequencies. A twisted nematic LCD controls transmitted intensity by changing molecular orientation with voltage.",
+        "equations": []
+      }
+    }
+  },
+  {
+    "id": "ep-ese-2024-q3-i",
+    "paper": "ESE 2024",
+    "ref": "Q3(i)",
+    "number": 6,
+    "marks": 10,
+    "topic": "Quantum Mechanics",
+    "attempt": "Attempt either part",
+    "title": "State Heisenberg’s uncertainty principle and illustrate it by diffraction of an electron beam through a narrow slit. Calculate the uncertainty in the momentum of an electron confined to a quantum well of size 1 nm. What is the percentage uncertainty in momentum if its mean speed is 10⁶ m/s?",
+    "solution": {
+      "steps": [
+        {
+          "heading": "Relate slit width to momentum spread",
+          "text": "The standard deviations of position and momentum along the same axis obey the uncertainty bound. For a slit of width a, the first minimum satisfies a sin θ = λ. Narrowing the slit broadens the transverse momentum distribution.",
+          "equations": [
+            "\\Delta x\\,\\Delta p_x\\ge h/(4\\pi)",
+            "p\\sin\\theta=h/a"
+          ],
+          "diagram": "slit"
+        },
+        {
+          "heading": "Estimate the lower bound",
+          "text": "Take the stated well width as the position uncertainty for this estimate. The exact spread depends on the state.",
+          "equations": [
+            "\\Delta p_x\\ge\\frac{6.63\\times10^{-34}}{4\\pi(10^{-9})}",
+            "\\Delta p_x\\ge5.28\\times10^{-26}\\,\\mathrm{kg\\,m/s}"
+          ]
+        },
+        {
+          "heading": "Compare with the momentum scale",
+          "text": "Multiply the electron mass by the specified speed.",
+          "equations": [
+            "mv=9.1\\times10^{-25}\\,\\mathrm{kg\\,m/s}"
+          ]
+        }
+      ],
+      "final": {
+        "text": "The minimum estimated momentum uncertainty is 5.28 × 10⁻²⁶ kg·m/s, about 5.8% of mv.",
+        "equations": [
+          "100\\Delta p_x/(mv)\\gtrsim5.8"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ep-ese-2024-q3-ii",
+    "paper": "ESE 2024",
+    "ref": "Q3(ii)",
+    "number": 7,
+    "marks": 10,
+    "topic": "Quantum Mechanics",
+    "attempt": "Attempt either part",
+    "title": "Show that the energy of a microparticle confined in an infinite one-dimensional potential well of length L is Eₙ = n²h²/(8mL²). The wave function of a particle is φ(x) = √(π/2) x for 0 ≤ x ≤ 1. Find the probability of finding it between x = 0.25 and x = 0.45.",
+    "solution": {
+      "steps": [
+        {
+          "heading": "Solve inside the well",
+          "text": "With zero potential inside the well, the stationary Schrödinger equation gives a sinusoidal solution.",
+          "equations": [
+            "\\psi''+k^2\\psi=0,\\quad k^2=2mE/\\hbar^2",
+            "\\psi=A\\sin(kx)+B\\cos(kx)"
+          ]
+        },
+        {
+          "heading": "Impose both walls",
+          "text": "The wave function vanishes at x = 0, giving B = 0. At x = L, a nonzero state requires kL = nπ for positive integers n.",
+          "equations": [
+            "E_n=\\frac{\\hbar^2 n^2\\pi^2}{2mL^2}=\\frac{n^2h^2}{8mL^2}"
+          ]
+        },
+        {
+          "heading": "Check normalization separately",
+          "text": "The printed function has total weight π/6, so the raw interval integral of approximately 0.03953 must be divided by that total.",
+          "equations": [
+            "\\int_0^1 |\\varphi|^2 dx=\\pi/6",
+            "\\int_{0.25}^{0.45}|\\varphi|^2 dx=\\tfrac{\\pi}{6}(0.45^3-0.25^3)"
+          ]
+        }
+      ],
+      "final": {
+        "text": "The normalized density is 3x². The probability is 7.55%.",
+        "equations": [
+          "P=0.45^3-0.25^3=0.0755"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ep-ese-2024-q4-i",
+    "paper": "ESE 2024",
+    "ref": "Q4(i)",
+    "number": 8,
+    "marks": 5,
+    "topic": "Basics of Semiconductors and Electromagnetism",
+    "attempt": "Attempt both parts",
+    "title": "Using Maxwell’s equations, obtain the one-dimensional wave equation and hence show that light is an electromagnetic wave.",
+    "solution": {
+      "steps": [
+        {
+          "heading": "Choose a transverse plane wave",
+          "text": "In source-free vacuum take the electric field along y, the magnetic field along z and spatial variation only along x. Faraday’s law and the Ampère–Maxwell law give",
+          "equations": [
+            "\\partial_x E_y=-\\partial_t B_z",
+            "\\partial_x B_z=-\\mu_0\\epsilon_0\\partial_t E_y"
+          ]
+        },
+        {
+          "heading": "Eliminate the other field",
+          "text": "Differentiate each equation with respect to x and substitute the other equation. Both components satisfy the same wave equation.",
+          "equations": [
+            "\\partial_x^2 F=\\mu_0\\epsilon_0\\partial_t^2 F",
+            "F=E_y\\ \\text{or}\\ B_z"
+          ]
+        }
+      ],
+      "final": {
+        "text": "The transverse fields propagate at the measured speed of light, identifying light as an electromagnetic wave.",
+        "equations": [
+          "v=1/\\sqrt{\\mu_0\\epsilon_0}\\approx3\\times10^8\\,\\mathrm{m/s}"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ep-ese-2024-q4-ii",
+    "paper": "ESE 2024",
+    "ref": "Q4(ii)",
+    "number": 9,
+    "marks": 5,
+    "topic": "Basics of Semiconductors and Electromagnetism",
+    "attempt": "Attempt both parts",
+    "title": "Find the divergence and curl of the field F = 25î + 2xyz ĵ + 5xyz² k̂ at (1, −2, 2). Show whether the field is irrotational or solenoidal.",
+    "solution": {
+      "steps": [
+        {
+          "heading": "Sum the diagonal derivatives",
+          "text": "The x component is constant. Differentiate the y and z components with respect to their own coordinates.",
+          "equations": [
+            "\\nabla\\cdot F=2xz+10xyz",
+            "=4-40=-36"
+          ]
+        },
+        {
+          "heading": "Compute the three curl components",
+          "text": "Take the cyclic differences of the cross derivatives before substituting the point.",
+          "equations": [
+            "(\\nabla\\times F)_x=5xz^2-2xy=24",
+            "(\\nabla\\times F)_y=-5yz^2=40",
+            "(\\nabla\\times F)_z=2yz=-8"
+          ]
+        }
+      ],
+      "final": {
+        "text": "The divergence is −36 and the curl is (24, 40, −8). The field is neither solenoidal nor irrotational.",
+        "equations": []
+      }
+    }
+  },
+  {
+    "id": "ep-ese-2024-q5-i",
+    "paper": "ESE 2024",
+    "ref": "Q5(i)",
+    "number": 10,
+    "marks": 5,
+    "topic": "Sensors",
+    "attempt": "Attempt both parts",
+    "title": "What is the Seebeck effect? State the expression for the total e.m.f. of a thermocouple and hence define neutral and inversion temperatures in terms of the thermoelectric constants. The neutral temperature is 300 °C. When the junctions are kept at 0 °C and 100 °C, the e.m.f. is 1300 μV. Calculate the coefficients a and b.",
+    "solution": {
+      "steps": [
+        {
+          "heading": "Specify the coefficient convention",
+          "text": "Two dissimilar conductors with junctions at different temperatures produce a thermoelectric voltage. Integrate the relative Seebeck coefficient a + bt from cold to hot.",
+          "equations": [
+            "E=a(t_h-t_c)+\\tfrac b2(t_h^2-t_c^2)"
+          ]
+        },
+        {
+          "heading": "Find the turning point and second zero",
+          "text": "At the neutral temperature the voltage is stationary. At inversion it returns to zero and changes sign while the cold junction stays fixed.",
+          "equations": [
+            "a+bt_n=0,\\quad t_n=-a/b",
+            "t_i=-2a/b-t_c=2t_n-t_c"
+          ]
+        },
+        {
+          "heading": "Use the measured voltage",
+          "text": "With temperatures in °C and voltage in μV, substitute the neutral temperature and solve the two linear equations.",
+          "equations": [
+            "a=-300b",
+            "1300=100a+5000b=-25000b"
+          ]
+        }
+      ],
+      "final": {
+        "text": "For E = at + bt²/2 with the cold junction at 0 °C, a = 15.6 μV/°C and b = −0.052 μV/°C². If E = at + bt² is used instead, the quadratic coefficient is −0.026 μV/°C².",
+        "equations": []
+      }
+    }
+  },
+  {
+    "id": "ep-ese-2024-q5-ii",
+    "paper": "ESE 2024",
+    "ref": "Q5(ii)",
+    "number": 11,
+    "marks": 5,
+    "topic": "Sensors",
+    "attempt": "Attempt both parts",
+    "title": "Discuss the various categories of an IoT sensor.",
+    "solution": {
+      "steps": [
+        {
+          "heading": "Group sensors by what they measure",
+          "text": "Temperature, humidity and pressure sensors monitor the environment. Accelerometers and gyroscopes measure motion. Proximity sensors detect objects, while microphones and photodiodes detect sound and light.",
+          "equations": []
+        },
+        {
+          "heading": "Include chemical and biological signals",
+          "text": "Gas sensors respond to chemical concentrations. Biosensors use a biological recognition element, such as an enzyme in a glucose sensor, to detect a specific substance.",
+          "equations": []
+        },
+        {
+          "heading": "Describe the interface and power source",
+          "text": "An analog sensor produces a continuous signal that a controller can digitize. A digital sensor supplies encoded readings. A thermocouple generates its own voltage, while a resistive temperature sensor needs electrical excitation.",
+          "equations": []
+        }
+      ],
+      "final": {
+        "text": "A sensor can belong to several categories. For example, a networked room monitor can use a digital humidity sensor that requires external power.",
+        "equations": []
+      }
+    }
   }
 ];
