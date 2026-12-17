@@ -345,7 +345,7 @@ export default function QuestionPage() {
                       {topic}
                     </span>
                   ))}
-                  {question.marks && (
+                  {question.marks && !question.attempt?.startsWith("Excerpt") && (
                     <span className="general-tag">{question.marks} marks</span>
                   )}
                   {question.attempt && (

@@ -752,7 +752,7 @@ function QuestionBank() {
                               )}
                               {question.marks && (
                                 <span className="general-tag">
-                                  {question.marks} marks
+                                  {question.attempt?.startsWith("Excerpt") ? "Original · " : ""}{question.marks} marks
                                 </span>
                               )}
                             </div>
