@@ -1,6 +1,8 @@
 import type { WorkedSolution } from "./questions";
 
-type PhysicsQuestion = {
+import { additionalPhysics } from "./physics-papers";
+
+export type PhysicsQuestion = {
   id: string;
   paper: string;
   ref: string;
@@ -12,7 +14,7 @@ type PhysicsQuestion = {
   solution: WorkedSolution;
 };
 
-export const physics: PhysicsQuestion[] = [
+const existing: PhysicsQuestion[] = [
   {
     "id": "ep-ese-2025-q1-i",
     "paper": "ESE 2025",
@@ -1007,4 +1009,18 @@ export const physics: PhysicsQuestion[] = [
       }
     }
   }
+];
+
+function referenceSolution(id: string) {
+  const question = existing.find(row => row.id === id);
+  if (!question) throw new Error("Missing physics reference " + id);
+  return question.solution;
+}
+
+export const physics = [
+  ...existing,
+  ...additionalPhysics(
+    referenceSolution("ep-ese-2025-q2-i"),
+    referenceSolution("ep-ese-2025-q2-ii"),
+  ),
 ];

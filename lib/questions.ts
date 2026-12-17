@@ -22,18 +22,24 @@ export type Question = {
 };
 
 export function getSourceGroup(sourceTag: string | null): string | null {
-  if (!sourceTag) return null;
-  if (sourceTag.startsWith("ESE 2025 ·")) return "ESE 2025";
-  if (sourceTag.startsWith("KT 2025 ·")) return "KT 2025";
-  if (sourceTag.startsWith("ESE 2024 ·")) return "ESE 2024";
-  return null;
+  return sourceTag?.split(" · ")[0] || null;
 }
 
+const paperOrder = [
+  "ESE 2025",
+  "KT May 2026",
+  "26 Nov 2025 (216U06C102)",
+  "7 May 2025 (216U06C102)",
+  "KT 2025",
+  "ESE 2024",
+  "Dec 2024 (50 marks)",
+  "Dec 2024 (100 marks)",
+  "Feb 2023 (100 marks)",
+];
+
 export function getSourceGroupOrder(group: string): number {
-  if (group === "ESE 2025") return 20;
-  if (group === "KT 2025") return 21;
-  if (group === "ESE 2024") return 22;
-  return 99;
+  const index = paperOrder.indexOf(group);
+  return index === -1 ? 99 : index;
 }
 
 export function compareQuestionOrder(

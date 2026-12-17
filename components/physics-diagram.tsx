@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import { Maximize2, X } from "lucide-react";
 
 const ink = "var(--ink)";
@@ -41,6 +41,30 @@ function wave(x: number, y: number, length: number) {
 type Figure = { title: string; description: string; height: number; draw: () => ReactNode };
 
 const diagrams = {
+  coating: {
+    title: "Reflections from a quarter-wave coating",
+    description: "Light enters from air. Ray 1 reflects at the coating surface. Ray 2 crosses the coating, reflects at the glass and returns through the coating. The rays are separated slightly for clarity.",
+    height: 245,
+    draw: () => <>
+      <rect x="14" y="105" width="452" height="74" fill={soft}/>
+      <rect x="14" y="179" width="452" height="60" fill={lilac}/>
+      {line("M14 105H466 M14 179H466",ink)}
+      {label(28,83,"Air","currentColor","start")}
+      {label(28,147,"Coating",teal,"start")}
+      {label(28,214,"Glass",purple,"start")}
+      {label(147,22,"Incident",teal)}
+      {label(248,22,"Ray 1",purple)}
+      {label(361,22,"Ray 2",purple)}
+      {arrow(147,33,197,105)}
+      {arrow(197,105,247,33,purple)}
+      {arrow(197,105,229,179)}
+      {arrow(229,179,261,105,purple)}
+      {arrow(261,105,311,33,purple)}
+      {line("M311 32H330",muted,"3 3")}
+      {line("M390 105V179 M382 110L390 105L398 110 M382 174L390 179L398 174",muted)}
+      {label(408,147,"t")}
+    </>,
+  },
   rings: {
     title: "Newton’s rings in reflected light",
     description: "Light from the left reflects down at the 45° plate. Light reflected by the air film passes up through the plate to the microscope. The rings share a dark centre.",
@@ -380,14 +404,15 @@ export type DiagramId = keyof typeof diagrams;
 export function PhysicsDiagram({ id }: { id: DiagramId }) {
   const { title, description, height, draw } = diagrams[id];
   const dialog = useRef<HTMLDialogElement>(null);
-  const graphic = <svg role="img" aria-label={description} viewBox={'0 0 480 '+height}
+  const captionId = useId();
+  const graphic = (preview: boolean) => <svg role="img" aria-hidden={preview} aria-label={description} viewBox={'0 0 480 '+height}
     strokeLinejoin="round" strokeLinecap="round">{draw()}</svg>;
 
   return <figure className="physics-figure">
-    <figcaption>{title}</figcaption>
-    <button className="diagram-open" type="button" aria-label={'Enlarge '+title}
+    <figcaption id={captionId}>{title}</figcaption>
+    <button className="diagram-open" type="button" aria-describedby={captionId} aria-haspopup="dialog"
       onClick={() => dialog.current?.showModal()}>
-      {graphic}
+      {graphic(true)}
       <span><Maximize2 size={15} aria-hidden="true" /> Enlarge</span>
     </button>
     <dialog ref={dialog} aria-label={title} className="diagram-zoom">
@@ -396,7 +421,7 @@ export function PhysicsDiagram({ id }: { id: DiagramId }) {
           <X size={18} aria-hidden="true" /> Close
         </button>
       </header>
-      <div tabIndex={0} role="region" aria-label="Enlarged diagram">{graphic}</div>
+      <div tabIndex={0} role="region" aria-label="Enlarged diagram">{graphic(false)}</div>
       <p>{description}</p>
     </dialog>
   </figure>;
