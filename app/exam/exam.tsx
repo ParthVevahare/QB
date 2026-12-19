@@ -6,7 +6,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  Atom,
+  Zap,
   Check,
   Pause,
   Play,
@@ -18,7 +18,7 @@ import type { ExamPaper } from "@/lib/exam-papers";
 const Comparison = lazy(() => import("./comparison"));
 
 const duration = 120 * 60_000;
-const key = "qb:ese-2025:attempt:v1";
+const key = "qb:bee:attempt:v1";
 type Attempt = {
   minutes?: number;
   path: string;
@@ -250,7 +250,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
           <div className="exam-setup">
             {attempt ? (
               <>
-                <h2>{paper.name} · ESE 2025</h2>
+                <h2>{paper.name} · Practice exam</h2>
                 <div
                   className="result-tabs"
                   role="tablist"
@@ -306,8 +306,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
                 >
                   <p role="status">
                     Your paper is locked. You answered {answered} of{" "}
-                    {paper.groups.flatMap((group) => group.parts).length} parts,
-                    including optional choices.
+                    {paper.groups.flatMap((group) => group.parts).length} parts.
                   </p>
                   <p>
                     Choosing another paper or closing this tab clears these
@@ -348,14 +347,14 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
               </>
             ) : (
               <>
-                <h2>Choose your ESE 2025 paper</h2>
-                <p>50 marks · 5 questions with internal choices</p>
+                <h2>BEE practice exam</h2>
+                <p>50 marks · 5 questions with two parts each</p>
                 <fieldset className="paper-options">
                   <legend className="visually-hidden">Exam paper</legend>
                   {papers.map((item) => {
                     return (
                       <label key={item.path}>
-                        <Atom aria-hidden="true" size={23} />
+                        <Zap aria-hidden="true" size={23} />
                         {item.name}
                         <input
                           type="radio"
@@ -415,7 +414,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
         <article className="exam-sheet">
           <header>
             <h1>{paper.name}</h1>
-            <p>End-Semester Examination · 2025</p>
+            <p>Practice paper</p>
             <div>
               <span>
                 Time allowed{" "}
@@ -433,7 +432,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
             </div>
           </header>
           <p>
-            Attempt all five questions. Follow the choices in each question and
+            Attempt all five questions and
             show your working.
           </p>
           {warning}

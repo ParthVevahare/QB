@@ -27,7 +27,7 @@ export function readFilters(params: Pick<URLSearchParams, "get">): Filters {
     query: params.get("q") ?? "",
     topicFilter: params.get("topic") || ALL_TOPICS,
     sourceFilter: params.get("source") || ALL_SOURCES,
-    outcomeFilter: params.get("outcome") || ALL_OUTCOMES,
+    outcomeFilter: ["Numerical", "Theory"].includes(params.get("outcome") ?? "") ? params.get("outcome")! : ALL_OUTCOMES,
     statusFilter:
       status === "solved" || status === "unsolved" || status === "attempted"
         ? status
@@ -77,7 +77,7 @@ export function filterQuestions(questions: Question[], filters: Filters) {
       (statusFilter === ALL_STATUS || q.status === statusFilter) &&
       (sourceFilter === ALL_SOURCES ||
         getSourceGroup(q.source_tag) === sourceFilter) &&
-      (outcomeFilter === ALL_OUTCOMES || String(q.marks) === outcomeFilter)
+      (outcomeFilter === ALL_OUTCOMES || q.kind === outcomeFilter)
     );
   });
   return sortOrder === "sheet" ? matches.sort(compareQuestionOrder) : matches;

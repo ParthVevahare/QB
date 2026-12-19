@@ -48,7 +48,7 @@ import {
 } from "@/lib/questions";
 import {
   ArrowUpRight,
-  Atom,
+  Zap,
   CheckCircle2,
   Layers,
   LogIn,
@@ -59,7 +59,7 @@ import {
 } from "lucide-react";
 
 const subjectIcons: Record<string, typeof Layers> = {
-  "/physics": Atom,
+  "/bee": Zap,
 };
 
 type NoticeTone = "info" | "error";
@@ -105,9 +105,6 @@ function QuestionBank() {
   const path = usePathname();
   const subject = subjects.find((item) => item.path === path) ?? subjects[0];
   const rows = subject.rows;
-  const marks = [...new Set(rows.map((row) => row.marks))].sort(
-    (a, b) => a - b,
-  );
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup" | "reset">(
@@ -628,31 +625,28 @@ function QuestionBank() {
             </div>
             <div id="more" className="more" hidden={!expanded}>
               <label className="select-wrap">
-                Paper
+                Unit
                 <select
                   aria-label="Filter by source"
                   value={sourceFilter}
                   onChange={(e) => setSourceFilter(e.target.value)}
                 >
-                  <option value="all">All papers</option>
+                  <option value="all">All units</option>
                   {sourceGroups.map((g) => (
                     <option key={g}>{g}</option>
                   ))}
                 </select>
               </label>
               <label className="select-wrap">
-                Marks
+                Type
                 <select
-                  aria-label="Filter by marks"
+                  aria-label="Filter by type"
                   value={outcomeFilter}
                   onChange={(e) => setOutcomeFilter(e.target.value)}
                 >
-                  <option value="all">All marks</option>
-                  {marks.map((m) => (
-                    <option key={m} value={m}>
-                      {m} marks
-                    </option>
-                  ))}
+                  <option value="all">All types</option>
+                  <option value="Numerical">Numerical</option>
+                  <option value="Theory">Theory</option>
                 </select>
               </label>
               <label className="select-wrap sort-select-wrap">
@@ -750,11 +744,7 @@ function QuestionBank() {
                                   {question.source_tag}
                                 </span>
                               )}
-                              {question.marks && (
-                                <span className="general-tag">
-                                  {question.attempt?.startsWith("Excerpt") ? "Original · " : ""}{question.marks} marks
-                                </span>
-                              )}
+                              <span className="general-tag">{question.kind}</span>
                             </div>
                           )}
                           <b className="title-clamp">{question.title}</b>

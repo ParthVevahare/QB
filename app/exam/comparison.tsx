@@ -14,7 +14,7 @@ export default function Comparison({ paper, answers }: Props) {
   const part = parts[index];
   const answer = answers[part.ref];
   const solution = subjects.find(subject => subject.path === paper.path)?.rows
-    .find(row => row.paper === "ESE 2025" && row.ref === part.ref)?.solution;
+    .find(row => row.id === part.id)?.solution;
 
   return <>
     <div className="review-controls">

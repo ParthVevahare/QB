@@ -1,13 +1,13 @@
 import { normalizeTopics, type Question, type Status } from "./questions";
 
-import { physics } from "./physics";
+import { bee } from "./bee";
 
-type Pyq = (typeof physics)[number] & {
+type Pyq = (typeof bee)[number] & {
   attempt?: string;
 };
 
 export const subjects: { path: string; name: string; rows: Pyq[] }[] = [
-  { path: "/physics", name: "Engineering Physics", rows: physics },
+  { path: "/bee", name: "BEE", rows: bee },
 ];
 
 export function subjectForQuestion(id: string) {
@@ -33,7 +33,7 @@ export function subjectQuestions(rows: Pyq[], user = "guest"): Question[] {
       question_number: row.number,
       source_tag: row.paper + " · " + row.ref,
       status: saved === "solved" || saved === "attempted" ? saved : "unsolved",
-      marks: row.marks,
+      kind: row.kind,
       attempt: row.attempt,
       solution: row.solution,
     };

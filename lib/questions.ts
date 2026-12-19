@@ -16,7 +16,7 @@ export type Question = {
   topics: string[];
   status: Status;
   bookmarked: boolean;
-  marks: number;
+  kind: string;
   attempt?: string;
   solution: WorkedSolution;
 };
@@ -25,17 +25,7 @@ export function getSourceGroup(sourceTag: string | null): string | null {
   return sourceTag?.split(" · ")[0] || null;
 }
 
-const paperOrder = [
-  "ESE 2025",
-  "KT May 2026",
-  "26 Nov 2025 (216U06C102)",
-  "7 May 2025 (216U06C102)",
-  "KT 2025",
-  "ESE 2024",
-  "Dec 2024 (50 marks)",
-  "Dec 2024 (100 marks)",
-  "Feb 2023 (100 marks)",
-];
+const paperOrder = ["DC circuits", "Single-phase AC", "Three-phase AC", "Electrical machines"];
 
 export function getSourceGroupOrder(group: string): number {
   const index = paperOrder.indexOf(group);

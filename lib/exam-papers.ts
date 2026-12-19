@@ -1,27 +1,25 @@
 import { subjects } from "@/lib/papers";
 
-const rules = {
-  "/physics": [
-    "Attempt any two parts.",
-    "Attempt either part.",
-    "Attempt either part.",
-    "Answer this question.",
-    "Answer all five parts.",
-  ],
-};
+const pairs = [
+  ["bee-04", "bee-07"],
+  ["bee-09", "bee-14"],
+  ["bee-20", "bee-32"],
+  ["bee-39", "bee-47"],
+  ["bee-53", "bee-59"],
+];
 
-// Build the exam payload on the server. Only prompts and marks cross into the exam client.
+// Marks apply only to this practice paper. Send prompts without solutions.
 export const examPapers = subjects.map(({ path, name, rows }) => ({
-  path,
-  name,
-  groups: rules[path as keyof typeof rules].map((instruction, index) => {
-    const ref = "Q" + (index + 1);
-    return {
-      ref, instruction,
-      parts: rows.filter(row => row.paper === "ESE 2025" && row.ref.startsWith(ref))
-        .map(({ ref: label, title, marks }) => ({ label: label.slice(ref.length), title, marks })),
-    };
-  }),
+  path, name,
+  groups: pairs.map((ids, index) => ({
+    ref: "Q" + (index + 1),
+    instruction: "Answer both parts.",
+    parts: ids.map((id, i) => {
+      const row = rows.find(item => item.id === id);
+      if (!row) throw new Error("Unknown practice question " + id);
+      return { id, label: i === 0 ? "(a)" : "(b)", title: row.title, marks: 5 };
+    }),
+  })),
 }));
 
 export type ExamPaper = typeof examPapers[number];

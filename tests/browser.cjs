@@ -46,28 +46,14 @@ const assert = require("node:assert/strict");
   try {
     await go("/");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 65);
+    assert.equal(await p.locator(".question-row").count(), 60);
     await click(".refine");
     const source = el('select[aria-label="Filter by source"]');
-    await source.selectOption("ESE 2024");
-    await p.waitForFunction(() => document.querySelectorAll(".question-row").length === 7);
-    assert.equal(await p.locator(".question-row").filter({ hasText: "ESE 2024" }).count(), 7);
-    const filtered = await p.locator(".problem-link").evaluateAll(links =>
-      links.map(link => new URL(link.href).pathname.split("/").pop()),
-    );
-    assert.deepEqual(filtered, [
-      "ep-ese-2024-q1-i", "ep-ese-2024-q1-ii", "ep-ese-2024-q1-iii",
-      "ep-ese-2024-q2-i", "ep-ese-2024-q3-i", "ep-ese-2024-q3-ii",
-      "ep-ese-2024-q4-ii",
-    ]);
     for (const [paper, expected] of Object.entries({
-      "KT May 2026": 9,
-      "26 Nov 2025 (216U06C102)": 4,
-      "7 May 2025 (216U06C102)": 6,
-      "Dec 2024 (50 marks)": 6,
-      "Dec 2024 (100 marks)": 10,
-      "Feb 2023 (100 marks)": 10,
-      "ESE 2025": 13,
+      "DC circuits": 16,
+      "Single-phase AC": 22,
+      "Three-phase AC": 11,
+      "Electrical machines": 11,
     })) {
       await source.selectOption(paper);
       await p.waitForFunction(([name, count]) => {
@@ -90,20 +76,20 @@ const assert = require("node:assert/strict");
     assert.equal(await el(".sky").getAttribute("data-play"), "false");
     await p.keyboard.press("/");
     assert(await el("input").evaluate((e) => e === document.activeElement));
-    await el("input").fill("2025 Newton");
+    await el("input").fill("dependent source");
     await wait(".question-row");
     console.log("search", await el(".matches").innerText());
     await click(".question-row .bookmark");
     await click(".saved-toggle");
     assert.equal(await p.locator(".question-row").count(), 1);
     await click(".refine");
-    await el('select[aria-label="Filter by marks"]').selectOption("5");
+    await el('select[aria-label="Filter by type"]').selectOption("Theory");
     await click(".problem-link");
     await wait(".detail-card");
     await click(".detail-actions .bookmark");
     await el(".progress-picker select").selectOption("solved");
     await click(".answer-card button");
-    await wait(".katex");
+    await wait(".math-final");
     await shot("Solution");
     await audit("solution");
     await click(".back-link");
@@ -135,9 +121,9 @@ const assert = require("node:assert/strict");
     await wait(".set-heading");
     await click(".back-link");
     await wait(".question-row");
-    await click('[data-subject="/physics"]');
+    await click('[data-subject="/bee"]');
     await p.waitForFunction(
-      () => document.querySelectorAll(".question-row").length === 65,
+      () => document.querySelectorAll(".question-row").length === 60,
     );
     await click(".theme-toggle");
     await size(390);
@@ -156,10 +142,10 @@ const assert = require("node:assert/strict");
     await click(".problem-link");
     await click(".answer-card button");
     await wait(".math-final");
-    await shot("Physics");
+    await shot("BEE");
     await size(320);
     console.log("practice, theme, widths, reduced motion ok");
-    await go("/exam?subject=physics");
+    await go("/exam?subject=bee");
     await wait(".duration");
     await el(".duration select").selectOption("30");
     await click(".exam-setup .primary-btn");
@@ -184,7 +170,7 @@ const assert = require("node:assert/strict");
     await click(".exam-setup .primary-btn");
     await wait("textarea");
     await p.evaluate(() => {
-      let k = "qb:ese-2025:attempt:v1",
+      let k = "qb:bee:attempt:v1",
         o = JSON.parse(sessionStorage[k]);
       o.clock.until = Date.now() - 20;
       sessionStorage[k] = JSON.stringify(o);
@@ -200,7 +186,7 @@ const assert = require("node:assert/strict");
     await wait("[role=alert]");
     const ids = new Set();
     await go("/maths");
-    assert.equal(new URL(p.url()).pathname, "/physics");
+    assert.equal(new URL(p.url()).pathname, "/bee");
     {
       await wait(".problem-link");
       const links = await p
@@ -214,23 +200,15 @@ const assert = require("node:assert/strict");
         await click(".answer-card button");
         await wait(".math-final");
         assert.equal(await p.locator(".katex-error").count(), 0, link);
-        if (new URL(link, url).pathname.endsWith("/ep-dec24-116-q5-i")) {
-          await el(".diagram-open").scrollIntoViewIfNeeded();
-          await shot("Coating");
-          await click(".diagram-open");
-          await wait(".diagram-zoom[open]");
-          await p.keyboard.press("Escape");
-          await p.locator(".diagram-zoom").waitFor({ state: "hidden" });
-        }
         assert(
           await p.evaluate(() => document.documentElement.scrollWidth === 320),
           link,
         );
       }
     }
-    assert.equal(ids.size, 65);
-    console.log("All 65 worked solutions rendered at 320px");
-    await go("/physics?progress=unsolved");
+    assert.equal(ids.size, 60);
+    console.log("All 60 worked solutions rendered at 320px");
+    await go("/bee?progress=unsolved");
     await wait(".problem-link");
     await click(".problem-link");
     await el(".progress-picker select").selectOption("solved");
@@ -244,7 +222,7 @@ const assert = require("node:assert/strict");
     await wait(".detail-card");
     await click(".back-link");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 63);
+    assert.equal(await p.locator(".question-row").count(), 58);
     console.log("filtered navigation and history passed");
     assert.deepEqual(errors, []);
     console.log("PASS");
