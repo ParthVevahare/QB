@@ -6,7 +6,7 @@ export type SolutionStep = {
   equations: string[];
   diagram?: import("@/components/physics-diagram").DiagramId;
 };
-export type WorkedSolution = { steps: SolutionStep[]; final: SolutionStep };
+export type WorkedSolution = { steps: SolutionStep[]; final?: SolutionStep; pages?: string[]; note?: string };
 
 export type Question = {
   id: string;
@@ -17,6 +17,7 @@ export type Question = {
   status: Status;
   bookmarked: boolean;
   kind: string;
+  pages?: string[];
   attempt?: string;
   solution: WorkedSolution;
 };

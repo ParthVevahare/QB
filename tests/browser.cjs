@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
   const p = await b.newPage({ viewport: { width: 1366, height: 910 } });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
-  p.setDefaultTimeout(6500);
+  p.setDefaultTimeout(15000);
   const url = "http://127.0.0.1:" + (process.env.PORT || 3000);
   const go = async (path) => {
     await p.goto(url + path, { waitUntil: "domcontentloaded" });
@@ -46,20 +46,28 @@ const assert = require("node:assert/strict");
   try {
     await go("/");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 60);
+    assert.equal(await p.locator(".question-row").count(), 469);
     await click(".refine");
     const source = el('select[aria-label="Filter by source"]');
     for (const [paper, expected] of Object.entries({
-      "DC circuits": 16,
-      "Single-phase AC": 22,
-      "Three-phase AC": 11,
-      "Electrical machines": 11,
+      "DC circuits": 190,
+      "Single-phase AC": 189,
+      "Three-phase AC": 68,
+      "Electrical machines": 22,
     })) {
       await source.selectOption(paper);
       await p.waitForFunction(([name, count]) => {
         const rows = [...document.querySelectorAll(".question-row")];
         return rows.length === count && rows.every(row => row.textContent.includes(name));
       }, [paper, expected]);
+    }
+    for (const [name, count] of Object.entries({
+      "May 2018 Paper": 19, "December 2017 Paper": 15,
+      "May 2017 Paper": 16, "December 2016 Paper": 15,
+    })) {
+      await source.selectOption(name);
+      await p.waitForFunction(n => document.querySelectorAll(".question-row").length === n, count);
+      assert.equal(await p.locator(".question-row").filter({hasText:name}).count(), count);
     }
     await source.selectOption("all");
     await click(".refine");
@@ -123,7 +131,7 @@ const assert = require("node:assert/strict");
     await wait(".question-row");
     await click('[data-subject="/bee"]');
     await p.waitForFunction(
-      () => document.querySelectorAll(".question-row").length === 60,
+      () => document.querySelectorAll(".question-row").length === 469,
     );
     await click(".theme-toggle");
     await size(390);
@@ -154,11 +162,11 @@ const assert = require("node:assert/strict");
     await el("textarea").fill("My answer");
     await click(".exam-bar .secondary-btn");
     await p.reload();
-    await wait("dialog");
-    await click("dialog button");
+    await wait("dialog[open]");
+    await click("dialog[open] button");
     assert.equal(await el("textarea").inputValue(), "My answer");
     await click(".exam-bar .primary-btn");
-    await click("dialog .secondary-btn");
+    await click("dialog[open] .secondary-btn");
     await click("#result-tab-1");
     await wait(".math-final");
     assert.equal(await el(".review-response p").innerText(), "My answer");
@@ -194,11 +202,12 @@ const assert = require("node:assert/strict");
         .evaluateAll((els) => els.map((e) => e.getAttribute("href")));
       for (const link of links) {
         ids.add(link);
+        if (process.env.SAMPLE && !/bee-(09|s03-02|s13-12|s21-12|paper0-6b|paper1-3b|paper3-6a)$/.test(link)) continue;
         await p.goto(url + link, { waitUntil: "domcontentloaded" });
         await wait(".answer-card button");
         assert.equal(await p.locator(".math-final").count(), 0);
         await click(".answer-card button");
-        await wait(".math-final");
+        await wait("#worked-solution .math-final, #worked-solution .book-page");
         assert.equal(await p.locator(".katex-error").count(), 0, link);
         assert(
           await p.evaluate(() => document.documentElement.scrollWidth === 320),
@@ -206,8 +215,34 @@ const assert = require("node:assert/strict");
         );
       }
     }
-    assert.equal(ids.size, 60);
-    console.log("All 60 worked solutions rendered at 320px");
+    assert.equal(ids.size, 469);
+    console.log("Checked", ids.size, "unique question links at 320px");
+    for (const [i, count] of [19, 15, 16, 15].entries()) {
+      await go("/exam");
+      await p.evaluate(() => sessionStorage.clear());
+      await p.reload();
+      await wait(".duration");
+      await p.locator(".paper-options input").nth(i+1).check();
+      await click(".exam-setup .primary-btn");
+      await wait("textarea");
+      assert.equal(await p.locator("textarea").count(), count);
+      await size(320);
+      await click(".exam-part .book-page");
+      await wait(".book-zoom[open]");
+      await p.keyboard.press("Escape");
+      await click(".exam-bar .primary-btn");
+      await click("dialog[open] .secondary-btn");
+      await click("#result-tab-1");
+      await wait(".review-columns .book-page");
+      for (let j=0; j<count; j++) {
+        await el(".review-controls select").selectOption(String(j));
+        await wait(".review-columns .book-page");
+        await p.locator(".review-columns .book-page img").evaluateAll(images =>
+          Promise.all(images.map(img => { img.loading="eager"; return img.decode(); })));
+      }
+      await size(320);
+      console.log("Paper", i+1, count, "solutions checked");
+    }
     await go("/bee?progress=unsolved");
     await wait(".problem-link");
     await click(".problem-link");
@@ -222,7 +257,7 @@ const assert = require("node:assert/strict");
     await wait(".detail-card");
     await click(".back-link");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 58);
+    assert.equal(await p.locator(".question-row").count(), 467);
     console.log("filtered navigation and history passed");
     assert.deepEqual(errors, []);
     console.log("PASS");

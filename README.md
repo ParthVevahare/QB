@@ -1,6 +1,8 @@
 # QB — Question Bank
 
-QB opens BEE with 60 questions covering DC, single-phase AC, three-phase AC and electrical machines. Worked examples are adapted from Ravish R. Singh, Basic Electrical Engineering, third edition. Theory cards cite sections or identify supplemental material. The timed paper uses practice marks.
+QB opens BEE with 469 entries across four units. The bank contains 384 worked examples from chapters 1–5 of Ravish R. Singh, Basic Electrical Engineering (3rd edition), 20 concept questions and 65 parts from the Mumbai University appendix. The four papers retain the printed numbering. Only the theory portion of December 2017 Q3(b) is included. The paper selector and timed mode label these as syllabus selections. Marks are assigned only to the separate practice paper.
+
+The scans preserve the printed workings, including any original errata. Where a correction is identified, read the study note or typed solution alongside the scan. The two superposition examples printed as Example 16 have separate identifiers and page references.
 
 ## Local setup
 
@@ -8,7 +10,7 @@ QB opens BEE with 60 questions covering DC, single-phase AC, three-phase AC and 
 2. For optional sign-in, copy `.env.example` to `.env.local` and add your Supabase URL and publishable key.
 3. Run `npm run dev` and open http://localhost:3000.
 
-The questions are bundled in `lib/bee.ts`. Progress and bookmarks are stored separately for guests and each account in the current browser. No SQL import is required.
+The questions are bundled in `lib/bee.ts` and `lib/book.json` with images in `public/bee-source`. Progress and bookmarks are stored separately for guests and each account in the current browser. No SQL import is required.
 
 ## Supabase settings
 For optional accounts, enable Email under Authentication > Providers. Add your deployed URL to Authentication > URL Configuration > Redirect URLs. Visitors can browse without an account; signing in switches to separate local progress.

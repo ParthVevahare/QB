@@ -9,6 +9,7 @@ import {
   filterQuestions,
   filterSuffix,
 } from "@/lib/question-filters";
+import { paperNames } from "@/lib/bee";
 import { Sky, SaveButton, Progress } from "@/components/study";
 import { useRouter } from "next/navigation";
 import {
@@ -625,13 +626,16 @@ function QuestionBank() {
             </div>
             <div id="more" className="more" hidden={!expanded}>
               <label className="select-wrap">
-                Unit
+                Unit or paper
                 <select
                   aria-label="Filter by source"
                   value={sourceFilter}
                   onChange={(e) => setSourceFilter(e.target.value)}
                 >
-                  <option value="all">All units</option>
+                  <option value="all">All units and papers</option>
+                  <optgroup label="Exam papers · syllabus selections">
+                    {paperNames.map(name => <option key={name}>{name}</option>)}
+                  </optgroup>
                   {sourceGroups.map((g) => (
                     <option key={g}>{g}</option>
                   ))}

@@ -1,3 +1,4 @@
+import { BookPages } from "./book-pages";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import { PhysicsDiagram } from "./physics-diagram";
@@ -25,15 +26,17 @@ function Explanation({ step }: { step: SolutionStep }) {
 export function SolutionSteps({ solution }: { solution: WorkedSolution }) {
   return (
     <>
-      <ol className="math-steps">
+      {solution.note && <p className="book-note"><strong>Study note </strong>{solution.note}</p>}
+      {!!solution.steps.length && <ol className="math-steps">
         {solution.steps.map((step, i) => (
           <li key={i}><Explanation step={step} /></li>
         ))}
-      </ol>
-      <section className="math-final">
+      </ol>}
+      {solution.final && <section className="math-final">
         <h3>Final answer</h3>
         <Explanation step={solution.final} />
-      </section>
+      </section>}
+      <BookPages pages={solution.pages} label="Worked solution from Ravish R. Singh" />
     </>
   );
 }

@@ -1,3 +1,9 @@
+import book from "./book.json";
+import type { WorkedSolution } from "./questions";
+
+export const paperNames = ["May 2018 Paper", "December 2017 Paper", "May 2017 Paper", "December 2016 Paper"];
+const units = ["DC circuits", "Single-phase AC", "Three-phase AC", "Electrical machines"];
+
 // Adapted practice questions. Printed page numbers refer to Basic Electrical Engineering, 3rd ed.
 // Stable IDs are used for bookmarks, progress and mock exam references.
 const entries = [
@@ -607,10 +613,29 @@ function step(text: string) {
   return { text, equations: [] as string[] };
 }
 
-export const bee = entries.map(([id, paper, topic, attempt, title, first, second, result], index) => ({
-  id, paper, topic, attempt, title,
-  number: index + 1,
-  ref: "Q" + (index + 1),
-  kind: attempt.includes(" Ex ") ? "Numerical" : "Theory",
-  solution: { steps: [step(first), step(second)], final: step(result) },
-}));
+const media = new Map(book.map(item => [item.id, item]));
+
+const original = entries.map(([id, paper, topic, attempt, title, first, second, result], index) => {
+  const source = media.get(id);
+  const solution: WorkedSolution = {
+    steps: [step(first), step(second)], final: step(result), pages: source?.answer,
+  };
+  return {
+    id, paper, topic, attempt, title, solution,
+    number: index + 1, ref: "Q" + (index + 1),
+    kind: source?.kind ?? "Theory", pages: source?.question,
+  };
+});
+
+const additions = book.filter(item => item.id.startsWith("bee-s") || item.id.startsWith("bee-paper"))
+  .map(({ id, title, topic, ref, kind, page, question, answer, note }, index) => {
+    const solution: WorkedSolution = { steps: [], pages: answer, note };
+    return {
+      id, title, topic, ref, kind, solution, pages: question,
+      paper: units[Number(topic[0]) - 1],
+      number: original.length + index + 1,
+      attempt: "Ravish R. Singh · 3rd ed. · p. " + page,
+    };
+  });
+
+export const bee = [...original, ...additions];

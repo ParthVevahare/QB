@@ -1,5 +1,6 @@
 "use client";
 
+import { BookPages } from "@/components/book-pages";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
@@ -234,7 +235,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
     return (
       <main className={attempt ? "exam-lobby exam-result" : "exam-lobby"}>
         <header>
-          <Link className="back-link" href={paper.path}>
+          <Link className="back-link" href="/bee">
             <ArrowLeft size={16} /> Question bank
           </Link>
           <ThemeToggle />
@@ -250,7 +251,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
           <div className="exam-setup">
             {attempt ? (
               <>
-                <h2>{paper.name} · Practice exam</h2>
+                <h2>{paper.name} · Review</h2>
                 <div
                   className="result-tabs"
                   role="tablist"
@@ -347,8 +348,10 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
               </>
             ) : (
               <>
-                <h2>BEE practice exam</h2>
-                <p>50 marks · 5 questions with two parts each</p>
+                <h2>Choose a BEE paper</h2>
+                <p>{paper.selection
+                  ? "Syllabus selection · " + paper.groups.flatMap(group => group.parts).length + " parts in original question order. Out-of-syllabus parts are omitted."
+                  : "50 marks · 5 questions with two parts each"}</p>
                 <fieldset className="paper-options">
                   <legend className="visually-hidden">Exam paper</legend>
                   {papers.map((item) => {
@@ -414,7 +417,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
         <article className="exam-sheet">
           <header>
             <h1>{paper.name}</h1>
-            <p>Practice paper</p>
+            <p>{paper.selection ? "Syllabus selection · Original numbering" : "Practice paper"}</p>
             <div>
               <span>
                 Time allowed{" "}
@@ -427,20 +430,19 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
                 </b>
               </span>
               <span>
-                Maximum marks <b>50</b>
+                {paper.selection ? "BEE" : <>Maximum marks <b>50</b></>}
               </span>
             </div>
           </header>
           <p>
-            Attempt all five questions and
-            show your working.
+            {paper.selection ? "Answer the listed parts. Numbering gaps indicate omitted material." : "Attempt all five questions and show your working."}
           </p>
           {warning}
           {paper.groups.map((group) => (
             <section key={group.ref}>
               <h2>
                 {group.ref} <span>{group.instruction}</span>
-                <b>10 marks</b>
+                {!paper.selection && <b>10 marks</b>}
               </h2>
               {group.parts.map((part) => {
                 const ref = group.ref + part.label;
@@ -449,8 +451,9 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
                     <label htmlFor={ref}>
                       <b>{part.label}</b>
                       <span>{part.title}</span>
-                      <strong>{part.marks}</strong>
+                      {part.marks && <strong>{part.marks}</strong>}
                     </label>
+                    <BookPages pages={part.pages} label={part.title} />
                     <textarea
                       id={ref}
                       aria-label={"Answer " + ref}

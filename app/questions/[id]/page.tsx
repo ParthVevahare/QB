@@ -1,5 +1,6 @@
 "use client";
 
+import { BookPages } from "@/components/book-pages";
 import { lazy, Suspense } from "react";
 import { Progress, SaveButton } from "@/components/study";
 const SolutionSteps = lazy(() =>
@@ -358,6 +359,7 @@ export default function QuestionPage() {
                   ))}
                 </div>
 
+                <BookPages key={question.id} pages={question.pages} label={question.title} />
                 <div className="detail-actions">
                   <Progress item={question} change={updateStatus} />
                   <SaveButton

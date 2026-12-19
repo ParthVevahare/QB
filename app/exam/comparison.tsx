@@ -1,3 +1,4 @@
+import { BookPages } from "@/components/book-pages";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SolutionSteps } from "@/components/solution-steps";
@@ -13,7 +14,7 @@ export default function Comparison({ paper, answers }: Props) {
   const [index, setIndex] = useState(() => Math.max(0, parts.findIndex(part => answers[part.ref]?.trim())));
   const part = parts[index];
   const answer = answers[part.ref];
-  const solution = subjects.find(subject => subject.path === paper.path)?.rows
+  const solution = subjects[0].rows
     .find(row => row.id === part.id)?.solution;
 
   return <>
@@ -29,8 +30,9 @@ export default function Comparison({ paper, answers }: Props) {
         onClick={() => setIndex(index + 1)}><ChevronRight size={18} /></button>
     </div>
     <div className="review-question" aria-live="polite">
-      <strong>{part.ref} · {part.marks} marks</strong>
+      <strong>{part.ref}{part.marks && " · " + part.marks + " marks"}</strong>
       <p>{part.title}</p>
+      <BookPages key={part.id} pages={part.pages} label={part.title} />
     </div>
     <div className="review-columns" key={part.ref}>
       <section className="review-response">

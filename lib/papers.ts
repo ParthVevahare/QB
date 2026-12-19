@@ -29,6 +29,7 @@ export function subjectQuestions(rows: Pyq[], user = "guest"): Question[] {
       id: row.id,
       bookmarked,
       title: row.title,
+      pages: row.pages,
       topics: normalizeTopics([row.topic]),
       question_number: row.number,
       source_tag: row.paper + " · " + row.ref,

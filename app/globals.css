@@ -791,3 +791,17 @@ body:has(.diagram-zoom[open]) { overflow: hidden; }
   .physics-figure { margin-left: -1.5em; }
   .physics-figure figcaption { font-size: 15px; }
 }
+
+.book-pages { margin: 14px 0; display: grid; gap: 12px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.book-page { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: white; overflow: hidden; cursor: zoom-in; }
+.book-page img { width: 100%; height: auto; display: block; }
+.book-page span { display: flex; gap: 6px; justify-content: center; align-items: center; color: #19534b; background: #eef5f4; padding: 6px; font-size: 13px; font-weight: 700; }
+.book-zoom { width: min(96vw, 1250px); max-width: 96vw; max-height: 94dvh; padding: 0; border: none; border-radius: 12px; background: var(--surface); color: var(--ink); }
+.book-zoom::backdrop { background: rgba(5,14,24,.78); }
+.book-zoom header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; font-size: 14px; }
+.book-zoom header span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.book-zoom > div { max-height: 79dvh; overflow: auto; overscroll-behavior: contain; background: white; }
+.book-zoom img { display: block; width: max(100%, 900px); max-width: none; height: auto; }
+body:has(.book-zoom[open]) { overflow: hidden; }
+.book-note { margin-block: 14px; border-left: 3px solid var(--accent); padding: 8px 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.paper-options label input, .paper-options label svg { flex: none; }

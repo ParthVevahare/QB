@@ -76,9 +76,11 @@ export function filterQuestions(questions: Question[], filters: Filters) {
       (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
       (statusFilter === ALL_STATUS || q.status === statusFilter) &&
       (sourceFilter === ALL_SOURCES ||
-        getSourceGroup(q.source_tag) === sourceFilter) &&
+        getSourceGroup(q.source_tag) === sourceFilter ||
+        q.source_tag?.includes(" · " + sourceFilter + " · ")) &&
       (outcomeFilter === ALL_OUTCOMES || q.kind === outcomeFilter)
     );
   });
+  if (sourceFilter.endsWith(" Paper")) return matches;
   return sortOrder === "sheet" ? matches.sort(compareQuestionOrder) : matches;
 }
