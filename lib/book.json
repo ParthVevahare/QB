@@ -3492,7 +3492,7 @@
     "id": "bee-s17-11",
     "ref": "4.19 Ex 11",
     "topic": "2.3 Series RL",
-    "title": "Coil on a 250 V supply",
+    "title": "Coil power when changing from 250 V at 50 Hz to 200 V at 25 Hz",
     "kind": "Numerical",
     "page": "4.19 Ex 11",
     "question": [
@@ -3960,7 +3960,7 @@
     "id": "bee-s19-09",
     "ref": "4.55 Ex 9",
     "topic": "2.3 Series RLC",
-    "title": "Coil on a 250 V supply",
+    "title": "Find series capacitance from a 300 V coil drop on a 250 V supply",
     "kind": "Numerical",
     "page": "4.55 Ex 9",
     "question": [

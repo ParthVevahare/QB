@@ -1,6 +1,6 @@
 # QB — Question Bank
 
-QB opens BEE with 469 entries across four units. The bank contains 384 worked examples from chapters 1–5 of Ravish R. Singh, Basic Electrical Engineering (3rd edition), 20 concept questions and 65 parts from the Mumbai University appendix. The four papers retain the printed numbering. Only the theory portion of December 2017 Q3(b) is included. The paper selector and timed mode label these as syllabus selections. Marks are assigned only to the separate practice paper.
+QB opens BEE with 460 distinct questions across four units. The bank combines 384 worked examples from chapters 1–5 of Ravish R. Singh, Basic Electrical Engineering (3rd edition), 20 concept questions and 65 parts from the Mumbai University appendix. Repeated questions share progress and bookmarks. The four papers retain the printed numbering. Only the theory portion of December 2017 Q3(b) is included. The paper selector and timed mode label these as syllabus selections. Marks are assigned only to the separate practice paper.
 
 The scans preserve the printed workings, including any original errata. Where a correction is identified, read the study note or typed solution alongside the scan. The two superposition examples printed as Example 16 have separate identifiers and page references.
 

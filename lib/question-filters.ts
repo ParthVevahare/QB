@@ -81,6 +81,6 @@ export function filterQuestions(questions: Question[], filters: Filters) {
       (outcomeFilter === ALL_OUTCOMES || q.kind === outcomeFilter)
     );
   });
-  if (sourceFilter.endsWith(" Paper")) return matches;
+  if (sourceFilter.endsWith(" Paper")) return matches.sort((a, b) => (a.question_number ?? 0) - (b.question_number ?? 0));
   return sortOrder === "sheet" ? matches.sort(compareQuestionOrder) : matches;
 }

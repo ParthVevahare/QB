@@ -26,6 +26,7 @@ function Explanation({ step }: { step: SolutionStep }) {
 export function SolutionSteps({ solution }: { solution: WorkedSolution }) {
   return (
     <>
+      {solution.alternative && <h3>Superposition</h3>}
       {solution.note && <p className="book-note"><strong>Study note </strong>{solution.note}</p>}
       {!!solution.steps.length && <ol className="math-steps">
         {solution.steps.map((step, i) => (
@@ -37,6 +38,10 @@ export function SolutionSteps({ solution }: { solution: WorkedSolution }) {
         <Explanation step={solution.final} />
       </section>}
       <BookPages pages={solution.pages} label="Worked solution from Ravish R. Singh" />
+      {solution.alternative && <>
+        <h3>Thévenin’s theorem</h3>
+        <SolutionSteps solution={solution.alternative} />
+      </>}
     </>
   );
 }

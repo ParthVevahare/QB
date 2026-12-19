@@ -10,6 +10,7 @@ const SolutionSteps = lazy(() =>
 );
 import { ThemeToggle } from "@/components/appearance";
 import {
+  bankId,
   subjectForQuestion,
   subjectQuestions,
   savePaperStatus,
@@ -34,11 +35,11 @@ import {
 import { ArrowLeft, ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 export default function QuestionPage() {
-  const { id } = useParams<{ id: string }>();
+  const id = bankId(useParams<{ id: string }>().id);
   const params = useSearchParams();
   const filters = readFilters(params);
   const back = filterSuffix(filters);
-  const ids = [...new Set(params.get("set")?.split(",").slice(0, 5) ?? [])];
+  const ids = [...new Set(params.get("set")?.split(",").map(bankId).slice(0, 5) ?? [])];
   const practice = ids.includes(id);
   const suffix = practice
     ? back + (back ? "&" : "?") + "set=" + encodeURIComponent(ids.join(","))
@@ -82,7 +83,7 @@ export default function QuestionPage() {
     setSaved(false);
     setShowAnswer(false);
     const items = subject
-      ? subjectQuestions(subject.rows, session?.user.id)
+      ? subjectQuestions(subject.rows, session?.user.id, filters.sourceFilter)
       : [];
     const current = items.find((item) => item.id === id);
     setQuestionList(items);
@@ -91,7 +92,7 @@ export default function QuestionPage() {
     if (!current)
       setError("Question not found. Return to the bank and choose a question.");
     setLoading(false);
-  }, [id, session?.user.id, subject, ready]);
+  }, [id, session?.user.id, subject, ready, filters.sourceFilter]);
 
   async function updateStatus(next: Status) {
     if (!question) return;

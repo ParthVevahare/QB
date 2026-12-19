@@ -220,7 +220,7 @@ function QuestionBank() {
   useEffect(() => {
     if (!authReady) return;
     const refresh = () =>
-      setQuestions(subjectQuestions(rows, session?.user.id));
+      setQuestions(subjectQuestions(rows, session?.user.id, sourceFilter));
     refresh();
     setLoading(false);
     window.addEventListener("storage", refresh);
@@ -229,17 +229,23 @@ function QuestionBank() {
       window.removeEventListener("storage", refresh);
       window.removeEventListener("pageshow", refresh);
     };
-  }, [authReady, rows, session?.user.id]);
+  }, [authReady, rows, session?.user.id, sourceFilter]);
 
-  // Topic list with counts, most common first
+  const sourceQuestions = useMemo(() => questions.filter(q =>
+    sourceFilter === ALL_SOURCES ||
+    getSourceGroup(q.source_tag) === sourceFilter ||
+    q.source_tag?.includes(" · " + sourceFilter + " · ")
+  ), [questions, sourceFilter]);
+
+  // Topic choices and completion counts belong to the selected unit or paper.
   const topics = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const q of questions)
+    for (const q of sourceQuestions)
       for (const t of q.topics) counts.set(t, (counts.get(t) ?? 0) + 1);
     return [...counts.entries()].sort(
-      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+      (a, b) => a[0].localeCompare(b[0]),
     );
-  }, [questions]);
+  }, [sourceQuestions]);
 
   const sourceGroups = useMemo(
     () =>
@@ -319,6 +325,22 @@ function QuestionBank() {
     setAuthError("");
     setShowAuth(true);
   }
+
+  function chooseSource(next: string) {
+    setSourceFilter(next);
+    setTopicFilter(ALL_TOPICS);
+    // Keep useful refinements, but never land on an empty unit because of a stale filter.
+    if (next !== ALL_SOURCES && !filterQuestions(questions, {
+      ...filters, sourceFilter: next, topicFilter: ALL_TOPICS,
+    }).length) {
+      setOnlySaved(false);
+      setQuery("");
+      setStatusFilter(ALL_STATUS);
+      setOutcomeFilter(ALL_OUTCOMES);
+    }
+  }
+
+  const paperIndex = paperNames.indexOf(sourceFilter);
 
   function clearFilters() {
     setOnlySaved(false);
@@ -464,7 +486,7 @@ function QuestionBank() {
           <div className="top-actions">
             <Link
               className="exam-link"
-              href={`/exam?subject=${subject.path.slice(1)}`}
+              href={paperIndex >= 0 ? `/exam?subject=paper-${paperIndex}` : `/exam?subject=${subject.path.slice(1)}`}
             >
               <Timer size={18} aria-hidden /> Exam mode
             </Link>
@@ -595,7 +617,7 @@ function QuestionBank() {
                     <option key={topic} value={topic}>
                       {topic} ·{" "}
                       {
-                        questions.filter(
+                        sourceQuestions.filter(
                           (item) =>
                             item.status === "solved" &&
                             item.topics.includes(topic),
@@ -630,15 +652,17 @@ function QuestionBank() {
                 <select
                   aria-label="Filter by source"
                   value={sourceFilter}
-                  onChange={(e) => setSourceFilter(e.target.value)}
+                  onChange={(e) => chooseSource(e.target.value)}
                 >
                   <option value="all">All units and papers</option>
-                  <optgroup label="Exam papers · syllabus selections">
-                    {paperNames.map(name => <option key={name}>{name}</option>)}
+                  <optgroup label="Syllabus units">
+                    {sourceGroups.map((name, i) => (
+                      <option key={name} value={name}>Unit {i + 1} · {name}</option>
+                    ))}
                   </optgroup>
-                  {sourceGroups.map((g) => (
-                    <option key={g}>{g}</option>
-                  ))}
+                  <optgroup label="Exam papers">
+                    {paperNames.map(name => <option key={name} value={name}>{name}</option>)}
+                  </optgroup>
                 </select>
               </label>
               <label className="select-wrap">
