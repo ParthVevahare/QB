@@ -146,7 +146,7 @@ export function ChemistryFigure({ id }: { id: FigureId }) {
   const device = id as Device;
   return <figure className="chem-device">
     <Drawing id={device}/>
-    <button type="button" onClick={()=>dialog.current?.showModal()} aria-label={"Enlarge " + captions[device]}>
+    <button type="button" onClick={()=>dialog.current?.showModal()} aria-label={"Enlarge diagram · " + captions[device]}>
       <Maximize2 size={16} aria-hidden/> Enlarge diagram
     </button>
     <figcaption>{captions[device]}</figcaption>
