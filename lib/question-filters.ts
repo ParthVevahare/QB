@@ -81,6 +81,8 @@ export function filterQuestions(questions: Question[], filters: Filters) {
       (outcomeFilter === ALL_OUTCOMES || q.kind === outcomeFilter)
     );
   });
-  if (sourceFilter.endsWith(" Paper")) return matches.sort((a, b) => (a.question_number ?? 0) - (b.question_number ?? 0));
-  return sortOrder === "sheet" ? matches.sort(compareQuestionOrder) : matches;
+  if (sourceFilter.includes("SVU20")) return matches.sort((a, b) => (a.question_number ?? 0) - (b.question_number ?? 0));
+  if (sortOrder === "sheet") return matches.sort(compareQuestionOrder);
+  const order = ["kt26", "old26", "ese25", "old25"];
+  return matches.sort((a,b) => order.indexOf(a.id.split("-")[1]) - order.indexOf(b.id.split("-")[1]));
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { BookPages } from "@/components/book-pages";
 import { lazy, Suspense } from "react";
 import { Progress, SaveButton } from "@/components/study";
 const SolutionSteps = lazy(() =>
@@ -10,7 +9,6 @@ const SolutionSteps = lazy(() =>
 );
 import { ThemeToggle } from "@/components/appearance";
 import {
-  bankId,
   subjectForQuestion,
   subjectQuestions,
   savePaperStatus,
@@ -35,11 +33,11 @@ import {
 import { ArrowLeft, ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 export default function QuestionPage() {
-  const id = bankId(useParams<{ id: string }>().id);
+  const id = useParams<{ id: string }>().id;
   const params = useSearchParams();
   const filters = readFilters(params);
   const back = filterSuffix(filters);
-  const ids = [...new Set(params.get("set")?.split(",").map(bankId).slice(0, 5) ?? [])];
+  const ids = [...new Set(params.get("set")?.split(",").slice(0, 5) ?? [])];
   const practice = ids.includes(id);
   const suffix = practice
     ? back + (back ? "&" : "?") + "set=" + encodeURIComponent(ids.join(","))
@@ -83,7 +81,7 @@ export default function QuestionPage() {
     setSaved(false);
     setShowAnswer(false);
     const items = subject
-      ? subjectQuestions(subject.rows, session?.user.id, filters.sourceFilter)
+      ? subjectQuestions(subject.rows, session?.user.id)
       : [];
     const current = items.find((item) => item.id === id);
     setQuestionList(items);
@@ -360,7 +358,6 @@ export default function QuestionPage() {
                   ))}
                 </div>
 
-                <BookPages key={question.id} pages={question.pages} label={question.title} />
                 <div className="detail-actions">
                   <Progress item={question} change={updateStatus} />
                   <SaveButton

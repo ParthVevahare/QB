@@ -9,7 +9,7 @@ import {
   filterQuestions,
   filterSuffix,
 } from "@/lib/question-filters";
-import { paperNames } from "@/lib/bee";
+import { paperNames } from "@/lib/chemistry";
 import { Sky, SaveButton, Progress } from "@/components/study";
 import { useRouter } from "next/navigation";
 import {
@@ -49,7 +49,7 @@ import {
 } from "@/lib/questions";
 import {
   ArrowUpRight,
-  Zap,
+  FlaskConical,
   CheckCircle2,
   Layers,
   LogIn,
@@ -60,7 +60,7 @@ import {
 } from "lucide-react";
 
 const subjectIcons: Record<string, typeof Layers> = {
-  "/bee": Zap,
+  "/chemistry": FlaskConical,
 };
 
 type NoticeTone = "info" | "error";
@@ -220,7 +220,7 @@ function QuestionBank() {
   useEffect(() => {
     if (!authReady) return;
     const refresh = () =>
-      setQuestions(subjectQuestions(rows, session?.user.id, sourceFilter));
+      setQuestions(subjectQuestions(rows, session?.user.id));
     refresh();
     setLoading(false);
     window.addEventListener("storage", refresh);
@@ -229,7 +229,7 @@ function QuestionBank() {
       window.removeEventListener("storage", refresh);
       window.removeEventListener("pageshow", refresh);
     };
-  }, [authReady, rows, session?.user.id, sourceFilter]);
+  }, [authReady, rows, session?.user.id]);
 
   const sourceQuestions = useMemo(() => questions.filter(q =>
     sourceFilter === ALL_SOURCES ||
@@ -687,8 +687,8 @@ function QuestionBank() {
                     setSortOrder(e.target.value as "recent" | "sheet")
                   }
                 >
-                  <option value="sheet">Source order</option>
-                  <option value="recent">Bank order</option>
+                  <option value="sheet">Module order</option>
+                  <option value="recent">Newest papers first</option>
                 </select>
               </label>
               <label className="select-wrap">

@@ -1,4 +1,3 @@
-import { BookPages } from "@/components/book-pages";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SolutionSteps } from "@/components/solution-steps";
@@ -32,7 +31,6 @@ export default function Comparison({ paper, answers }: Props) {
     <div className="review-question" aria-live="polite">
       <strong>{part.ref}{part.marks && " · " + part.marks + " marks"}</strong>
       <p>{part.title}</p>
-      <BookPages key={part.id} pages={part.pages} label={part.title} />
     </div>
     <div className="review-columns" key={part.ref}>
       <section className="review-response">

@@ -1,13 +1,12 @@
 "use client";
 
-import { BookPages } from "@/components/book-pages";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  Zap,
+  FlaskConical,
   Check,
   Pause,
   Play,
@@ -19,7 +18,7 @@ import type { ExamPaper } from "@/lib/exam-papers";
 const Comparison = lazy(() => import("./comparison"));
 
 const duration = 120 * 60_000;
-const key = "qb:bee:attempt:v1";
+const key = "qb:chemistry:attempt:v1";
 type Attempt = {
   minutes?: number;
   path: string;
@@ -235,7 +234,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
     return (
       <main className={attempt ? "exam-lobby exam-result" : "exam-lobby"}>
         <header>
-          <Link className="back-link" href="/bee">
+          <Link className="back-link" href="/chemistry">
             <ArrowLeft size={16} /> Question bank
           </Link>
           <ThemeToggle />
@@ -348,16 +347,16 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
               </>
             ) : (
               <>
-                <h2>Choose a BEE paper</h2>
+                <h2>Choose a Chemistry paper</h2>
                 <p>{paper.selection
                   ? "Syllabus selection · " + paper.groups.flatMap(group => group.parts).length + " parts in original question order. Out-of-syllabus parts are omitted."
-                  : "50 marks · 5 questions with two parts each"}</p>
+                  : "50 marks · 5 questions with internal choices"}</p>
                 <fieldset className="paper-options">
                   <legend className="visually-hidden">Exam paper</legend>
                   {papers.map((item) => {
                     return (
                       <label key={item.path}>
-                        <Zap aria-hidden="true" size={23} />
+                        <FlaskConical aria-hidden="true" size={23} />
                         {item.name}
                         <input
                           type="radio"
@@ -381,7 +380,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
                   </select>
                 </label>
                 <p>
-                  Type your answers under each part. Pause to hide the paper and
+                  Type your answers under the parts you choose. Pause to hide the paper and
                   stop the clock. Answers lock when you finish or time runs out.
                 </p>
                 <p>
@@ -417,7 +416,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
         <article className="exam-sheet">
           <header>
             <h1>{paper.name}</h1>
-            <p>{paper.selection ? "Syllabus selection · Original numbering" : "Practice paper"}</p>
+            <p>{paper.selection ? "Syllabus selection · Original numbering" : "SVU2025 · 316U06C103"}</p>
             <div>
               <span>
                 Time allowed{" "}
@@ -430,12 +429,12 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
                 </b>
               </span>
               <span>
-                {paper.selection ? "BEE" : <>Maximum marks <b>50</b></>}
+                {paper.selection ? "SVU2023" : <>Maximum marks <b>50</b></>}
               </span>
             </div>
           </header>
           <p>
-            {paper.selection ? "Answer the listed parts. Numbering gaps indicate omitted material." : "Attempt all five questions and show your working."}
+            {paper.selection ? "Answer the listed parts. Numbering gaps indicate omitted material." : "Follow the choices under each question. Show your working and label diagrams."}
           </p>
           {warning}
           {paper.groups.map((group) => (
@@ -453,7 +452,6 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
                       <span>{part.title}</span>
                       {part.marks && <strong>{part.marks}</strong>}
                     </label>
-                    <BookPages pages={part.pages} label={part.title} />
                     <textarea
                       id={ref}
                       aria-label={"Answer " + ref}

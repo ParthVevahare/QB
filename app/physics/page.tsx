@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function PhysicsPage() {
-  redirect("/bee");
+export default function PreviousSubject() {
+  redirect("/chemistry");
 }

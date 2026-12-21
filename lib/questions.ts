@@ -4,9 +4,9 @@ export type SolutionStep = {
   heading?: string;
   text: string;
   equations: string[];
-  diagram?: import("@/components/physics-diagram").DiagramId;
+  figure?: import("@/components/chemistry-figure").FigureId;
 };
-export type WorkedSolution = { alternative?: WorkedSolution; steps: SolutionStep[]; final?: SolutionStep; pages?: string[]; note?: string };
+export type WorkedSolution = { steps: SolutionStep[]; final?: SolutionStep; note?: string };
 
 export type Question = {
   id: string;
@@ -17,7 +17,6 @@ export type Question = {
   status: Status;
   bookmarked: boolean;
   kind: string;
-  pages?: string[];
   attempt?: string;
   solution: WorkedSolution;
 };
@@ -26,7 +25,7 @@ export function getSourceGroup(sourceTag: string | null): string | null {
   return sourceTag?.split(" · ")[0] || null;
 }
 
-const paperOrder = ["DC circuits", "Single-phase AC", "Three-phase AC", "Electrical machines"];
+const paperOrder = ["Water treatment", "Green chemistry", "Organic reactions", "Corrosion"];
 
 export function getSourceGroupOrder(group: string): number {
   const index = paperOrder.indexOf(group);

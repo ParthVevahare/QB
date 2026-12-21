@@ -1,47 +1,30 @@
-import { paperNames } from "./bee";
-import { subjects } from "@/lib/papers";
+import { chemistry, paperNames } from "./chemistry";
 
-const pairs = [
-  ["bee-04", "bee-07"],
-  ["bee-09", "bee-14"],
-  ["bee-20", "bee-32"],
-  ["bee-39", "bee-47"],
-  ["bee-53", "bee-59"],
-];
-
-// Marks apply only to this practice paper. Send prompts without solutions.
-type Part = { id: string; label: string; title: string; marks?: number; pages?: string[] };
 export type ExamPaper = {
   path: string;
   name: string;
   selection: boolean;
-  groups: { ref: string; instruction: string; parts: Part[] }[];
-};
-const { rows } = subjects[0];
-const practice: ExamPaper = {
-  path: "/bee", name: "BEE practice paper", selection: false,
-  groups: pairs.map((ids, index) => ({
-    ref: "Q" + (index + 1),
-    instruction: "Answer both parts.",
-    parts: ids.map((id, i) => {
-      const row = rows.find(item => item.id === id);
-      if (!row) throw new Error("Unknown practice question " + id);
-      return { id, label: i === 0 ? "(a)" : "(b)", title: row.title, marks: 5, pages: row.pages };
-    }),
-  })),
+  groups: { ref: string; instruction: string; parts: {
+    id: string; label: string; title: string; marks?: number;
+  }[] }[];
 };
 
-export const examPapers: ExamPaper[] = [practice, ...paperNames.map((name, index) => {
-  const groups: ExamPaper["groups"] = [];
-  for (const { id, ref, title, pages } of rows) {
-    if (!ref.startsWith(name + " · ")) continue;
-    const [number, label] = ref.slice(name.length + 3).split(" ");
-    let group = groups.find(item => item.ref === number);
-    if (!group) {
-      group = { ref: number, instruction: "", parts: [] };
-      groups.push(group);
-    }
-    group.parts.push({ id, label, title, pages });
-  }
-  return { name, path: "/paper-" + index, selection: true, groups };
-})];
+const instructions: Record<string, string>[] = [
+  { Q1: "Attempt any two.", Q2: "Choose (i) or (ii). Answer both parts of your choice.",
+    Q3: "Choose (i) or (ii). Explain both mechanisms and their uses.",
+    Q4: "Answer (a), (b) and either version of (c).", Q5: "Attempt any five." },
+  { Q1: "Attempt any two.", Q2: "Choose (i) or both parts of (ii).",
+    Q3: "Choose (i) or (ii). Answer both parts of your choice.",
+    Q4: "Explain both methods.", Q5: "Answer all three parts." },
+  { Q1: "Selected part on oxygen demand.", Q2: "Water treatment and hardness only." },
+  { Q4: "Hardness calculation only." },
+];
+
+export const examPapers: ExamPaper[] = paperNames.map((name, i) => ({
+  name, path: "/paper-" + i, selection: i >= 2,
+  groups: Object.entries(instructions[i]).map(([ref, instruction]) => ({
+    ref, instruction,
+    parts: chemistry.filter(row => row.paper === name && row.ref === ref)
+      .map(({ id, label, title, marks }) => ({ id, label, title, marks })),
+  })),
+}));

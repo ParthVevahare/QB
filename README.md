@@ -1,8 +1,10 @@
-# QB — Question Bank
+# QB — Engineering Chemistry
 
-QB opens BEE with 460 distinct questions across four units. The bank combines 384 worked examples from chapters 1–5 of Ravish R. Singh, Basic Electrical Engineering (3rd edition), 20 concept questions and 65 parts from the Mumbai University appendix. Repeated questions share progress and bookmarks. The four papers retain the printed numbering. Only the theory portion of December 2017 Q3(b) is included. The paper selector and timed mode label these as syllabus selections. Marks are assigned only to the separate practice paper.
+FY BTech, R-2025 (316U06C103). The bank has 41 individually searchable parts. The May–June 2026 KT and July–November 2025 SVU2025 papers include all choices. The January–April 2026 and July–November 2025 SVU2023 papers contain only the matching water questions.
 
-The scans preserve the printed workings, including any original errata. Where a correction is identified, read the study note or typed solution alongside the scan. The two superposition examples printed as Example 16 have separate identifiers and page references.
+The questions are paraphrased for study. Solutions are independently worked and are not an official marking scheme. Labels split some multi-part prompts for practice. Marks are shown for a group when the scan gives no separate allocation. The July–November 2025 older paper's ambiguous sulfate entry has two readings.
+
+Edit questions and solutions in `lib/chemistry.ts`, exam instructions in `lib/exam-papers.ts` and schematics in `components/chemistry-figure.tsx`. Progress is stored locally per account and question. No SQL import is required.
 
 ## Local setup
 
@@ -10,7 +12,6 @@ The scans preserve the printed workings, including any original errata. Where a 
 2. For optional sign-in, copy `.env.example` to `.env.local` and add your Supabase URL and publishable key.
 3. Run `npm run dev` and open http://localhost:3000.
 
-The questions are bundled in `lib/bee.ts` and `lib/book.json` with images in `public/bee-source`. Progress and bookmarks are stored separately for guests and each account in the current browser. No SQL import is required.
 
 ## Supabase settings
 For optional accounts, enable Email under Authentication > Providers. Add your deployed URL to Authentication > URL Configuration > Redirect URLs. Visitors can browse without an account; signing in switches to separate local progress.
