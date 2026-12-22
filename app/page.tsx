@@ -1027,7 +1027,7 @@ function QuestionBank() {
 
 const feedbackUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeHWM4Stj2-9yZHFaoLvrlQ_gyJG49MBzFckClachgjmW1Ebw/viewform?usp=publish-editor";
 const feedbackKey = "qb:feedback:v1";
-const reminderGap = 30 * 60 * 1000;
+const reminderGap = 5 * 60 * 1000;
 
 function Feedback({ ready }: { ready: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
