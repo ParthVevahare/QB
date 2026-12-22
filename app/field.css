@@ -393,6 +393,7 @@ progress::-webkit-progress-value {
   width: 44px;
   height: 44px;
 }
+.detail-actions [role="status"] { font-size: 13px; color: var(--accent); }
 .detail-statement {
   font: 530 clamp(18px, 1.65vw, 22px)/1.65 var(--sans);
 }
@@ -411,9 +412,9 @@ progress::-webkit-progress-value {
 .question-index {
   border-radius: 12px;
 }
+.detail-main article.detail-card { padding: 14px clamp(14px, 2vw, 24px) 20px; }
 .detail-actions {
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
+  margin-left: auto;
   gap: 8px;
 }
 .answer-heading-row h2,
@@ -807,3 +808,39 @@ body:has(.topic-picker[open]) { overflow: hidden; }
   .topic-trigger small { display: none; }
   .topic-head { padding-inline: 12px; }
 }
+
+/* A single chevron for the bank, question status and exam controls. */
+select { appearance: none; }
+:is(.more, .progress-picker, .duration, .review-controls) select {
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23192f29' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-size: 16px;
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+:root[data-theme="dark"] :is(.more, .progress-picker, .duration, .review-controls) select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4f5ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.account-menu { position: relative; }
+.account-menu summary {
+  display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer;
+  border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+  font-size: 16px; font-weight: 800; list-style: none;
+}
+.account-menu summary::-webkit-details-marker { display: none; }
+.account-menu summary:hover, .account-menu[open] summary { box-shadow: inset 0 0 0 1px var(--accent); }
+.account-menu > div {
+  position: absolute; z-index: 6; top: calc(100% + 8px); right: 0;
+  width: min(260px, 72vw); background: var(--surface); padding: 6px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 12px;
+}
+.account-menu p {
+  margin: 0 0 4px; padding: 10px; overflow-wrap: anywhere;
+  color: var(--muted); border-bottom: 1px solid var(--line);
+}
+.account-menu button {
+  display: flex; align-items: center; gap: 8px; padding: 0 10px; width: 100%;
+  min-height: 44px; background: transparent; color: var(--ink); font-weight: 700;
+  border: 0; border-radius: 8px;
+}
+.account-menu button:hover { background: var(--surface-subtle); }

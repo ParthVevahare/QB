@@ -30,7 +30,14 @@ import {
   type Question,
   type Status,
 } from "@/lib/questions";
-import { ArrowLeft, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ArrowLeft, Check, Circle, CircleDashed, ChevronLeft, ChevronRight, Search } from "lucide-react";
+
+const statusIcons = { solved: Check, attempted: CircleDashed, unsolved: Circle };
+
+function sidebarSource(source: string | null, unit: string) {
+  const prefix = unit + " · ";
+  return source?.startsWith(prefix) ? source.slice(prefix.length) : source;
+}
 
 export default function QuestionPage() {
   const id = useParams<{ id: string }>().id;
@@ -250,30 +257,34 @@ export default function QuestionPage() {
                   Loading questions…
                 </p>
               ) : visibleQuestions.length ? (
-                visibleQuestions.map((item) => (
-                  <Link
-                    key={item.id}
-                    ref={item.id === id ? activeQuestionRef : undefined}
-                    className={`question-index-item${item.id === id ? " active" : ""}`}
-                    href={`/questions/${item.id}${suffix}`}
-                    aria-current={item.id === id ? "page" : undefined}
-                  >
-                    <span className="question-index-source">
-                      {item.source_tag}
-                    </span>
-                    <span className="question-index-title">
-                      {getShortTitle(item.title)}
-                    </span>
-                    {ready && (
-                      <span
-                        className={`question-index-status ${item.status}`}
-                        title={STATUS_LABEL[item.status]}
-                        role="img"
-                        aria-label={STATUS_LABEL[item.status]}
-                      />
-                    )}
-                  </Link>
-                ))
+                visibleQuestions.map((item) => {
+                  const SidebarStatus = statusIcons[item.status];
+                  return (
+                    <Link
+                      key={item.id}
+                      ref={item.id === id ? activeQuestionRef : undefined}
+                      className={`question-index-item${item.id === id ? " active" : ""}`}
+                      href={`/questions/${item.id}${suffix}`}
+                      aria-current={item.id === id ? "page" : undefined}
+                    >
+                      <span className="question-index-source">
+                        {sidebarSource(item.source_tag, filters.sourceFilter)}
+                      </span>
+                      <span className="question-index-title">
+                        {getShortTitle(item.title)}
+                      </span>
+                      {ready && (
+                        <SidebarStatus
+                          className={`question-index-status ${item.status}`}
+                          size={16}
+                          strokeWidth={item.status === "solved" ? 3 : 2}
+                          role="img"
+                          aria-label={STATUS_LABEL[item.status]}
+                        />
+                      )}
+                    </Link>
+                  );
+                })
               ) : (
                 <p className="question-index-empty">
                   {questionList.length
@@ -348,6 +359,14 @@ export default function QuestionPage() {
                   {question.attempt && (
                     <span className="general-tag">{question.attempt}</span>
                   )}
+                  <div className="detail-actions">
+                    <Progress item={question} change={updateStatus} />
+                    <SaveButton
+                      item={question}
+                      toggle={() => bookmark(question)}
+                    />
+                    {saved && <span role="status">Progress saved</span>}
+                  </div>
                 </div>
 
                 <div className="detail-statement">
@@ -356,15 +375,6 @@ export default function QuestionPage() {
                       {line || "\u00a0"}
                     </span>
                   ))}
-                </div>
-
-                <div className="detail-actions">
-                  <Progress item={question} change={updateStatus} />
-                  <SaveButton
-                    item={question}
-                    toggle={() => bookmark(question)}
-                  />
-                  {saved && <span role="status">Progress saved</span>}
                 </div>
               </article>
 

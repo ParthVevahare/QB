@@ -56,6 +56,7 @@ import {
   Layers,
   LogIn,
   LogOut,
+  UserRound,
   Search,
   Timer,
   X,
@@ -74,6 +75,41 @@ export default function Home() {
     >
       <QuestionBank />
     </Suspense>
+  );
+}
+
+function AccountMenu({ email, signOut }: { email?: string; signOut: () => void }) {
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    function dismiss(event: Event) {
+      const panel = menu.current;
+      if (panel?.open && event.target instanceof Node && !panel.contains(event.target)) {
+        panel.open = false;
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, []);
+
+  return (
+    <details ref={menu} className="account-menu" onKeyDown={event => {
+      if (event.key === "Escape" && event.currentTarget.open) {
+        event.currentTarget.open = false;
+        event.currentTarget.querySelector("summary")?.focus();
+      }
+    }}>
+      <summary aria-label="Account" title="Account">
+        {email?.charAt(0).toUpperCase() || <UserRound size={18} aria-hidden />}
+      </summary>
+      <div>
+        {email && <p>{email}</p>}
+        <button type="button" onClick={signOut}><LogOut size={16} aria-hidden />Sign out</button>
+      </div>
+    </details>
   );
 }
 
@@ -482,17 +518,9 @@ function QuestionBank() {
             >
               <Timer size={18} aria-hidden /> Exam mode
             </Link>
-            {session && (
-              <span className="live-indicator" title={session.user.email}>
-                {session.user.email}
-              </span>
-            )}
             {isSupabaseConfigured &&
               (session ? (
-                <button className="secondary-btn account-top" onClick={signOut}>
-                  <LogOut size={15} />
-                  Sign out
-                </button>
+                <AccountMenu email={session.user.email} signOut={signOut} />
               ) : (
                 <button
                   className="primary-btn add-top"
@@ -617,7 +645,7 @@ function QuestionBank() {
               </button>
             </div>
             <div id="more" className="more" hidden={!expanded}>
-              <label className="select-wrap">
+              <label className="select-wrap source-select">
                 Unit or paper
                 <select
                   aria-label="Filter by source"
