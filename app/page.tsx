@@ -1114,7 +1114,6 @@ function Feedback({ ready }: { ready: boolean }) {
         }}
       >
         <section>
-          <div className="feedback-landscape" aria-hidden="true" />
           <div className="feedback-body">
             <h2 id="feedback-title" tabIndex={-1}>Please take a moment to share your experience with us.</h2>
             <p id="feedback-time">
@@ -1153,10 +1152,6 @@ function Feedback({ ready }: { ready: boolean }) {
         .feedback-popup::backdrop { background: rgb(5 22 19 / 52%); }
         :global(body:has(.feedback-popup[open])) { overflow: hidden; }
         section { position: relative; }
-        .feedback-landscape {
-          height: clamp(88px, 28vw, 132px);
-          background: var(--mountains) center bottom / cover no-repeat, var(--sky);
-        }
         .feedback-close {
           position: absolute;
           top: 12px;
@@ -1166,15 +1161,16 @@ function Feedback({ ready }: { ready: boolean }) {
           border-radius: 50%;
           color: var(--ink);
           background: var(--surface);
-          box-shadow: 0 2px 8px rgb(5 22 19 / 12%);
+          border: 0;
         }
         .feedback-close:hover { color: var(--accent-strong); background: var(--accent-soft); }
         .feedback-body { padding: clamp(20px, 5vw, 30px); }
         h2 {
           margin: 0;
+          padding-inline-end: 36px;
           font: 850 clamp(22px, 5.5vw, 27px)/1.2 var(--display);
           letter-spacing: -.025em;
-          text-wrap: balance;
+          text-wrap: pretty;
         }
         h2:focus { outline: none; }
         #feedback-time {
@@ -1211,7 +1207,6 @@ function Feedback({ ready }: { ready: boolean }) {
           .feedback-close { top: 8px; right: 8px; }
         }
         @media (max-height: 480px) {
-          .feedback-landscape { height: 60px; }
           .feedback-close { top: 8px; }
           .feedback-body { padding-block: 16px; }
           .feedback-actions { margin-top: 16px; }
