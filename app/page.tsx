@@ -1118,7 +1118,7 @@ function Feedback({ ready }: { ready: boolean }) {
             <h2 id="feedback-title" tabIndex={-1}>Please take a moment to share your experience with us.</h2>
             <p id="feedback-time">
               <Clock3 size={18} aria-hidden />
-              <span>The form takes <strong>less than 15 minutes</strong>.</span>
+              <span>The form takes <strong>less than 30 seconds</strong>.</span>
             </p>
             <button type="button" className="icon-btn feedback-close" aria-label="Close feedback request"
               onClick={() => dialog.current?.close()}>
