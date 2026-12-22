@@ -5,7 +5,6 @@ import "./field.css";
 
 export const metadata: Metadata = {
   title: "QB — Engineering Chemistry",
-  description: "Browse FY BTech Engineering Chemistry papers (316U06C103), review solutions and track your progress."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
