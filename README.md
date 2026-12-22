@@ -1,8 +1,8 @@
 # QB — Engineering Chemistry
 
-FY BTech, R-2025 (316U06C103). The bank has 48 individually searchable parts. KT 2026 and ESE 2025 (SVU2025) include all choices. ESE 2026 and ESE 2025 (SVU2023) contain only the matching water questions. ESE 2024 (116U06C103, pages 9–10 of the Semester II collection) includes seven matching parts on water treatment and green chemistry.
+FY BTech, R-2025 (316U06C103). The bank has 48 individually searchable parts. KT 2026 and ESE 2025 A (SVU2025) include all choices. ESE 2026 and ESE 2025 B (SVU2023) contain only the matching water questions. ESE 2024 (116U06C103, pages 9–10 of the Semester II collection) includes seven matching parts on water treatment and green chemistry.
 
-The questions are paraphrased for study. Solutions are independently worked and are not an official marking scheme. Labels split some multi-part prompts for practice. Marks are shown for a group when the scan gives no separate allocation. The ESE 2025 (SVU2023) paper's ambiguous sulfate entry has two readings.
+The questions are paraphrased for study. Solutions are independently worked and are not an official marking scheme. Labels split some multi-part prompts for practice. Marks are shown for a group when the scan gives no separate allocation. The ESE 2025 B (SVU2023) paper's ambiguous sulfate entry has two readings.
 
 Edit questions and solutions in `lib/chemistry.ts`, exam instructions in `lib/exam-papers.ts` and schematics in `components/chemistry-figure.tsx`. Progress is stored locally per account and question. No SQL import is required.
 

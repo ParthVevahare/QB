@@ -64,8 +64,8 @@ const assert = require("node:assert/strict");
       }, [paper, expected]);
     }
     for (const [name, count] of Object.entries({
-      "KT 2026": 21, "ESE 2025 · SVU2025": 15,
-      "ESE 2026": 4, "ESE 2025 · SVU2023": 1,
+      "KT 2026": 21, "ESE 2025 A": 15,
+      "ESE 2026": 4, "ESE 2025 B": 1,
       "ESE 2024": 7,
     })) {
       await source.selectOption(name);
@@ -119,7 +119,7 @@ const assert = require("node:assert/strict");
     await topic.click();
     assert.equal(await p.locator(".topic-list button").filter({hasText:"Zeolite"}).count(), 0);
     await p.keyboard.press("Escape");
-    await source.selectOption("ESE 2025 · SVU2025");
+    await source.selectOption("ESE 2025 A");
     assert.equal(await el(".exam-link").getAttribute("href"), "/exam?subject=paper-1");
     await source.selectOption("all");
     const uniqueTitles = await p.locator(".title-clamp").allInnerTexts();
