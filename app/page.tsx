@@ -1031,47 +1031,62 @@ const reminderGap = 30 * 60 * 1000;
 
 function Feedback({ ready }: { ready: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const shown = useRef(false);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || shown.current) return;
+    const url = new URL(window.location.href);
+    const preview = url.searchParams.get("feedback") === "preview";
+    const due = Date.now() + (preview ? 0 : 3000);
     let timer: number;
-    let shown = false;
 
-    function schedule() {
-      window.clearTimeout(timer);
-      if (shown || document.hidden || !document.hasFocus() ||
-          document.activeElement?.matches("input, select, textarea, [contenteditable=true]")) return;
+    function tryShow() {
+      const popup = dialog.current;
+      if (!popup || shown.current || popup.open || document.hidden) return;
+      if (document.activeElement?.matches("input, select, textarea, [contenteditable=true]") ||
+          document.querySelector('[role="dialog"], dialog[open]')) return;
 
-      timer = window.setTimeout(() => {
-        const popup = dialog.current;
-        if (!popup || popup.open || document.hidden || !document.hasFocus() ||
-            document.querySelector('[role="dialog"], dialog[open]')) return;
-        try {
-          // Check again at display time in case another tab already asked.
-          const previous = localStorage.getItem(feedbackKey);
-          if (previous && (previous === "done" || Date.now() - Number(previous) < reminderGap)) return;
-          localStorage.setItem(feedbackKey, previous ? "done" : String(Date.now()));
-          popup.showModal();
-          shown = true;
-        } catch {
-          // Without storage we cannot enforce the cap. The footer still works.
-        }
-      }, 15_000);
+      const remaining = due - Date.now();
+      if (remaining > 0) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(tryShow, remaining);
+        return;
+      }
+
+      // Explicit previews never spend one of the two automatic invitations.
+      if (preview) {
+        shown.current = true;
+        popup.showModal();
+        url.searchParams.delete("feedback");
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        return;
+      }
+
+      try {
+        const previous = localStorage.getItem(feedbackKey);
+        if (previous && (previous === "done" || Date.now() - Number(previous) < reminderGap)) return;
+        shown.current = true;
+        popup.showModal();
+        localStorage.setItem(feedbackKey, previous ? "done" : String(Date.now()));
+      } catch {
+        // The footer and preview remain available if browser storage is blocked.
+        shown.current = true;
+      }
     }
 
-    schedule();
-    document.addEventListener("visibilitychange", schedule);
-    window.addEventListener("focus", schedule);
-    window.addEventListener("blur", schedule);
-    document.addEventListener("focusin", schedule);
-    document.addEventListener("focusout", schedule);
+    function afterFieldBlur() {
+      // Wait for the next field to receive focus before deciding whether to ask.
+      window.clearTimeout(timer);
+      timer = window.setTimeout(tryShow, 150);
+    }
+
+    tryShow();
+    document.addEventListener("visibilitychange", tryShow);
+    document.addEventListener("focusout", afterFieldBlur);
     return () => {
       window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", schedule);
-      window.removeEventListener("focus", schedule);
-      window.removeEventListener("blur", schedule);
-      document.removeEventListener("focusin", schedule);
-      document.removeEventListener("focusout", schedule);
+      document.removeEventListener("visibilitychange", tryShow);
+      document.removeEventListener("focusout", afterFieldBlur);
     };
   }, [ready]);
 
