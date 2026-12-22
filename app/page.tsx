@@ -1037,7 +1037,7 @@ function Feedback({ ready }: { ready: boolean }) {
     if (!ready || shown.current) return;
     const url = new URL(window.location.href);
     const preview = url.searchParams.get("feedback") === "preview";
-    const due = Date.now() + (preview ? 0 : 3000);
+    const reminderDue = Date.now() + 3000;
     let timer: number;
 
     function tryShow() {
@@ -1045,13 +1045,6 @@ function Feedback({ ready }: { ready: boolean }) {
       if (!popup || shown.current || popup.open || document.hidden) return;
       if (document.activeElement?.matches("input, select, textarea, [contenteditable=true]") ||
           document.querySelector('[role="dialog"], dialog[open]')) return;
-
-      const remaining = due - Date.now();
-      if (remaining > 0) {
-        window.clearTimeout(timer);
-        timer = window.setTimeout(tryShow, remaining);
-        return;
-      }
 
       // Explicit previews never spend one of the two automatic invitations.
       if (preview) {
@@ -1064,6 +1057,13 @@ function Feedback({ ready }: { ready: boolean }) {
 
       try {
         const previous = localStorage.getItem(feedbackKey);
+        // Only returning visitors get a short delay before their reminder.
+        const remaining = reminderDue - Date.now();
+        if (previous && previous !== "done" && remaining > 0) {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(tryShow, remaining);
+          return;
+        }
         if (previous && (previous === "done" || Date.now() - Number(previous) < reminderGap)) return;
         shown.current = true;
         popup.showModal();
