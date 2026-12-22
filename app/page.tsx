@@ -49,6 +49,7 @@ import {
 } from "@/lib/questions";
 import {
   ArrowUpRight,
+  MessageSquareText,
   FlaskConical,
   CheckCircle2,
   Layers,
@@ -94,7 +95,7 @@ function QuestionBank() {
         !e.metaKey &&
         !e.altKey &&
         !(e.target instanceof HTMLInputElement) &&
-        !document.querySelector('[role="dialog"]')
+        !document.querySelector('[role="dialog"], dialog[open]')
       ) {
         e.preventDefault();
         search.current?.focus();
@@ -857,16 +858,7 @@ function QuestionBank() {
               </span>
             </div>
           </section>
-          {session && (
-            <a
-              className="text-action feedback-link"
-              href="https://docs.google.com/forms/d/e/1FAIpQLSeHWM4Stj2-9yZHFaoLvrlQ_gyJG49MBzFckClachgjmW1Ebw/viewform?usp=publish-editor"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Give feedback <ArrowUpRight size={16} aria-hidden />
-            </a>
-          )}
+          <Feedback ready={!loading && !showAuth} />
         </div>
       </section>
 
@@ -1030,5 +1022,127 @@ function QuestionBank() {
         </div>
       )}
     </main>
+  );
+}
+
+const feedbackUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeHWM4Stj2-9yZHFaoLvrlQ_gyJG49MBzFckClachgjmW1Ebw/viewform?usp=publish-editor";
+const feedbackKey = "qb:feedback:v1";
+const reminderGap = 30 * 60 * 1000;
+
+function Feedback({ ready }: { ready: boolean }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (!ready) return;
+    let timer: number;
+    let shown = false;
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (shown || document.hidden || !document.hasFocus() ||
+          document.activeElement?.matches("input, select, textarea, [contenteditable=true]")) return;
+
+      timer = window.setTimeout(() => {
+        const popup = dialog.current;
+        if (!popup || popup.open || document.hidden || !document.hasFocus() ||
+            document.querySelector('[role="dialog"], dialog[open]')) return;
+        try {
+          // Check again at display time in case another tab already asked.
+          const previous = localStorage.getItem(feedbackKey);
+          if (previous && (previous === "done" || Date.now() - Number(previous) < reminderGap)) return;
+          localStorage.setItem(feedbackKey, previous ? "done" : String(Date.now()));
+          popup.showModal();
+          shown = true;
+        } catch {
+          // Without storage we cannot enforce the cap. The footer still works.
+        }
+      }, 15_000);
+    }
+
+    schedule();
+    document.addEventListener("visibilitychange", schedule);
+    window.addEventListener("focus", schedule);
+    window.addEventListener("blur", schedule);
+    document.addEventListener("focusin", schedule);
+    document.addEventListener("focusout", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", schedule);
+      window.removeEventListener("focus", schedule);
+      window.removeEventListener("blur", schedule);
+      document.removeEventListener("focusin", schedule);
+      document.removeEventListener("focusout", schedule);
+    };
+  }, [ready]);
+
+  function openForm() {
+    try {
+      // Google Forms cannot report completion back to this page.
+      localStorage.setItem(feedbackKey, "done");
+    } catch { /* Keep the link usable when storage is disabled. */ }
+    dialog.current?.close();
+  }
+
+  return (
+    <>
+      <a className="text-action feedback-link" href={feedbackUrl} target="_blank"
+         rel="noopener noreferrer" onClick={openForm}>
+        Give feedback <ArrowUpRight size={16} aria-hidden />
+      </a>
+      <dialog ref={dialog} className="feedback-popup" aria-labelledby="feedback-title"
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}>
+        <section>
+          <div className="feedback-heading">
+            <span><MessageSquareText size={23} aria-hidden /></span>
+            <button type="button" className="icon-btn" aria-label="Close feedback request"
+              onClick={() => dialog.current?.close()}><X size={20} aria-hidden /></button>
+          </div>
+          <h2 id="feedback-title">Please take a moment to share your experience with us.</h2>
+          <div className="feedback-actions">
+            <button type="button" className="secondary-btn" onClick={() => dialog.current?.close()}>
+              Not now
+            </button>
+            <a href={feedbackUrl} className="primary-btn" target="_blank" rel="noopener noreferrer"
+              onClick={openForm}>
+              Give feedback <ArrowUpRight size={18} aria-hidden />
+            </a>
+          </div>
+        </section>
+      </dialog>
+      <style jsx>{`
+        .feedback-popup {
+          padding: 0;
+          width: min(420px, calc(100% - 32px));
+          max-height: calc(100dvh - 32px);
+          background: var(--surface);
+          color: var(--ink);
+          border: 1px solid var(--line);
+          border-radius: 20px;
+          box-shadow: 0 22px 80px rgb(5 27 22 / 24%);
+        }
+        .feedback-popup::backdrop { background: rgb(5 22 19 / 46%); backdrop-filter: blur(4px); }
+        :global(body:has(.feedback-popup[open])) { overflow: hidden; }
+        section { padding: clamp(20px, 5vw, 30px); }
+        .feedback-heading, .feedback-actions { display: flex; align-items: center; justify-content: space-between; }
+        .feedback-heading span {
+          display: grid; place-items: center; width: 46px; height: 46px;
+          border-radius: 14px; color: var(--accent); background: var(--accent-soft);
+        }
+        .feedback-heading button { width: 44px; height: 44px; margin: -10px -10px 0 0; }
+        h2 { margin: 20px 0 26px; font: 850 clamp(21px, 5.5vw, 26px)/1.23 var(--display); letter-spacing: -.025em; text-wrap: pretty; }
+        .feedback-actions { gap: 10px; }
+        .feedback-actions > * { display: inline-flex; justify-content: center; gap: 6px; padding: 0 14px; align-items: center; }
+        .feedback-actions a { flex: 1; }
+        @media (max-width: 350px) {
+          .feedback-actions { flex-direction: column-reverse; align-items: stretch; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .feedback-popup[open] { animation: appear .22s var(--ease); }
+          @keyframes appear { from { opacity: 0; transform: translateY(10px); } }
+        }
+      `}</style>
+    </>
   );
 }
