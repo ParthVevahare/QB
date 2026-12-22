@@ -429,12 +429,12 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
                 </b>
               </span>
               <span>
-                {paper.selection ? "SVU2023" : <>Maximum marks <b>50</b></>}
+                {paper.selection ? paper.scheme : <>Maximum marks <b>50</b></>}
               </span>
             </div>
           </header>
           <p>
-            {paper.selection ? "Answer the listed parts. Numbering gaps indicate omitted material." : "Follow the choices under each question. Show your working and label diagrams."}
+            {paper.selection ? "Follow the instructions for each group. Numbering gaps indicate omitted material." : "Follow the choices under each question. Show your working and label diagrams."}
           </p>
           {warning}
           {paper.groups.map((group) => (

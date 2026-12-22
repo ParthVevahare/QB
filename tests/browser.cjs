@@ -48,12 +48,12 @@ const assert = require("node:assert/strict");
   try {
     await go("/");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 41);
+    assert.equal(await p.locator(".question-row").count(), 48);
     await click(".refine");
     const source = el('select[aria-label="Filter by source"]');
     for (const [paper, expected] of Object.entries({
-      "Water treatment": 14,
-      "Green chemistry": 9,
+      "Water treatment": 19,
+      "Green chemistry": 11,
       "Organic reactions": 9,
       "Corrosion": 9,
     })) {
@@ -64,8 +64,9 @@ const assert = require("node:assert/strict");
       }, [paper, expected]);
     }
     for (const [name, count] of Object.entries({
-      "May–Jun 2026 KT · SVU2025": 21, "Jul–Nov 2025 · SVU2025": 15,
-      "Jan–Apr 2026 · SVU2023": 4, "Jul–Nov 2025 · SVU2023": 1,
+      "KT 2026": 21, "ESE 2025 A": 15,
+      "ESE 2026": 4, "ESE 2025 B": 1,
+      "ESE 2024": 7,
     })) {
       await source.selectOption(name);
       await p.waitForFunction(n => document.querySelectorAll(".question-row").length === n, count);
@@ -91,15 +92,22 @@ const assert = require("node:assert/strict");
     if (await el(".topic-picker").isVisible()) await p.keyboard.press("Escape");
     await wait(".topic-trigger:focus");
     const kind = el('select[aria-label="Filter by type"]');
-    await pickTopic("1.1 EDTA");
-    assert.equal(await p.locator(".question-row").count(), 2);
-    for (const [type, id] of [["Numerical", "chem-ese25-2i"], ["Theory", "chem-kt26-5v"]]) {
+    await source.selectOption("ESE 2024");
+    assert.equal(await el(".exam-link").getAttribute("href"), "/exam?subject=paper-4");
+    for (const [type, count] of [["Numerical", 3], ["Theory", 4], ["all", 7]]) {
       await kind.selectOption(type);
-      assert.equal(await p.locator(".question-row").count(), 1);
-      assert.equal(await p.locator('a.problem-link[href*="' + id + '"]').count(), 1);
+      assert.equal(await p.locator(".question-row").count(), count);
+    }
+    await source.selectOption("all");
+    await pickTopic("1.1 EDTA");
+    assert.equal(await p.locator(".question-row").count(), 3);
+    for (const [type, ids] of [["Numerical", ["chem-ese25-2i", "chem-old24-2bii"]], ["Theory", ["chem-kt26-5v"]]]) {
+      await kind.selectOption(type);
+      assert.equal(await p.locator(".question-row").count(), ids.length);
+      for (const id of ids) assert.equal(await p.locator('a.problem-link[href*="' + id + '"]').count(), 1);
     }
     await kind.selectOption("all");
-    assert.equal(await p.locator(".question-row").count(), 2);
+    assert.equal(await p.locator(".question-row").count(), 3);
     await pickTopic("All topics");
     await source.selectOption("Water treatment");
     await pickTopic("1.2 Zeolite");
@@ -111,11 +119,11 @@ const assert = require("node:assert/strict");
     await topic.click();
     assert.equal(await p.locator(".topic-list button").filter({hasText:"Zeolite"}).count(), 0);
     await p.keyboard.press("Escape");
-    await source.selectOption("Jul–Nov 2025 · SVU2025");
+    await source.selectOption("ESE 2025 A");
     assert.equal(await el(".exam-link").getAttribute("href"), "/exam?subject=paper-1");
     await source.selectOption("all");
     const uniqueTitles = await p.locator(".title-clamp").allInnerTexts();
-    assert.equal(new Set(uniqueTitles).size, 41);
+    assert.equal(new Set(uniqueTitles).size, 48);
     await pickTopic("1.2 Zeolite");
     assert.equal(await p.locator('a.problem-link[href*="chem-kt26-1i"]').count(), 1);
     await pickTopic("All topics");
@@ -183,7 +191,7 @@ const assert = require("node:assert/strict");
     await wait(".question-row");
     await click('[data-subject="/chemistry"]');
     await p.waitForFunction(
-      () => document.querySelectorAll(".question-row").length === 41,
+      () => document.querySelectorAll(".question-row").length === 48,
     );
     await click(".theme-toggle");
     await size(390);
@@ -266,7 +274,7 @@ const assert = require("node:assert/strict");
         );
       }
     }
-    assert.equal(ids.size, 41);
+    assert.equal(ids.size, 48);
     console.log("Checked", ids.size, "unique question links at 320px");
     for (const [i, count] of [21, 15, 4, 1].entries()) {
       await go("/exam");
