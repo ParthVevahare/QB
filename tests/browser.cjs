@@ -119,6 +119,18 @@ const assert = require("node:assert/strict");
     await topic.click();
     assert.equal(await p.locator(".topic-list button").filter({hasText:"Zeolite"}).count(), 0);
     await p.keyboard.press("Escape");
+    await click(".problem-link");
+    await wait(".question-index-item");
+    assert.equal(await p.locator(".question-index-item").count(), 9);
+    assert(await p.locator(".question-index-source").evaluateAll(labels =>
+      labels.every(label => !label.innerText.includes("Corrosion") &&
+        label.scrollWidth <= label.clientWidth && label.scrollHeight <= label.clientHeight)));
+    await el(".detail-meta .progress-picker select").selectOption("solved");
+    await wait(".question-index-item.active svg.solved");
+    await el(".detail-meta .progress-picker select").selectOption("unsolved");
+    await click(".back-link");
+    await wait(".question-row");
+    assert.equal(await source.inputValue(), "Corrosion");
     await source.selectOption("ESE 2025 A");
     assert.equal(await el(".exam-link").getAttribute("href"), "/exam?subject=paper-1");
     await source.selectOption("all");
