@@ -9,6 +9,7 @@ import {
   filterQuestions,
   filterSuffix,
 } from "@/lib/question-filters";
+import { TopicPicker } from "@/components/topic-picker";
 import { paperNames } from "@/lib/chemistry";
 import { Sky, SaveButton, Progress } from "@/components/study";
 import { useRouter } from "next/navigation";
@@ -237,16 +238,6 @@ function QuestionBank() {
     getSourceGroup(q.source_tag) === sourceFilter ||
     q.source_tag?.includes(" · " + sourceFilter + " · ")
   ), [questions, sourceFilter]);
-
-  // Topic choices and completion counts belong to the selected unit or paper.
-  const topics = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const q of sourceQuestions)
-      for (const t of q.topics) counts.set(t, (counts.get(t) ?? 0) + 1);
-    return [...counts.entries()].sort(
-      (a, b) => a[0].localeCompare(b[0]),
-    );
-  }, [sourceQuestions]);
 
   const sourceGroups = useMemo(
     () =>
@@ -606,29 +597,7 @@ function QuestionBank() {
                   placeholder="Search questions or topics…"
                 />
               </label>
-              <label className="select-wrap topic-select-wrap">
-                <span className="filter-label">Topic</span>
-                <select
-                  aria-label="Filter by topic"
-                  value={topicFilter}
-                  onChange={(e) => setTopicFilter(e.target.value)}
-                >
-                  <option value={ALL_TOPICS}>All topics</option>
-                  {topics.map(([topic, count]) => (
-                    <option key={topic} value={topic}>
-                      {topic} ·{" "}
-                      {
-                        sourceQuestions.filter(
-                          (item) =>
-                            item.status === "solved" &&
-                            item.topics.includes(topic),
-                        ).length
-                      }
-                      /{count} completed
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <TopicPicker questions={sourceQuestions} value={topicFilter} onChange={setTopicFilter} />
               <button
                 className="secondary-btn refine"
                 aria-controls="more"
