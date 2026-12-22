@@ -1,3 +1,4 @@
+import { paperNames, resolvePaperName } from "./paper-names";
 import {
   compareQuestionOrder,
   getSourceGroup,
@@ -26,7 +27,7 @@ export function readFilters(params: Pick<URLSearchParams, "get">): Filters {
     saved: params.get("saved") === "1",
     query: params.get("q") ?? "",
     topicFilter: params.get("topic") || ALL_TOPICS,
-    sourceFilter: params.get("source") || ALL_SOURCES,
+    sourceFilter: resolvePaperName(params.get("source") || ALL_SOURCES),
     outcomeFilter: ["Numerical", "Theory"].includes(params.get("outcome") ?? "") ? params.get("outcome")! : ALL_OUTCOMES,
     statusFilter:
       status === "solved" || status === "unsolved" || status === "attempted"
@@ -81,8 +82,8 @@ export function filterQuestions(questions: Question[], filters: Filters) {
       (outcomeFilter === ALL_OUTCOMES || q.kind === outcomeFilter)
     );
   });
-  if (sourceFilter.includes("SVU20")) return matches.sort((a, b) => (a.question_number ?? 0) - (b.question_number ?? 0));
+  if (paperNames.includes(sourceFilter)) return matches.sort((a, b) => (a.question_number ?? 0) - (b.question_number ?? 0));
   if (sortOrder === "sheet") return matches.sort(compareQuestionOrder);
-  const order = ["kt26", "old26", "ese25", "old25"];
+  const order = ["kt26", "old26", "ese25", "old25", "old24"];
   return matches.sort((a,b) => order.indexOf(a.id.split("-")[1]) - order.indexOf(b.id.split("-")[1]));
 }
