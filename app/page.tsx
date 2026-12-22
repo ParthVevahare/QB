@@ -49,7 +49,7 @@ import {
 } from "@/lib/questions";
 import {
   ArrowUpRight,
-  MessageSquareText,
+  Clock3,
   FlaskConical,
   CheckCircle2,
   Layers,
@@ -1104,58 +1104,121 @@ function Feedback({ ready }: { ready: boolean }) {
          rel="noopener noreferrer" onClick={openForm}>
         Give feedback <ArrowUpRight size={16} aria-hidden />
       </a>
-      <dialog ref={dialog} className="feedback-popup" aria-labelledby="feedback-title"
+      <dialog
+        ref={dialog}
+        className="feedback-popup"
+        aria-labelledby="feedback-title"
+        aria-describedby="feedback-time"
         onClick={event => {
           if (event.target === event.currentTarget) event.currentTarget.close();
-        }}>
+        }}
+      >
         <section>
-          <div className="feedback-heading">
-            <span><MessageSquareText size={23} aria-hidden /></span>
-            <button type="button" className="icon-btn" aria-label="Close feedback request"
-              onClick={() => dialog.current?.close()}><X size={20} aria-hidden /></button>
-          </div>
-          <h2 id="feedback-title">Please take a moment to share your experience with us.</h2>
-          <div className="feedback-actions">
-            <button type="button" className="secondary-btn" onClick={() => dialog.current?.close()}>
-              Not now
+          <div className="feedback-landscape" aria-hidden="true" />
+          <div className="feedback-body">
+            <h2 id="feedback-title" tabIndex={-1}>Please take a moment to share your experience with us.</h2>
+            <p id="feedback-time">
+              <Clock3 size={18} aria-hidden />
+              <span>The form takes <strong>less than 15 minutes</strong>.</span>
+            </p>
+            <button type="button" className="icon-btn feedback-close" aria-label="Close feedback request"
+              onClick={() => dialog.current?.close()}>
+              <X size={20} aria-hidden />
             </button>
-            <a href={feedbackUrl} className="primary-btn" target="_blank" rel="noopener noreferrer"
-              onClick={openForm}>
-              Give feedback <ArrowUpRight size={18} aria-hidden />
-            </a>
+            <div className="feedback-actions">
+              <a href={feedbackUrl} className="primary-btn" target="_blank" rel="noopener noreferrer"
+                onClick={openForm}>
+                Give feedback <ArrowUpRight size={18} aria-hidden />
+              </a>
+              <button type="button" className="secondary-btn" onClick={() => dialog.current?.close()}>
+                Not now
+              </button>
+            </div>
           </div>
         </section>
       </dialog>
       <style jsx>{`
         .feedback-popup {
-          padding: 0;
-          width: min(420px, calc(100% - 32px));
+          width: min(448px, calc(100% - 32px));
           max-height: calc(100dvh - 32px);
+          padding: 0;
+          overflow: auto;
+          overscroll-behavior: contain;
           background: var(--surface);
           color: var(--ink);
-          border: 1px solid var(--line);
-          border-radius: 20px;
-          box-shadow: 0 22px 80px rgb(5 27 22 / 24%);
+          border: 0;
+          border-radius: 16px;
+          box-shadow: 0 22px 72px rgb(5 22 19 / 30%);
         }
-        .feedback-popup::backdrop { background: rgb(5 22 19 / 46%); backdrop-filter: blur(4px); }
+        .feedback-popup::backdrop { background: rgb(5 22 19 / 52%); }
         :global(body:has(.feedback-popup[open])) { overflow: hidden; }
-        section { padding: clamp(20px, 5vw, 30px); }
-        .feedback-heading, .feedback-actions { display: flex; align-items: center; justify-content: space-between; }
-        .feedback-heading span {
-          display: grid; place-items: center; width: 46px; height: 46px;
-          border-radius: 14px; color: var(--accent); background: var(--accent-soft);
+        section { position: relative; }
+        .feedback-landscape {
+          height: clamp(88px, 28vw, 132px);
+          background: var(--mountains) center bottom / cover no-repeat, var(--sky);
         }
-        .feedback-heading button { width: 44px; height: 44px; margin: -10px -10px 0 0; }
-        h2 { margin: 20px 0 26px; font: 850 clamp(21px, 5.5vw, 26px)/1.23 var(--display); letter-spacing: -.025em; text-wrap: pretty; }
-        .feedback-actions { gap: 10px; }
-        .feedback-actions > * { display: inline-flex; justify-content: center; gap: 6px; padding: 0 14px; align-items: center; }
-        .feedback-actions a { flex: 1; }
-        @media (max-width: 350px) {
-          .feedback-actions { flex-direction: column-reverse; align-items: stretch; }
+        .feedback-close {
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          color: var(--ink);
+          background: var(--surface);
+          box-shadow: 0 2px 8px rgb(5 22 19 / 12%);
+        }
+        .feedback-close:hover { color: var(--accent-strong); background: var(--accent-soft); }
+        .feedback-body { padding: clamp(20px, 5vw, 30px); }
+        h2 {
+          margin: 0;
+          font: 850 clamp(22px, 5.5vw, 27px)/1.2 var(--display);
+          letter-spacing: -.025em;
+          text-wrap: balance;
+        }
+        h2:focus { outline: none; }
+        #feedback-time {
+          display: flex;
+          align-items: baseline;
+          gap: 8px;
+          margin: 12px 0 0;
+          color: var(--muted);
+          font: 600 15px/1.5 var(--sans);
+        }
+        #feedback-time :global(svg) { flex: none; align-self: flex-start; margin-top: 2px; color: var(--accent); }
+        #feedback-time strong { color: var(--ink); font-weight: 800; }
+        .feedback-actions {
+          margin-top: 26px;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 12px;
+        }
+        .feedback-actions > * {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          min-height: 46px;
+          height: auto;
+          padding: 10px 18px;
+          border-radius: 8px;
+          font: 800 15px/1.35 var(--sans);
+          white-space: normal;
+          text-align: center;
+        }
+        @media (max-width: 380px) {
+          .feedback-actions { grid-template-columns: 1fr; gap: 8px; margin-top: 20px; }
+          .feedback-close { top: 8px; right: 8px; }
+        }
+        @media (max-height: 480px) {
+          .feedback-landscape { height: 60px; }
+          .feedback-close { top: 8px; }
+          .feedback-body { padding-block: 16px; }
+          .feedback-actions { margin-top: 16px; }
         }
         @media (prefers-reduced-motion: no-preference) {
           .feedback-popup[open] { animation: appear .22s var(--ease); }
-          @keyframes appear { from { opacity: 0; transform: translateY(10px); } }
+          @keyframes appear { from { opacity: 0; transform: translateY(8px); } }
         }
       `}</style>
     </>
