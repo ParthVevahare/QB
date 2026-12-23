@@ -1,4 +1,18 @@
-# QB — Engineering Chemistry
+# QB — Engineering question bank
+
+The six subject tabs contain 824 distinct study entries. Chemistry remains the default. Each subject has its own filters, progress and exam draft. The bank is bundled locally and needs no database migration.
+
+| Subject | Entries | Coverage |
+| --- | ---: | --- |
+| Chemistry | 48 | Five papers |
+| Applied Maths I | 37 | ESE and KT 2025 |
+| Engineering Physics | 69 | 65 syllabus-aligned entries and four explicitly labelled earlier-syllabus questions |
+| Basic Electrical Engineering | 460 | 469 source occurrences with nine repeated entries consolidated |
+| Engineering Drawing | 60 | Five sheets and six exam sets with drawing procedures and PDFs |
+| SPM | 150 | 123 C exercises with answers and 27 theory prompts without model answers |
+
+## Chemistry
+
 
 FY BTech, R-2025 (316U06C103). The bank has 48 individually searchable parts. KT 2026 and ESE 2025 A (SVU2025) include all choices. ESE 2026 and ESE 2025 B (SVU2023) contain only the matching water questions. ESE 2024 (116U06C103, pages 9–10 of the Semester II collection) includes seven matching parts on water treatment and green chemistry.
 
@@ -22,7 +36,7 @@ Import this repository into Vercel, add the variables from `.env.example`, and d
 
 ## Study and verification
 
-Press / to search. Combine topics, type, unit, progress and saved questions, then start a random set of up to five matches. Exam mode keeps a single draft per browser tab.
+Press / to search. Combine topics, type, unit, progress and saved questions, then start a random set of up to five matches. Exam mode keeps a separate draft per subject in each browser tab.
 
 Use npm ci, npm run lint and npm run build. Run npm start to serve the production build at http://localhost:3000. Use a current Node.js 22 or 24 installation.
 

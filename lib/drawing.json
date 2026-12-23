@@ -1,0 +1,780 @@
+[
+  {
+    "tag": "S1-Q1",
+    "title": "Figure shows a pictorial view of the object. Draw (a) the plan and (b) the elevation in the direction of arrow X using the first-angle method of projection.",
+    "n": 1,
+    "co": "CO 1",
+    "topics": [
+      "Orthographic projection",
+      "First-angle projection"
+    ],
+    "figure": "/question-figures/s1-q1.svg",
+    "answer": "/answers/s1-q1.svg",
+    "pdf": "/answer-pdfs/s1-q1.pdf"
+  },
+  {
+    "tag": "S1-Q2",
+    "title": "Figure shows a pictorial view of the object. Using the first-angle method of projection, draw (i) the sectional front view along A–A, (ii) the top view, and (iii) the left-hand side view.",
+    "n": 2,
+    "co": "CO 1",
+    "topics": [
+      "Sectional orthographic projection",
+      "First-angle projection"
+    ],
+    "figure": "/question-figures/s1-q2.svg",
+    "answer": "/answers/s1-q2.svg",
+    "pdf": "/answer-pdfs/s1-q2.pdf"
+  },
+  {
+    "tag": "S2-Q1",
+    "title": "Draw the projections of an 85 mm long line AB. Its plan measures 60 mm and its elevation measures 70 mm. Find its inclinations with reference planes. End A is on HP and 20 mm in front of VP.",
+    "n": 1,
+    "co": "CO 2",
+    "topics": [
+      "Projection of lines"
+    ],
+    "figure": null,
+    "answer": "/answers/s2-q1.png",
+    "pdf": "/answer-pdfs/s2-q1.pdf"
+  },
+  {
+    "tag": "S2-Q2",
+    "title": "Line AB makes an angle of 30° with VP. Its plan measures 70 mm and is inclined at 45° to XY. Draw its projections if end A is 20 mm away from both reference planes. Find its true length and inclination with HP.",
+    "n": 2,
+    "co": "CO 2",
+    "topics": [
+      "Projection of lines"
+    ],
+    "figure": null,
+    "answer": "/answers/s2-q2.png",
+    "pdf": "/answer-pdfs/s2-q2.pdf"
+  },
+  {
+    "tag": "S2-Q3",
+    "title": "A regular pentagonal plane of 40 mm side has side AB in VP. Draw its projections if the plane is inclined at 40° to VP.",
+    "n": 3,
+    "co": "CO 2",
+    "topics": [
+      "Projection of planes",
+      "Regular polygons"
+    ],
+    "figure": null,
+    "answer": "/answers/s2-q3.svg",
+    "pdf": "/answer-pdfs/s2-q3.pdf"
+  },
+  {
+    "tag": "S2-Q4",
+    "title": "An equilateral triangular plane of 70 mm has one side in VP. The plane is inclined so that its front view appears as a right-angled triangle. Find the inclination of the plane with VP.",
+    "n": 4,
+    "co": "CO 2",
+    "topics": [
+      "Projection of planes",
+      "Regular polygons"
+    ],
+    "figure": null,
+    "answer": "/answers/s2-q4.svg",
+    "pdf": "/answer-pdfs/s2-q4.pdf"
+  },
+  {
+    "tag": "S3-Q1",
+    "title": "A hexagonal prism of 35 mm edge of base 25 mm and axis length 70 mm is having an edge of base in HP, and the rectangular face containing that edge is inclined at 30° to HP. Draw the projections.",
+    "n": 1,
+    "co": "CO 3",
+    "topics": [
+      "Projection of solids",
+      "Prisms"
+    ],
+    "figure": null,
+    "answer": "/answers/s3-q1.svg",
+    "pdf": "/answer-pdfs/s3-q1.pdf"
+  },
+  {
+    "tag": "S3-Q2",
+    "title": "A cylinder has a 50 mm base diameter and a 70 mm axis length, with its axis inclined at 30° to VP. Draw its projections when it rests on one of the circumference points of its base in VP.",
+    "n": 2,
+    "co": "CO 3",
+    "topics": [
+      "Projection of solids",
+      "Cylinders"
+    ],
+    "figure": null,
+    "answer": "/answers/s3-q2.png",
+    "pdf": "/answer-pdfs/s3-q2.pdf"
+  },
+  {
+    "tag": "S4-Q1",
+    "title": "A cylinder of 40 mm diameter and 60 mm length rests on its base on HP. It is cut by a section plane perpendicular to VP, inclined at 45° to HP, and passing through the midpoint of the axis. Draw the front view, sectional top view, and development of the cut cylinder’s lateral surface.",
+    "n": 1,
+    "co": "CO 4",
+    "topics": [
+      "Sections of solids",
+      "Lateral surface development",
+      "Cylinders"
+    ],
+    "figure": null,
+    "answer": "/answers/s4-q1.svg",
+    "pdf": "/answer-pdfs/s4-q1.pdf"
+  },
+  {
+    "tag": "S4-Q2",
+    "title": "A square pyramid with a 40 mm base edge and 70 mm axis rests on its base, with one base edge perpendicular to VP. It is cut by an AIP that bisects the axis and is inclined at 45° to HP. Draw the front view, sectional top view, and development of the lateral surface.",
+    "n": 2,
+    "co": "CO 4",
+    "topics": [
+      "Sections of solids",
+      "Lateral surface development",
+      "Pyramids"
+    ],
+    "figure": null,
+    "answer": "/answers/s4-q2.svg",
+    "pdf": "/answer-pdfs/s4-q2.pdf"
+  },
+  {
+    "tag": "S5-Q1",
+    "title": "The figure shows the front view and top view of an object. Draw its isometric drawing about origin O.",
+    "n": 1,
+    "co": "CO 5",
+    "topics": [
+      "Isometric drawing"
+    ],
+    "figure": "/question-figures/s5-q1.svg",
+    "answer": "/answers/s5-q1.svg",
+    "pdf": "/answer-pdfs/s5.pdf"
+  },
+  {
+    "tag": "S5-Q2",
+    "title": "The figure shows the front view and side view of an object. Draw its isometric view about origin O.",
+    "n": 2,
+    "co": "CO 5",
+    "topics": [
+      "Isometric drawing"
+    ],
+    "figure": "/question-figures/s5-q2.svg",
+    "answer": "/answers/s5-q2.svg",
+    "pdf": "/answer-pdfs/s5.pdf"
+  },
+  {
+    "tag": "M-Q1-A",
+    "title": "A line PQ, 78 mm long, has a top view measuring 45 mm. End Q is above HP and 25 mm in front of VP, while end P is 55 mm in front of VP and 15 mm above HP. Draw the projections of line PQ and find its inclinations from the front view and top view.",
+    "n": 1,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set M",
+      "Projection of lines"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-m-q1-a.png",
+    "pdf": "/answer-pdfs/exam-m-q1-a.pdf"
+  },
+  {
+    "tag": "M-Q1-B",
+    "title": "The diagonals of a rhombus measure 150 mm and 60 mm. The longer diagonal is inclined at 70° to VP, with one end in VP. Draw its projections and add the required dimensions.",
+    "n": 2,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set M",
+      "Projection of planes"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-m-q1-b.png",
+    "pdf": "/answer-pdfs/exam-m-q1-b.pdf"
+  },
+  {
+    "tag": "M-Q2-A",
+    "title": "A square pyramid with a 35 mm base side and a 60 mm axis rests on one of its corners in VP. The highest point of the base is 35 mm in front of VP, and the axis is parallel to HP. Draw its different views and find the inclination of its axis with VP.",
+    "n": 3,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set M",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-m-q2-a.png",
+    "pdf": "/answer-pdfs/exam-m-q2-a.pdf"
+  },
+  {
+    "tag": "M-Q2-B",
+    "title": "A cylinder of radius 45 mm rests on its base on VP and 15 mm above HP. Draw its projections when its axis is inclined at 35° to VP. Take the axis length as 120 mm.",
+    "n": 4,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set M",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-m-q2-b.png",
+    "pdf": "/answer-pdfs/exam-m-q2-b.pdf"
+  },
+  {
+    "tag": "M-Q3-A",
+    "title": "A hexagonal pyramid with a 30 mm base side and a 65 mm axis rests on one of its faces on HP, with its axis parallel to VP. It is cut by a plane inclined at 35° to the reference (X–V) line and bisecting the axis, so that the apex is removed. Draw the front view, sectional top view, and development of the lateral surface of the retained pyramid.",
+    "n": 5,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set M",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-m-q3-a.png",
+    "pdf": "/answer-pdfs/exam-m-q3-a.pdf"
+  },
+  {
+    "tag": "M-Q3-B",
+    "title": "A cone with a 45 mm base diameter and 60 mm axis length rests on its base on VP. It is cut by a plane inclined at 35° to VP and perpendicular to HP, passing through a point on the circumference of the base. Draw the development of the remaining upper portion of the cone.",
+    "n": 6,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set M",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-m-q3-b.png",
+    "pdf": "/answer-pdfs/exam-m-q3-b.pdf"
+  },
+  {
+    "tag": "M-Q4",
+    "title": "Draw the sectional front view along A–A and the top view. Insert the necessary dimensions.",
+    "n": 7,
+    "co": "CO 1",
+    "topics": [
+      "Exam Set M",
+      "Sectional orthographic views"
+    ],
+    "figure": "/question-figures/exam-m-q4.svg",
+    "answer": "/answers/exam-m-q4.png",
+    "pdf": "/answer-pdfs/exam-m-q4.pdf"
+  },
+  {
+    "tag": "M-Q5",
+    "title": "The figure shows the front view and top view of an object. Draw its isometric view about origin O.",
+    "n": 8,
+    "co": "CO 5",
+    "topics": [
+      "Exam Set M",
+      "Isometric drawing"
+    ],
+    "figure": "/question-figures/exam-m-q5.svg",
+    "answer": "/answers/exam-m-q5.png",
+    "pdf": "/answer-pdfs/exam-m-q5.pdf"
+  },
+  {
+    "tag": "P-Q1-A",
+    "title": "A 60 mm long line AB has end A 35 mm above HP and 20 mm in front of VP. The line is inclined at 35° to HP and 40° to VP. Draw its projections and determine the inclinations of its front view and top view.",
+    "n": 1,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set P",
+      "Projection of lines"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-p-q1-a.png",
+    "pdf": "/answer-pdfs/exam-p-q1-a.pdf"
+  },
+  {
+    "tag": "P-Q1-B",
+    "title": "An equilateral triangular plate with 50 mm sides has one of its base corners in VP. The edge opposite this corner is 30 mm in front of VP. Draw its projections and find the inclination of the plate with VP.",
+    "n": 2,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set P",
+      "Projection of planes"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-p-q1-b.png",
+    "pdf": "/answer-pdfs/exam-p-q1-b.pdf"
+  },
+  {
+    "tag": "P-Q2-A",
+    "title": "A pentagonal prism with a 40 mm base edge and 70 mm axis height rests on one of its base edges on VP. The axis of the prism makes an angle of 40° with VP. Draw the projections of the solid.",
+    "n": 3,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set P",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-p-q2-a.png",
+    "pdf": "/answer-pdfs/exam-p-q2-a.pdf"
+  },
+  {
+    "tag": "P-Q2-B",
+    "title": "A cone with a 40 mm base diameter and 70 mm axis length has one of its generators in HP. Draw its projections.",
+    "n": 4,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set P",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-p-q2-b.png",
+    "pdf": "/answer-pdfs/exam-p-q2-b.pdf"
+  },
+  {
+    "tag": "P-Q3-A",
+    "title": "A square pyramid with a 30 mm base edge and 60 mm height rests on HP on its base, with a base edge equally inclined to VP. It is cut by an AIP that intersects the axis 30 mm from the apex and is inclined at 45° to HP. Draw the front view and sectional top view, and develop the lateral surface of the retained portion.",
+    "n": 5,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set P",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-p-q3-a.png",
+    "pdf": "/answer-pdfs/exam-p-q3-a.pdf"
+  },
+  {
+    "tag": "P-Q3-B",
+    "title": "A cylinder with a 50 mm diameter and an 80 mm axis stands with its circular base on HP. A section plane perpendicular to VP and inclined at 30° to HP bisects the axis. Draw the front view, sectional top view, and development of the retained cylinder’s lateral surface.",
+    "n": 6,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set P",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-p-q3-b.png",
+    "pdf": "/answer-pdfs/exam-p-q3-b.pdf"
+  },
+  {
+    "tag": "P-Q4",
+    "title": "Draw the sectional front view along A–A and the top view. Insert important dimensions.",
+    "n": 7,
+    "co": "CO 1",
+    "topics": [
+      "Exam Set P",
+      "Sectional orthographic views"
+    ],
+    "figure": "/question-figures/exam-p-q4.svg",
+    "answer": "/answers/exam-p-q4.png",
+    "pdf": "/answer-pdfs/exam-p-q4.pdf"
+  },
+  {
+    "tag": "P-Q5",
+    "title": "The figure shows the front view and top view of a block. Draw its isometric view.",
+    "n": 8,
+    "co": "CO 5",
+    "topics": [
+      "Exam Set P",
+      "Isometric drawing"
+    ],
+    "figure": "/question-figures/exam-p-q5.svg",
+    "answer": "/answers/exam-p-q5.png",
+    "pdf": "/answer-pdfs/exam-p-q5.pdf"
+  },
+  {
+    "tag": "Q-Q1-A",
+    "title": "The top view of a 75 mm long line AB measures 65 mm, while its front view measures 50 mm. End A is on HP and 12 mm in front of VP. Draw the projections of AB and determine its inclinations with HP and VP.",
+    "n": 1,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set Q",
+      "Projection of lines"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-q-q1-a.png",
+    "pdf": "/answer-pdfs/exam-q-q1-a.pdf"
+  },
+  {
+    "tag": "Q-Q1-B",
+    "title": "A square plane ABCD with 40 mm sides has its surface inclined at 45° to VP and perpendicular to HP, such that one corner of the square is in VP. Draw its projections.",
+    "n": 2,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set Q",
+      "Projection of planes"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-q-q1-b.png",
+    "pdf": "/answer-pdfs/exam-q-q1-b.pdf"
+  },
+  {
+    "tag": "Q-Q2-A",
+    "title": "A pentagonal pyramid with a 25 mm base side and a 50 mm axis has one of its triangular faces in VP. Draw its projections.",
+    "n": 3,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set Q",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-q-q2-a.png",
+    "pdf": "/answer-pdfs/exam-q-q2-a.pdf"
+  },
+  {
+    "tag": "Q-Q2-B",
+    "title": "A square prism with a 40 mm base side and a 75 mm axis rests on one of the corners of its base on HP. Draw its projections when its axis is inclined at 30° to HP.",
+    "n": 4,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set Q",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-q-q2-b.png",
+    "pdf": "/answer-pdfs/exam-q-q2-b.pdf"
+  },
+  {
+    "tag": "Q-Q3-A",
+    "title": "A square pyramid with a 40 mm base edge and a 55 mm axis rests vertically on its base, with adjacent base edges equally inclined to VP. It is cut by a plane perpendicular to VP and inclined at 45° to HP, bisecting the axis. Draw the front view, sectioned top view, and development of the lateral surface of the retained part.",
+    "n": 5,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set Q",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-q-q3-a.png",
+    "pdf": "/answer-pdfs/exam-q-q3-a.pdf"
+  },
+  {
+    "tag": "Q-Q3-B",
+    "title": "A cone with a 60 mm base diameter and 70 mm height rests on its base on HP. It is cut by a plane perpendicular to VP and inclined at 30° to HP; the plane bisects the axis. Draw the front view, sectional top view, and development of the cone’s lateral surface.",
+    "n": 6,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set Q",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-q-q3-b.png",
+    "pdf": "/answer-pdfs/exam-q-q3-b.pdf"
+  },
+  {
+    "tag": "Q-Q4",
+    "title": "Draw the sectional front view along A–B and the top view. Insert important dimensions.",
+    "n": 7,
+    "co": "CO 1",
+    "topics": [
+      "Exam Set Q",
+      "Sectional orthographic views"
+    ],
+    "figure": "/question-figures/exam-q-q4.svg",
+    "answer": "/answers/exam-q-q4.png",
+    "pdf": "/answer-pdfs/exam-q-q4.pdf"
+  },
+  {
+    "tag": "Q-Q5",
+    "title": "The figure shows the front view and top view of a block. Draw its isometric view.",
+    "n": 8,
+    "co": "CO 5",
+    "topics": [
+      "Exam Set Q",
+      "Isometric drawing"
+    ],
+    "figure": "/question-figures/exam-q-q5.svg",
+    "answer": "/answers/exam-q-q5.png",
+    "pdf": "/answer-pdfs/exam-q-q5.pdf"
+  },
+  {
+    "tag": "R-Q1-A",
+    "title": "The distance between the end projectors of line RS is 50 mm. End R is 20 mm above HP and 10 mm in front of VP. The line is inclined at 45° to HP and its top view measures 70 mm. The other end is also in the first quadrant. Draw the projections of the line and determine its inclination with VP.",
+    "n": 1,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set R",
+      "Projection of lines"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-r-q1-a.png",
+    "pdf": "/answer-pdfs/exam-r-q1-a.pdf"
+  },
+  {
+    "tag": "R-Q1-B",
+    "title": "Draw the projections of a circular plate of negligible thickness and 60 mm diameter, resting on a point on its circumference on VP, with its plane inclined at 30° to VP.",
+    "n": 2,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set R",
+      "Projection of planes"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-r-q1-b.png",
+    "pdf": "/answer-pdfs/exam-r-q1-b.pdf"
+  },
+  {
+    "tag": "R-Q2-A",
+    "title": "A cone with a 45 mm base diameter and 50 mm axis length rests on the ground on a point on its base circle, with its axis making an angle of 30° with HP. Draw its projections.",
+    "n": 3,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set R",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-r-q2-a.png",
+    "pdf": "/answer-pdfs/exam-r-q2-a.pdf"
+  },
+  {
+    "tag": "R-Q2-B",
+    "title": "A pentagonal prism with a 45 mm base side rests on one of the corners of its base on HP. The axis of the prism makes an angle of 30° with HP. Draw its projections.",
+    "n": 4,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set R",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-r-q2-b.png",
+    "pdf": "/answer-pdfs/exam-r-q2-b.pdf"
+  },
+  {
+    "tag": "R-Q3-A",
+    "title": "A pentagonal pyramid with a 30 mm base side and a 65 mm axis rests vertically on HP, with one base edge perpendicular to VP. It is cut by a plane perpendicular to VP and inclined at 45° to HP, bisecting the axis. Draw the front view, sectioned top view, and development of the lateral surface of the remaining pyramid.",
+    "n": 5,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set R",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-r-q3-a.png",
+    "pdf": "/answer-pdfs/exam-r-q3-a.pdf"
+  },
+  {
+    "tag": "R-Q3-B",
+    "title": "A cylinder with a 40 mm diameter and 50 mm height rests vertically on one of its ends on HP. It is cut by a plane perpendicular to VP and inclined at 30° to HP; the plane meets the axis 30 mm from the base. Draw the front view, sectioned top view, and development of the lateral surface of the lower portion of the cylinder.",
+    "n": 6,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set R",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-r-q3-b.png",
+    "pdf": "/answer-pdfs/exam-r-q3-b.pdf"
+  },
+  {
+    "tag": "R-Q4",
+    "title": "Draw the sectional front view along A–A and the top view. The arrow X points toward the front view. Insert important dimensions.",
+    "n": 7,
+    "co": "CO 1",
+    "topics": [
+      "Exam Set R",
+      "Sectional orthographic views"
+    ],
+    "figure": "/question-figures/exam-r-q4.svg",
+    "answer": "/answers/exam-r-q4.png",
+    "pdf": "/answer-pdfs/exam-r-q4.pdf"
+  },
+  {
+    "tag": "R-Q5",
+    "title": "The figure shows the front view and top view of an object. Draw its isometric view about origin O.",
+    "n": 8,
+    "co": "CO 5",
+    "topics": [
+      "Exam Set R",
+      "Isometric drawing"
+    ],
+    "figure": "/question-figures/exam-r-q5.svg",
+    "answer": "/answers/exam-r-q5.png",
+    "pdf": "/answer-pdfs/exam-r-q5.pdf"
+  },
+  {
+    "tag": "A-Q1-A",
+    "title": "Line PQ is 70 mm long. Its front view measures 55 mm and is inclined at 40° to XY. P is 10 mm above HP and 15 mm in front of VP. Q also lies in the first quadrant. Draw the projections and find the inclinations with HP and VP.",
+    "n": 1,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set A",
+      "Projection of lines"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-a-q1-a.png",
+    "pdf": "/answer-pdfs/exam-a-q1-a.pdf"
+  },
+  {
+    "tag": "A-Q1-B",
+    "title": "A pentagonal plate of side 40 mm has one edge in VP. Its surface is inclined at 50° to VP. Draw its projections.",
+    "n": 2,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set A",
+      "Projection of planes"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-a-q1-b.png",
+    "pdf": "/answer-pdfs/exam-a-q1-b.pdf"
+  },
+  {
+    "tag": "A-Q2-A",
+    "title": "A pentagonal pyramid with a base side of 50 mm and an axis height of 70 mm rests on one base corner in VP. Its axis makes an angle of 45° with VP. Draw its projections.",
+    "n": 3,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set A",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-a-q2-a.png",
+    "pdf": "/answer-pdfs/exam-a-q2-a.pdf"
+  },
+  {
+    "tag": "A-Q2-B",
+    "title": "A cylinder of diameter 60 mm and height 70 mm rests on a point of its base in HP. Its axis is inclined at 50° to HP. Draw its projections.",
+    "n": 4,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set A",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-a-q2-b.png",
+    "pdf": "/answer-pdfs/exam-a-q2-b.pdf"
+  },
+  {
+    "tag": "A-Q3-A",
+    "title": "A cone of height 80 mm and base diameter 60 mm rests on its base on HP. A section plane perpendicular to VP and inclined at 45° to HP bisects the axis. Draw the front view, sectional top view and development of the retained lateral surface.",
+    "n": 5,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set A",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-a-q3-a.png",
+    "pdf": "/answer-pdfs/exam-a-q3-a.pdf"
+  },
+  {
+    "tag": "A-Q3-B",
+    "title": "A square prism has a base side of 30 mm, an axis length of 70 mm and one rectangular face normal to both HP and VP. A section plane perpendicular to VP and inclined at 45° to HP cuts the axis 20 mm from the bottom. Draw the front view, sectional top view and development of the retained lateral surface.",
+    "n": 6,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set A",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-a-q3-b.png",
+    "pdf": "/answer-pdfs/exam-a-q3-b.pdf"
+  },
+  {
+    "tag": "A-Q4",
+    "title": "Draw the sectional front view in the direction of X along A–A and the top view. Insert important dimensions.",
+    "n": 7,
+    "co": "CO 1",
+    "topics": [
+      "Exam Set A",
+      "Sectional orthographic views"
+    ],
+    "figure": "/question-figures/exam-a-q4.jpg",
+    "answer": "/answers/exam-a-q4.png",
+    "pdf": "/answer-pdfs/exam-a-q4.pdf"
+  },
+  {
+    "tag": "A-Q5",
+    "title": "Draw the isometric view of the given object with respect to origin O′.",
+    "n": 8,
+    "co": "CO 5",
+    "topics": [
+      "Exam Set A",
+      "Isometric drawing"
+    ],
+    "figure": "/question-figures/exam-a-q5.jpg",
+    "answer": "/answers/exam-a-q5.png",
+    "pdf": "/answer-pdfs/exam-a-q5.pdf"
+  },
+  {
+    "tag": "C-Q1-A",
+    "title": "Line PQ is 80 mm long. P is 30 mm above HP and 15 mm in front of VP. The line is inclined at 50° to HP and 35° to VP. Draw its projections and determine the inclinations of the front and top views.",
+    "n": 1,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set C",
+      "Projection of lines"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-c-q1-a.png",
+    "pdf": "/answer-pdfs/exam-c-q1-a.pdf"
+  },
+  {
+    "tag": "C-Q1-B",
+    "title": "An equilateral triangular plate of side 50 mm has one base edge in VP. The opposite corner is 15 mm in front of VP. Draw its projections and find the inclination of the surface with VP.",
+    "n": 2,
+    "co": "CO 2",
+    "topics": [
+      "Exam Set C",
+      "Projection of planes"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-c-q1-b.png",
+    "pdf": "/answer-pdfs/exam-c-q1-b.pdf"
+  },
+  {
+    "tag": "C-Q2-A",
+    "title": "A pentagonal pyramid with a base edge of 40 mm and an axis height of 60 mm rests on one base edge on HP. Its axis makes an angle of 40° with HP. Draw the projections of the solid.",
+    "n": 3,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set C",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-c-q2-a.png",
+    "pdf": "/answer-pdfs/exam-c-q2-a.pdf"
+  },
+  {
+    "tag": "C-Q2-B",
+    "title": "A cylinder of diameter 50 mm and axis length 70 mm has one generator in VP. Draw its projections.",
+    "n": 4,
+    "co": "CO 3",
+    "topics": [
+      "Exam Set C",
+      "Projection of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-c-q2-b.png",
+    "pdf": "/answer-pdfs/exam-c-q2-b.pdf"
+  },
+  {
+    "tag": "C-Q3-A",
+    "title": "A square prism with base edges of 35 mm and height 50 mm rests on its base on HP with the base edges equally inclined to VP. An AIP inclined at 40° to HP bisects the axis. Draw the front view, sectional top view and development of the retained lateral surface.",
+    "n": 5,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set C",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-c-q3-a.png",
+    "pdf": "/answer-pdfs/exam-c-q3-a.pdf"
+  },
+  {
+    "tag": "C-Q3-B",
+    "title": "A cone of diameter 50 mm and axis length 70 mm stands on its circular base on HP. A section plane perpendicular to VP and inclined at 50° to HP intersects the axis 40 mm above the base. Draw the front view, sectional top view and development of the retained lateral surface.",
+    "n": 6,
+    "co": "CO 4",
+    "topics": [
+      "Exam Set C",
+      "Sections of solids"
+    ],
+    "figure": null,
+    "answer": "/answers/exam-c-q3-b.png",
+    "pdf": "/answer-pdfs/exam-c-q3-b.pdf"
+  },
+  {
+    "tag": "C-Q4",
+    "title": "Draw the sectional front view along A–A and the top view. Insert important dimensions.",
+    "n": 7,
+    "co": "CO 1",
+    "topics": [
+      "Exam Set C",
+      "Sectional orthographic views"
+    ],
+    "figure": "/question-figures/exam-c-q4.jpg",
+    "answer": "/answers/exam-c-q4.png",
+    "pdf": "/answer-pdfs/exam-c-q4.pdf"
+  },
+  {
+    "tag": "C-Q5",
+    "title": "Draw the isometric view of the given object with respect to origin O.",
+    "n": 8,
+    "co": "CO 5",
+    "topics": [
+      "Exam Set C",
+      "Isometric drawing"
+    ],
+    "figure": "/question-figures/exam-c-q5.jpg",
+    "answer": "/answers/exam-c-q5.png",
+    "pdf": "/answer-pdfs/exam-c-q5.pdf"
+  }
+]

@@ -265,8 +265,7 @@ const assert = require("node:assert/strict");
     await go("/questions/missing");
     await wait("[role=alert]");
     const ids = new Set();
-    await go("/maths");
-    assert.equal(new URL(p.url()).pathname, "/chemistry");
+    await go("/chemistry");
     {
       await wait(".problem-link");
       const links = await p
@@ -288,7 +287,7 @@ const assert = require("node:assert/strict");
     }
     assert.equal(ids.size, 48);
     console.log("Checked", ids.size, "unique question links at 320px");
-    for (const [i, count] of [21, 15, 4, 1].entries()) {
+    for (const [i, count] of [21, 15, 4, 1, 7].entries()) {
       await go("/exam");
       await p.evaluate(() => sessionStorage.clear());
       await p.reload();
@@ -310,11 +309,33 @@ const assert = require("node:assert/strict");
       await size(320);
       console.log("Paper", i+1, count, "solutions checked");
     }
-    for (const old of ["/bee","/questions/bee-14"]) {
-      await go(old);
+    for (const [slug, total, filter, paper, count] of [
+      ["maths",37,"5 marks","KT 2025",24],
+      ["physics",69,"10 marks","ESE 2024 A",11],
+      ["bee",460,"Numerical","May 2018 Paper",19],
+      ["drawing",60,"CO 1","ESE 2025 A",8],
+      ["spm",150,"Developed","ESE 2025 S",5],
+    ]) {
+      await go("/" + slug);
       await wait(".question-row");
-      assert.equal(new URL(p.url()).pathname, "/chemistry");
+      assert.equal(await p.locator(".question-row").count(),total);
+      await size(320);
+      await click(".refine");
+      const facet=p.locator(".more select").nth(1);
+      await facet.selectOption(filter);
+      const subset=await p.locator(".question-row").count();
+      assert(subset>0 && subset<total);
+      await facet.selectOption("all");
+      await source.selectOption(paper);
+      assert.equal(await p.locator(".question-row").count(),count);
+      await click(".problem-link");
+      await wait(".detail-card");
+      await click(".back-link");
+      await wait(".question-row");
+      assert.equal(await source.inputValue(),paper);
     }
+    await go("/questions/bee-14");
+    await wait(".detail-card");
     await go("/chemistry?progress=unsolved");
     await wait(".problem-link");
     await click(".problem-link");
@@ -329,7 +350,7 @@ const assert = require("node:assert/strict");
     await wait(".detail-card");
     await click(".back-link");
     await wait(".question-row");
-    assert.equal(await p.locator(".question-row").count(), 39);
+    assert.equal(await p.locator(".question-row").count(), 46);
     console.log("filtered navigation and history passed");
     assert.deepEqual(errors, []);
     console.log("PASS");

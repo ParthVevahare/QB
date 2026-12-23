@@ -1,5 +1,6 @@
 "use client";
 
+import { QuestionMedia } from "@/components/question-media";
 import { lazy, Suspense } from "react";
 import { Progress, SaveButton } from "@/components/study";
 const SolutionSteps = lazy(() =>
@@ -9,6 +10,7 @@ const SolutionSteps = lazy(() =>
 );
 import { ThemeToggle } from "@/components/appearance";
 import {
+  bankId,
   subjectForQuestion,
   subjectQuestions,
   savePaperStatus,
@@ -40,9 +42,9 @@ function sidebarSource(source: string | null, unit: string) {
 }
 
 export default function QuestionPage() {
-  const id = useParams<{ id: string }>().id;
+  const id = bankId(useParams<{ id: string }>().id);
   const params = useSearchParams();
-  const filters = readFilters(params);
+  const filters = readFilters(params, id.startsWith("ep-") ? "/physics" : "");
   const back = filterSuffix(filters);
   const ids = [...new Set(params.get("set")?.split(",").slice(0, 5) ?? [])];
   const practice = ids.includes(id);
@@ -88,7 +90,7 @@ export default function QuestionPage() {
     setSaved(false);
     setShowAnswer(false);
     const items = subject
-      ? subjectQuestions(subject.rows, session?.user.id)
+      ? subjectQuestions(subject.rows, session?.user.id, filters.sourceFilter)
       : [];
     const current = items.find((item) => item.id === id);
     setQuestionList(items);
@@ -263,6 +265,7 @@ export default function QuestionPage() {
                     <Link
                       key={item.id}
                       ref={item.id === id ? activeQuestionRef : undefined}
+                      prefetch={false}
                       className={`question-index-item${item.id === id ? " active" : ""}`}
                       href={`/questions/${item.id}${suffix}`}
                       aria-current={item.id === id ? "page" : undefined}
@@ -356,6 +359,7 @@ export default function QuestionPage() {
                       {topic}
                     </span>
                   ))}
+                  {!question.source_tag?.includes(question.kind) && <span className="general-tag">{question.kind}</span>}
                   {question.attempt && (
                     <span className="general-tag">{question.attempt}</span>
                   )}
@@ -376,11 +380,12 @@ export default function QuestionPage() {
                     </span>
                   ))}
                 </div>
+                <QuestionMedia item={question} />
               </article>
 
-              <section className="answer-card">
+              {question.solution.promptOnly ? <p className="book-note">Theory review prompt · No model answer was supplied.</p> : <section className="answer-card">
                 <div className="answer-heading-row">
-                  <h2>Worked solution</h2>
+                  <h2>{question.solution.drawing ? "Drawing procedure" : question.solution.program ? "C solution" : "Worked solution"}</h2>
                   <button
                     className="secondary-btn"
                     type="button"
@@ -402,7 +407,7 @@ export default function QuestionPage() {
                     </Suspense>
                   )}
                 </div>
-              </section>
+              </section>}
               {practice && (
                 <div className="set-actions">
                   {nextQuestionId ? (

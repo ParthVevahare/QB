@@ -4,9 +4,13 @@ export type SolutionStep = {
   heading?: string;
   text: string;
   equations: string[];
+  diagram?: import("@/components/physics-diagram").DiagramId;
   figure?: import("@/components/chemistry-figure").FigureId;
 };
-export type WorkedSolution = { steps: SolutionStep[]; final?: SolutionStep; note?: string };
+export type WorkedSolution = {
+  pages?: string[]; alternative?: WorkedSolution; program?: string; promptOnly?: boolean;
+  drawing?: { tag: string; answer: string; pdf: string };
+  steps: SolutionStep[]; final?: SolutionStep; note?: string };
 
 export type Question = {
   id: string;
@@ -18,6 +22,10 @@ export type Question = {
   bookmarked: boolean;
   kind: string;
   attempt?: string;
+  pages?: string[];
+  figure?: string;
+  papers: string[];
+  unit: string;
   solution: WorkedSolution;
 };
 
@@ -25,7 +33,11 @@ export function getSourceGroup(sourceTag: string | null): string | null {
   return sourceTag?.split(" · ")[0] || null;
 }
 
-const paperOrder = ["Water treatment", "Green chemistry", "Organic reactions", "Corrosion"];
+const paperOrder = ["Water treatment", "Green chemistry", "Organic reactions", "Corrosion",
+  "DC circuits", "Single-phase AC", "Three-phase AC", "Electrical machines",
+  "Wave Optics", "Photonics", "Quantum Mechanics", "Basics of Semiconductors and Electromagnetism",
+  "Module 1", "Module 2", "Module 3", "Module 4",
+];
 
 export function getSourceGroupOrder(group: string): number {
   const index = paperOrder.indexOf(group);

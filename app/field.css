@@ -219,7 +219,7 @@ a.primary-btn,
 }
 .subjects {
   display: flex;
-  gap: 30px;
+  gap: clamp(12px, 1.9vw, 30px);
 }
 .subjects a,
 .subjects a[aria-current],
@@ -844,3 +844,38 @@ select { appearance: none; }
   border: 0; border-radius: 8px;
 }
 .account-menu button:hover { background: var(--surface-subtle); }
+
+/* Subject navigation */
+.subjects { flex-wrap: wrap; }
+.source-select select { white-space: nowrap; }
+.source-select option { white-space: normal; }
+.subjects a[aria-current] { color: var(--accent); border-color: var(--accent); }
+.subjects a span { white-space: nowrap; }
+.completion { white-space: nowrap; }
+.study-example { margin-block: 12px; }
+.study-example summary { cursor: pointer; padding: 10px 0; color: var(--accent); font-weight: 700; }
+.study-example pre, .study-code {
+  overflow-x: auto; padding: 16px; border-radius: 8px; background: var(--surface-subtle);
+  font: 14px/1.6 Consolas, monospace; max-width: 100%;
+}
+.study-example pre, .procedure { white-space: pre-wrap; overflow-wrap: anywhere; }
+.procedure { font-size: 16px; line-height: 1.65; }
+.drawing-preview { display: block; text-align: center; margin: 16px 0; color: var(--accent); font-weight: 700; }
+.drawing-preview img { display: block; width: 100%; height: auto; background: white; margin-bottom: 10px; }
+.exam-part { min-width: 0; }
+.topic-list button span:first-child { overflow-wrap: anywhere; }
+.detail-meta .general-tag { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 1080px) {
+  .switcher { display: block; border: none; margin-bottom: 16px; }
+  .subjects { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 0; border-bottom: 1px solid var(--line); }
+  .subjects a, .subjects a[aria-current], .subjects a:not([aria-current]):hover {
+    min-height: 64px; flex-direction: column; gap: 5px; font-size: 14px; padding: 8px 0;
+  }
+  .completion { flex-direction: row; margin-top: 12px; font-size: 13px; }
+  .completion progress { flex: 1; }
+}
+@media (max-width: 600px) {
+  .subjects { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .subjects a, .subjects a[aria-current], .subjects a:not([aria-current]):hover { min-height: 58px; font-size: 13px; }
+  .subjects a[aria-current] { background: var(--accent-soft); border-radius: 8px 8px 0 0; }
+}
