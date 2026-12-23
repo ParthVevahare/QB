@@ -4,7 +4,7 @@ import "./globals.css";
 import "./field.css";
 
 export const metadata: Metadata = {
-  title: "QB — Engineering Chemistry",
+  title: "QB — Engineering Question Bank",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

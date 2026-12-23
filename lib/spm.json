@@ -1,0 +1,863 @@
+[
+  {
+    "title": "Write a program to check whether a given number is divisible by 5.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2E-1",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether a character entered by the user is an uppercase letter (between 'A' and 'Z').",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2E-2",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to accept the price of an item and apply a flat 10% discount if the price is above Rs. 500; otherwise, print the price unchanged.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2E-3",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether a person qualifies for a senior citizen discount, given as age 60 or above.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2E-4",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to find the smaller of two numbers using if-else.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2E-5",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether a given number is a multiple of 3.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2E-6",
+    "marks": ""
+  },
+  {
+    "title": "A student needs at least 35 marks to pass. Write a program that accepts a student's marks and prints \"Pass\" or \"Fail\" accordingly.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2E-7",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether a number entered by the user is greater than, less than, or equal to 100, using an else-if ladder.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2E-8",
+    "marks": ""
+  },
+  {
+    "title": "Write a program that accepts the coordinates of a point (x, y) and determines which quadrant (1st, 2nd, 3rd, or 4th) it lies in. If either coordinate is zero, the point lies on an axis (or at the origin) instead – handle this case separately rather than assigning it to a quadrant.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2D-1",
+    "marks": ""
+  },
+  {
+    "title": "Write a program that accepts a single character and classifies it as an uppercase letter, a lowercase letter, a digit, or a special character, using only relational and logical operators on its ASCII value (do not use any function from ctype.h).",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2D-2",
+    "marks": ""
+  },
+  {
+    "title": "A university reports a student's result using their CGPA (0.0 to 10.0). Write a program that first checks whether the entered CGPA is valid (between 0 and 10); if not, print an error message. If valid, classify it using an else-if ladder: ≥ 9.0 Distinction, ≥ 7.5 First Class, ≥ 6.0 Second Class, ≥ 5.0 Pass Class, below 5.0 Fail.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2D-3",
+    "marks": ""
+  },
+  {
+    "title": "A traffic authority fines vehicles that exceed the speed limit, in three tiers based on how far over the limit they are: 1–10 km/h over incurs Fine A, 11–25 km/h over incurs Fine B, and more than 25 km/h over incurs Fine C. Separately, if the driver was not wearing a seatbelt, add a fixed penalty regardless of speed. Write a program that computes the total amount payable.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2D-4",
+    "marks": ""
+  },
+  {
+    "title": "A store computes a customer's final bill in two independent stages: first, a purchase-amount discount tier (0%, 10%, or 15%, based on ranges you define); second, an additional 5% membership discount applied only if the customer is a member. Write a program that computes the final price after both discounts are applied in sequence.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2D-5",
+    "marks": ""
+  },
+  {
+    "title": "Given the three side lengths of a triangle, write a program to classify it as acute, right, or obtuse, using the relationship between the square of the longest side and the sum of the squares of the other two sides (do not compute any angle directly).",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2D-6",
+    "marks": ""
+  },
+  {
+    "title": "A courier company charges a base rate for any parcel up to 5 kg, plus an additional per-kg surcharge for every kg above that. Separately, if the delivery distance exceeds 500 km, a fixed long-distance fee is added on top. Write a program that computes the total charge for a parcel given its weight and delivery distance.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2D-7",
+    "marks": ""
+  },
+  {
+    "title": "A digital lock's correct combination is four separate single digits (not one 4-digit number). Write a program that reads four digits entered by the user and, using nested if-else only, reports whether they match a stored combination – and if not, identifies which specific digit(s) were incorrect.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "M2D-8",
+    "marks": ""
+  },
+  {
+    "title": "Write a C program to find the second largest number among four numbers using conditional statements. Draw a flowchart or write an algorithm.",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "ESE-A Q2.1",
+    "marks": "15 + 5"
+  },
+  {
+    "title": "Write a program to print all even numbers from 1 to 20 using a for loop.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2E-9",
+    "marks": ""
+  },
+  {
+    "title": "Write a program using a while loop to print numbers from 10 down to 1.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2E-10",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to calculate the sum of the first 10 even numbers using a for loop.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2E-11",
+    "marks": ""
+  },
+  {
+    "title": "Write a program using a for loop to print the squares of the numbers from 1 to 5 (that is, 1, 4, 9, 16, 25).",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2E-12",
+    "marks": ""
+  },
+  {
+    "title": "Write a program using a do-while loop to print \"Welcome\" 3 times.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2E-13",
+    "marks": ""
+  },
+  {
+    "title": "Write a program using a for loop to count how many numbers between 1 and 50 are divisible by 6.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2E-14",
+    "marks": ""
+  },
+  {
+    "title": "Write a program using a for loop to calculate a student's total marks across 5 subjects, reading each subject's mark one at a time and adding it to a running total.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2E-15",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to print a hollow right-angled triangle pattern of stars for a given number of rows – every row has a star at its first and last position, but only the final row is completely filled with stars.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2D-9",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to compute the sum of the alternating series 1 − 2 + 3 − 4 + 5 − ⋯ up to N terms, using a loop to flip the sign on each term.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2D-10",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to find the GCD of two numbers using a loop (do not use recursion) – for example, by checking common divisibility while counting downward from the smaller of the two numbers.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2D-11",
+    "marks": ""
+  },
+  {
+    "title": "Write a program that reads a sequence of N numbers, one at a time, and determines the second largest value among them – using only ordinary loop variables to track the top two values seen so far (do not store the numbers in an array).",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2D-12",
+    "marks": ""
+  },
+  {
+    "title": "Write a program using nested loops to find and print all Pythagorean triplets (a, b, c) such that a² + b² = c², where a, b, c are all less than or equal to a given limit N.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2D-13",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to approximate the value of eˣ using its Taylor series expansion, eˣ ≈ 1 + x + x²/2! + x³/3! + ⋯, summing terms in a loop up to a specified number of terms.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2D-14",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether a given number is a Disarium number – a number in which the sum of its digits, each raised to the power of its own position (counting from the left, starting at 1), equals the number itself (e.g., 135 = 1¹ + 3² + 5³ = 1 + 9 + 125).",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "M2D-15",
+    "marks": ""
+  },
+  {
+    "title": "Write a C program to count the number of even and odd numbers entered by the user. The program should continuously accept numbers until the user enters -1, which will terminate the loop. Display the count of even and odd numbers. Draw a flowchart or write an algorithm.",
+    "unit": "2",
+    "topic": "Looping Control Structures, Flag Concept, Counting Loops",
+    "tag": "ESE-B Q2.1",
+    "marks": "15 + 5"
+  },
+  {
+    "title": "Write a program to read 5 numbers into an array and display them in reverse order (printing only – do not modify the array itself).",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3E-1",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to count how many elements in an array are equal to a specific value entered by the user.",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3E-2",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to find the sum of all elements in an array of 5 numbers.",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3E-3",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to copy the elements of one array into another array of the same size.",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3E-4",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to print the first and last element of an array.",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3E-5",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether a given array is sorted in ascending order.",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3E-6",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to find the average of all elements in an array of 5 numbers.",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3E-7",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to display all the elements of a 2 × 2 2D array.",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3E-8",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to find the frequency of each distinct element in an array – for every unique value present, print how many times it occurs, without printing the same value's count more than once.",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3D-1",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether an array is a palindrome – that is, it reads the same forwards and backwards (e.g., {1, 2, 3, 2, 1}).",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3D-2",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to right-rotate a 1D array by k positions (e.g., {1, 2, 3, 4, 5} rotated right by 2 becomes {4, 5, 1, 2, 3}).",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3D-3",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to find the second largest element in an array, this time actually using the array (rather than tracking values on the fly without one).",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3D-4",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to rearrange an array in place so that all negative numbers appear before all positive numbers, without using a second array.",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3D-5",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to find the row with the maximum sum of elements in a given 2D matrix.",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3D-6",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether a given square matrix is a valid identity matrix (1s on the main diagonal, 0s everywhere else).",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3D-7",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to compute the sum of both diagonals of a square matrix (the main diagonal and the anti-diagonal).",
+    "unit": "3",
+    "topic": "Arrays (1-D, Multidimensional, Declaration, Initialization, Reading and Displaying)",
+    "tag": "M3D-8",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether a given character is present in a string.",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3E-9",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to convert a given string to all uppercase using the built-in toupper() function inside a loop.",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3E-10",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether a given string is empty (that is, has zero length).",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3E-11",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to copy one string into another using strcpy().",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3E-12",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to count the number of digit characters present in a string.",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3E-13",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to print a given string in reverse using a loop (without modifying the original string).",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3E-14",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether two strings are equal using strcmp().",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3E-15",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to find the longest word in a given sentence, tracking only its length and starting position as you scan character by character (do not store the individual words separately).",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3D-9",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to remove all vowels from a given string, printing only the remaining consonants and other characters.",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3D-10",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to count the number of palindromic words in a sentence (e.g., in \"madam went to the market\", madam is a palindrome).",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3D-11",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to find the first non-repeating character in a string – the first character that does not appear again anywhere else in the string.",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3D-12",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether one string is a rotation of another (e.g., \"waterbottle\" is a rotation of \"erbottlewat\").",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3D-13",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to compress a string using basic run-length encoding (e.g., \"aaabbbcc\" becomes \"a3b3c2\"), without using any built-in string function.",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3D-14",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to convert a sentence into Title Case (the first letter of every word capitalized, all other letters lowercase), without using any built-in string function.",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "M3D-15",
+    "marks": ""
+  },
+  {
+    "title": "There are logical or syntax errors, or missing statements, in the given program. Identify and correct them in the format: Line no | Error | Explanation | Corrected code.\n\n 1 #include <stdio.h>\n 2\n 3 // Custom implementation of strrchr\n 4 char* my_strrchr(char str[], char ch) {\n 5     int i = 0;\n 6     int lastIndex = -1;\n 7\n 8     // Traverse the string\n 9     while (str[i] != '0') {\n10         if (str[i] = ch) {\n11             lastIndex = i;   // Update last occurrence\n12         }\n13         i++;\n14     }\n15\n16     // If character not found\n17     if (lastIndex == -1)\n18         return NULL;\n19\n20     // Return pointer to last occurrence\n21     return str[lastIndex];\n22 }\n23 int main();\n24 {\n25     char str(100), ch;\n26     char *result;\n27\n28     printf(\"Enter a string: \");\n29     fgets(str, sizeof(str), stdin);\n30\n31     printf(\"Enter character to search: \");\n32     scanf(\" %c\", &ch);\n33\n34     result = my_strrchr(str, ch);\n35\n36     if (result != NULL)\n37         printf(\"Last occurrence found at position: %ld\\n\", result - str);\n38     else\n39         printf(\"Character not found\\n\");\n40\n41     return 0;\n42 }",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "ESE-A Q1",
+    "marks": "10"
+  },
+  {
+    "title": "Same instructions as above, for this program:\n\n 1 #include <stdio.h>\n 2\n 3 // Custom implementation of strncmp\n 4 int my_strncmp(const char *str1, const char *str2, int n) {\n 5     int i;\n 6\n 7     for (i = 0; i > n; i++) {\n 8         // Check for mismatch or end of string\n 9         if (str1[i] = str2[i] || str1[i] == '\\0' || str2[i] == '\\0') {\n10             return (unsigned char)str1[i] - (unsigned char)str2[i];\n11         }\n12     }\n13\n14     return 0; // Strings are equal up to n characters\n15 }\n16\n17 int main() {\n18     char s1(100), s2(100);\n19     int n, result;\n20\n21     printf(\"Enter first string: \");\n22     scanf(\"%s\", &s1);\n23\n24     printf(\"Enter second string: \");\n25     scanf(\"%s\", s2);\n26\n27     printf(\"Enter number of characters to compare: \");\n28     scanf(\"%d\", &n);\n29\n30     result = my_strncmp(s1, s2, n);\n31\n32     if (result = 0)\n33         printf(\"Strings are equal up to %d characters.\\n\", n);\n34     else if (result < 0)\n35         printf(\"First string is smaller than second string.\\n\");\n36     else\n37         printf(\"First string is greater than second string.\\n\");\n38\n39     return 0;\n40 }",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "ESE-B Q1",
+    "marks": "10"
+  },
+  {
+    "title": "Write a C program that defines user-defined functions to (a) copy one string to another and (b) copy the first n characters, without using in-built library functions. Draw a flowchart or write an algorithm.",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "ESE-A Q2.2",
+    "marks": "15 + 5"
+  },
+  {
+    "title": "Write a C program that defines a user-defined function to accept a string and calculate (a) the length of the string including spaces, and (b) the length of the string excluding spaces, without using in-built library functions. Draw a flowchart or write an algorithm.",
+    "unit": "3",
+    "topic": "Character Arrays and Strings (including implementation of string operations from scratch)",
+    "tag": "ESE-B Q2.2",
+    "marks": "15 + 5"
+  },
+  {
+    "title": "Write a function square(int n) that returns the square of a number, and call it from main for a user-input number.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4E-1",
+    "marks": ""
+  },
+  {
+    "title": "Write a function isEven(int n) that returns 1 if a number is even and 0 otherwise.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4E-2",
+    "marks": ""
+  },
+  {
+    "title": "Write a function greet() that takes no parameters and simply prints \"Hello, welcome!\".",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4E-3",
+    "marks": ""
+  },
+  {
+    "title": "Write a function multiply(int a, int b) that returns the product of two numbers.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4E-4",
+    "marks": ""
+  },
+  {
+    "title": "Write a function maxOfThree(int a, int b, int c) that returns the largest of three numbers.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4E-5",
+    "marks": ""
+  },
+  {
+    "title": "Write a function printTable(int n) that prints the multiplication table of n (1 to 10).",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4E-6",
+    "marks": ""
+  },
+  {
+    "title": "Write a function celsiusToFahrenheit(float c) that converts and returns the Fahrenheit equivalent of a Celsius temperature.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4E-7",
+    "marks": ""
+  },
+  {
+    "title": "Write a function isVowel(char ch) that returns 1 if a character is a vowel and 0 otherwise.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4E-8",
+    "marks": ""
+  },
+  {
+    "title": "Write a function isPalindromeNum(int n) that checks whether a number is a palindrome without converting it to a string, and use it inside a second function countPalindromesInRange(int low, int high) that counts how many palindrome numbers exist in a given range.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4D-1",
+    "marks": ""
+  },
+  {
+    "title": "Write a function power(double base, int exp) that computes base^exp iteratively (not recursively, and not using pow()), correctly handling a negative exponent by returning a fractional result.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4D-2",
+    "marks": ""
+  },
+  {
+    "title": "Write a recursive function to compute the sum of digits of a number.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4D-3",
+    "marks": ""
+  },
+  {
+    "title": "Write a function isAbundant(int n) that checks whether a number is an Abundant number – the sum of its proper divisors is greater than the number itself (e.g., for 12: 1 + 2 + 3 + 4 + 6 = 16 > 12).",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4D-4",
+    "marks": ""
+  },
+  {
+    "title": "Write two functions, toFahrenheit and toCelsius, that convert a temperature in both directions. Use them together to verify that converting a temperature to Fahrenheit and then back to Celsius returns the original value.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4D-5",
+    "marks": ""
+  },
+  {
+    "title": "Write a function sumOfSquares(int n) that returns 1² + 2² + ⋯ + n², and a function sumOfCubes(int n) that returns 1³ + 2³ + ⋯ + n³. Use both to verify that the square of the sum of the first n natural numbers equals the sum of their cubes.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4D-6",
+    "marks": ""
+  },
+  {
+    "title": "Write a function that checks whether a given number is a Happy Number: repeatedly replace the number with the sum of the squares of its digits; if this process eventually reaches 1, the number is happy (e.g., 19 → 1² + 9² = 82 → 8² + 2² = 68 → 6² + 8² = 100 → 1² + 0² + 0² = 1).",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4D-7",
+    "marks": ""
+  },
+  {
+    "title": "Write a menu-driven program where a separate function computes the area of a Circle, a Rectangle, or a Triangle, based on the shape the user selects (each shape's function takes the appropriate parameters for that shape).",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "M4D-8",
+    "marks": ""
+  },
+  {
+    "title": "Define a structure Item with a name and a price. Declare one Item variable, assign it values, and display them.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4E-9",
+    "marks": ""
+  },
+  {
+    "title": "Define a structure Fruit with a name and a quantity. Declare one Fruit variable, assign it values, and display them.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4E-10",
+    "marks": ""
+  },
+  {
+    "title": "Define a structure Square with a side length. Write a program to compute and display its area and perimeter.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4E-11",
+    "marks": ""
+  },
+  {
+    "title": "Define a structure Contact with a name and a phone number. Declare an array of 3 Contact variables, input their details, and display all of them.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4E-12",
+    "marks": ""
+  },
+  {
+    "title": "Define a structure Player with a name and a score. Declare two Player variables, input their details, and print which player scored higher.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4E-14",
+    "marks": ""
+  },
+  {
+    "title": "Define a structure Address with a city and a pincode. Declare one Address variable, assign it values, and display them.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4E-15",
+    "marks": ""
+  },
+  {
+    "title": "Define a structure Library containing an array of 5 book titles (as strings) and their corresponding prices. Write a program to find the average price of all books and identify the most expensive one.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4D-9",
+    "marks": ""
+  },
+  {
+    "title": "Define a structure Playlist with a song title, an artist, and a duration (in seconds). Store 4 songs and compute the total playtime of the playlist, displaying it in minutes and seconds.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4D-10",
+    "marks": ""
+  },
+  {
+    "title": "Define a structure Polynomial that stores the coefficients a, b, c of a quadratic ax² + bx + c. Write a program that evaluates the polynomial for a given value of x.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4D-11",
+    "marks": ""
+  },
+  {
+    "title": "Define a structure Vector2D with x and y components. Write a program to compute the dot product of two vectors: dot = x₁x₂ + y₁y₂.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4D-13",
+    "marks": ""
+  },
+  {
+    "title": "Define a structure Appointment with a start time and an end time (in 24-hour HHMM format, e.g., 1430 for 2:30 PM). Write a program that checks whether two given appointments overlap.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4D-14",
+    "marks": ""
+  },
+  {
+    "title": "Define a nested structure Order containing a structure Customer (name, phone) and an array of 3 item prices. Write a program to compute the total order value, including a flat 5% tax.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "M4D-15",
+    "marks": ""
+  },
+  {
+    "title": "Write a C program to demonstrate structures. Create a structure Student containing roll number, name, and birth year. Accept and display details of N students. Display the details of the student who is the youngest among all. Draw a flowchart or write an algorithm.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "ESE-A Q2.3",
+    "marks": "15 + 5"
+  },
+  {
+    "title": "Write a C program to store details of a product using a structure. Include product ID, name, and price. Accept details for N products and display them using a function. Draw a flowchart or write an algorithm.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "ESE-B Q2.3",
+    "marks": "15 + 5"
+  },
+  {
+    "title": "Write a program to declare a pointer to a float variable, assign it the address of the variable, and print both the variable's value and its address.",
+    "unit": "4",
+    "topic": "Introduction to Pointers (and Pointers and Functions)",
+    "tag": "M4E-16",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to increment the value of a variable by 1 using a pointer to it (that is, using *ptr = *ptr + 1;).",
+    "unit": "4",
+    "topic": "Introduction to Pointers (and Pointers and Functions)",
+    "tag": "M4E-17",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to find the maximum of two numbers using pointers – accept two integer pointers, compare the values they point to, and print the larger one.",
+    "unit": "4",
+    "topic": "Introduction to Pointers (and Pointers and Functions)",
+    "tag": "M4E-18",
+    "marks": ""
+  },
+  {
+    "title": "Write a program using a pointer to change the value stored in an integer variable to 100, then print the updated value using both the variable name and the pointer.",
+    "unit": "4",
+    "topic": "Introduction to Pointers (and Pointers and Functions)",
+    "tag": "M4E-19",
+    "marks": ""
+  },
+  {
+    "title": "Write a program to check whether a pointer is NULL before dereferencing it, printing an appropriate message if it is.",
+    "unit": "4",
+    "topic": "Introduction to Pointers (and Pointers and Functions)",
+    "tag": "M4E-20",
+    "marks": ""
+  },
+  {
+    "title": "Write a program using pointer arithmetic only (no array indexing) to check whether an array is a palindrome, comparing elements from both ends using two separate pointers.",
+    "unit": "4",
+    "topic": "Introduction to Pointers (and Pointers and Functions)",
+    "tag": "M4D-16",
+    "marks": ""
+  },
+  {
+    "title": "Write a function that accepts a pointer to an array and modifies it in place by squaring every element (e.g., {1, 2, 3} becomes {1, 4, 9}), demonstrating that changes made through a pointer parameter are reflected in the caller's original array.",
+    "unit": "4",
+    "topic": "Introduction to Pointers (and Pointers and Functions)",
+    "tag": "M4D-17",
+    "marks": ""
+  },
+  {
+    "title": "Write a program using a pointer to a 2D array to compute the sum of each column of a matrix, without using standard matrix[i][j] indexing anywhere in the summation.",
+    "unit": "4",
+    "topic": "Introduction to Pointers (and Pointers and Functions)",
+    "tag": "M4D-18",
+    "marks": ""
+  },
+  {
+    "title": "Write a function void findMinMaxIndex(int *arr, int n, int *minIdx, int *maxIdx) that returns, via pointer parameters, the index (not the value) of the smallest and the largest elements in an array.",
+    "unit": "4",
+    "topic": "Introduction to Pointers (and Pointers and Functions)",
+    "tag": "M4D-19",
+    "marks": ""
+  },
+  {
+    "title": "Write a program that manually links three statically declared struct Node variables (each containing an integer value and a pointer to the next Node) into a simple chain, then traverses and prints all three values by following the pointers from the first Node to the last (do not use malloc, arrays, or dynamic memory).",
+    "unit": "4",
+    "topic": "Introduction to Pointers (and Pointers and Functions)",
+    "tag": "M4D-20",
+    "marks": ""
+  },
+  {
+    "title": "Define a union Measurement that can hold either a distance in meters (float) or a distance in feet (int). Declare a union variable, store a value in one member, and display it.",
+    "unit": "4",
+    "topic": "Unions, Structure vs Unions, File Handling",
+    "tag": "M4E-13",
+    "marks": ""
+  },
+  {
+    "title": "Define a union Weather that can hold either a temperature (float), a wind speed (int), or a humidity percentage (int), along with a separate integer code indicating which measurement is currently stored. Write a program to log and correctly display three weather readings of mixed types.",
+    "unit": "4",
+    "topic": "Unions, Structure vs Unions, File Handling",
+    "tag": "M4D-12",
+    "marks": ""
+  },
+  {
+    "title": "The given program contains compiler errors, logical errors, syntax issues, or missing statements (spanning multiple lines). 1. Identify and explain the errors. 2. Provide the corrected code in the format: Line no | Error | Explanation | Corrected code.\n\n01 #include <stdio.h>\n02 int main() {\n03     int numbers[5];\n04     int i, sum;\n05     float avg;\n06     int largest = 0;\n07     printf(\"Enter 5 numbers: \");\n08     for(i = 0; i <= 5; i++) {\n09         scanf(\"%d\", &numbers[i]);\n10     }\n11     for(i = 0; i < 5; i++) {\n12         sum = sum + numbers[i];\n13     }\n14     avg = sum / 5;\n15     printf(\"Sum = %d\\n\", sum);\n16     printf(\"Average = %f\\n\", avg);\n17     for(i = 0; i < 5; i++) ;{\n18         if(numbers[i] > largest) {\n19             largest = numbers[i];\n20         }\n21     }\n22     printf(\"Largest number = %d\\n\", largest);\n23     return 1;\n24 }",
+    "unit": "3",
+    "topic": "Arrays: 1-D, Multidimensional, Declaration, Initialization, Reading and Displaying",
+    "tag": "ESE-P-2025-Q1",
+    "marks": "10"
+  },
+  {
+    "title": "Write a C program to store and display information of N employees using nested structures. Each employee has: Employee ID, Name, Salary, and Address (which contains House number, City, Pin code). Use an array of structures to store data for multiple employees. Display all employee details in the correct format. Also write an algorithm or draw a flowchart.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "ESE-P-2025-Q2",
+    "marks": "20"
+  },
+  {
+    "title": "Write a C program to perform the following operations on two matrices: 1. Read two matrices A and B from the user. 2. Check whether the matrices can be added and multiplied. 3. Implement the following using separate functions and pointer-based 2D array access: Matrix Addition, Matrix Multiplication, Displaying a matrix. 4. Display appropriate error messages if addition or multiplication is not possible. Also write an algorithm or draw a flowchart.",
+    "unit": "4",
+    "topic": "Introduction to Pointers",
+    "tag": "ESE-P-2025-Q3",
+    "marks": "20"
+  },
+  {
+    "title": "Write a C program using pointers and functions to: 1. Read N integers from the user and store them in an array. 2. Pass the base address of the array and its size to a function named process(). 3. The function must, using pointers only, find the minimum element and compute the sum. 4. Return these results to the main function. 5. Display the results in a clear format. You must use pointer arithmetic (e.g., *(ptr + i)) inside the function. Also write an algorithm or draw a flowchart.",
+    "unit": "4",
+    "topic": "Introduction to Pointers",
+    "tag": "ESE-P-2025-Q4-i",
+    "marks": "10"
+  },
+  {
+    "title": "Write a C program that: 1. Reads two integer numbers from the user. 2. Uses a function to swap the values of the two numbers. 3. The function must use pointers to swap the numbers (call by reference). 4. Displays the numbers before and after swapping. Also write an algorithm or draw a flowchart.",
+    "unit": "4",
+    "topic": "Introduction to Pointers",
+    "tag": "ESE-P-2025-Q4-ii",
+    "marks": "10"
+  },
+  {
+    "title": "Debug the program. Write a C program where the user selects a day of the week by entering a number from 1-7. Keep repeating the selection until the user wants to stop. Draw the solution table (Line no | Error | Explanation | Corrected code) in the answer sheet.\n\n 1. #include <stdio.h>\n 2. int main() {\n 3.     int choice, cont;\n 4.     do {\n 5.         printf(\"\\nSelect a day of the week:\\n\");\n 6.         printf(\"1. Monday\\n\");\n 7.         printf(\"2. Tuesday\\n\");\n 8.         printf(\"3. Wednesday\\n\");\n 9.         printf(\"4. Thursday\\n\");\n10.         printf(\"5. Friday\\n\");\n11.         printf(\"6. Saturday\\n\");\n12.         printf(\"7. Sunday\\n\");\n13.         printf(\"Enter your choice (1-7): \");\n14.         scanf(\"%d\", choice);\n15.         switch(choice) {\n16.             case 1: printf(\"You selected: Monday\\n\"); break;\n17.             case 2: printf(\"You selected: Tuesday\\n\"); break;\n18.             case 3: printf(\"You selected: Wednesday\\n\"); break;\n19.             case 4: printf(\"You selected: Thursday\\n\"); break;\n20.             case 5: printf(\"You selected: Friday\\n\");\n21.             case 6: printf(\"You selected: Saturday\\n\"); break;\n22.             case 7: printf(\"You selected: Sunday\\n\"); break;\n23.             ____: printf(\"Invalid choice! Please enter between 1-7.\\n\");\n24.         }\n25.         printf(\"Do you want to continue? (1 = Yes, 0 = No): \");\n26.         scanf(\"%d\", &cont);\n27.     } while(cont = 100);\n28.     printf(\"Program ended.\\n\");\n29.     return 0;\n30. }",
+    "unit": "2",
+    "topic": "Decision Making and Branching Control Structures",
+    "tag": "ESE-R-2025-Q1",
+    "marks": "10"
+  },
+  {
+    "title": "Write a program using a structure Product to store product ID, product name, and price for 5 products. Display all product details on the screen. Create a function to calculate the total inventory value and find the costliest product. Also write the algorithm OR draw the flowchart.",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "ESE-R-2025-Q2-i",
+    "marks": "20"
+  },
+  {
+    "title": "Write a program to store monthly expenses under 4 categories (Food, Transport, Bills, Others) for 3 months using a two-dimensional array. (i) Write functions to read and display the values in a table. (ii) Calculate the total expense in each category. (iii) Calculate the total expense in each month. Also write the algorithm OR draw the flowchart.",
+    "unit": "3",
+    "topic": "Arrays: 1-D, Multidimensional, Declaration, Initialization, Reading and Displaying",
+    "tag": "ESE-R-2025-Q3",
+    "marks": "20"
+  },
+  {
+    "title": "Write a program that reads two values x and y and uses a recursive function to compute x^y. Also write the algorithm OR draw the flowchart.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "ESE-R-2025-Q4-i",
+    "marks": "10"
+  },
+  {
+    "title": "Copy Array Elements Using Pointers. Write a program that: (i) Accepts n from the user. (ii) Reads n integers into an array A. (iii) Uses pointers to copy all elements from array A to array B (no indexing allowed). (iv) Displays array B. Also write the algorithm OR draw the flowchart.",
+    "unit": "4",
+    "topic": "Introduction to Pointers",
+    "tag": "ESE-R-2025-Q4-ii",
+    "marks": "10"
+  },
+  {
+    "title": "The given program contains compiler errors, logical errors, syntax issues, or missing statements (spanning multiple lines). 1. Identify and explain the errors. 2. Provide the corrected code in the format: Line no | Error | Explanation | Corrected code. (Fill the blanks at lines 23 and 26 as well.)\n\n 1. #include <stdio.h>\n 2.\n 3. #define MAX_SIZE=100;\n 4.\n 5. void main()\n 6. {\n 7. char str[MAX_SIZE],search[MAX_SIZE];\n 8. int count;\n 9. printf(\"Enter any string: \");\n10. gets(str);\n11. printf(\"Enter word to search occurrences: \");\n12. gets(search);\n13. count = countoccurences(str, search);\n14. printf(\"Total occurrences of %c: %d\", search, count);\n15. }\n16. int countoccurences(int *str, int *search)\n17. {\n18. int i, j, found, count;\n19. int stringlength, searchlength;\n20. stringlength = strlen(str);\n21. searchlength = strlen(search);\n22. count = 0;\n23. for(i=0; i <= ______; i++)\n24. {\n25. found = 1;\n26. for(j=0; j< ______ ; j++)\n27. { if(str[i + j] != search[j])\n28. { found = 0;\n29. break; }}\n30. if(found == 1)\n31. count++; }\n32. return count;}",
+    "unit": "3",
+    "topic": "Character Arrays and Strings",
+    "tag": "ESE-S-2025-Q1",
+    "marks": "10"
+  },
+  {
+    "title": "Create an array of structures to specify data of customers in a bank. The data to be stored is: Account number, Name, Balance in account. Assume a maximum of 50 customers in the bank. Also draw a flowchart or write an algorithm. (a) Write a function to print the Account number and name of each customer with balance below Rs. 100. (b) If a customer requests a withdrawal or deposit, it is given in the form: Acct. no, amount, code (1 for deposit, 0 for withdrawal); otherwise display the message: \"The balance is insufficient for the specified withdrawal\".",
+    "unit": "4",
+    "topic": "Structures and Unions",
+    "tag": "ESE-S-2025-Q2",
+    "marks": "20"
+  },
+  {
+    "title": "Write a program to obtain the transpose of a 3 x 3 matrix and also perform the sum of diagonal elements. Make a function named Transpose. Also draw a flowchart or write an algorithm. Note: The transpose of a matrix is obtained by exchanging the elements of each row with the elements of the corresponding column.",
+    "unit": "3",
+    "topic": "Arrays: 1-D, Multidimensional, Declaration, Initialization, Reading and Displaying",
+    "tag": "ESE-S-2025-Q3",
+    "marks": "20"
+  },
+  {
+    "title": "A N-digit positive integer is entered through the keyboard. Write a C program and build a function to calculate the product of digits of the N-digit number using recursion. Also draw a flowchart or write an algorithm.",
+    "unit": "4",
+    "topic": "User Defined Functions",
+    "tag": "ESE-S-2025-Q4-i",
+    "marks": "10"
+  },
+  {
+    "title": "Write a program to reverse the string stored in the following string: char *s[ ] = \"To err is human\". Also draw a flowchart or write an algorithm.",
+    "unit": "3",
+    "topic": "Character Arrays and Strings",
+    "tag": "ESE-S-2025-Q4-ii",
+    "marks": "10"
+  }
+]

@@ -7,10 +7,11 @@ import {
   ALL_OUTCOMES,
   readFilters,
   filterQuestions,
+  matchesSource,
   filterSuffix,
 } from "@/lib/question-filters";
 import { TopicPicker } from "@/components/topic-picker";
-import { paperNames } from "@/lib/chemistry";
+import { examPath } from "@/lib/catalog";
 import { Sky, SaveButton, Progress } from "@/components/study";
 import { useRouter } from "next/navigation";
 import {
@@ -42,7 +43,6 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { PasswordField } from "@/components/password-field";
 import {
-  getSourceGroup,
   getSourceGroupOrder,
   STATUS_LABEL,
   type Question,
@@ -51,7 +51,7 @@ import {
 import {
   ArrowUpRight,
   Clock3,
-  FlaskConical,
+  FlaskConical, Atom, Calculator, Zap, DraftingCompass, CodeXml,
   CheckCircle2,
   Layers,
   LogIn,
@@ -63,7 +63,8 @@ import {
 } from "lucide-react";
 
 const subjectIcons: Record<string, typeof Layers> = {
-  "/chemistry": FlaskConical,
+  "/chemistry": FlaskConical, "/maths": Calculator, "/physics": Atom,
+  "/bee": Zap, "/drawing": DraftingCompass, "/spm": CodeXml,
 };
 
 type NoticeTone = "info" | "error";
@@ -114,7 +115,8 @@ function AccountMenu({ email, signOut }: { email?: string; signOut: () => void }
 }
 
 function QuestionBank() {
-  const initial = readFilters(useSearchParams());
+  const path = usePathname();
+  const initial = readFilters(useSearchParams(), path);
   const router = useRouter();
   const [onlySaved, setOnlySaved] = useState(initial.saved);
   const [expanded, setExpanded] = useState(
@@ -141,9 +143,11 @@ function QuestionBank() {
     window.addEventListener("keydown", shortcut);
     return () => window.removeEventListener("keydown", shortcut);
   }, []);
-  const path = usePathname();
   const subject = subjects.find((item) => item.path === path) ?? subjects[0];
   const rows = subject.rows;
+  const paperNames = subject.papers;
+  const facets = useMemo(() => [...new Set(rows.map(row => row.kind))]
+    .sort((a, b) => a.localeCompare(b, "en", {numeric: true})), [rows]);
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup" | "reset">(
@@ -258,7 +262,7 @@ function QuestionBank() {
   useEffect(() => {
     if (!authReady) return;
     const refresh = () =>
-      setQuestions(subjectQuestions(rows, session?.user.id));
+      setQuestions(subjectQuestions(rows, session?.user.id, sourceFilter));
     refresh();
     setLoading(false);
     window.addEventListener("storage", refresh);
@@ -267,26 +271,14 @@ function QuestionBank() {
       window.removeEventListener("storage", refresh);
       window.removeEventListener("pageshow", refresh);
     };
-  }, [authReady, rows, session?.user.id]);
+  }, [authReady, rows, session?.user.id, sourceFilter]);
 
-  const sourceQuestions = useMemo(() => questions.filter(q =>
-    sourceFilter === ALL_SOURCES ||
-    getSourceGroup(q.source_tag) === sourceFilter ||
-    q.source_tag?.includes(" · " + sourceFilter + " · ")
-  ), [questions, sourceFilter]);
-
-  const sourceGroups = useMemo(
-    () =>
-      [
-        ...new Set(
-          questions
-            .map((q) => getSourceGroup(q.source_tag))
-            .filter((group): group is string => Boolean(group)),
-        ),
-      ].sort((a, b) => getSourceGroupOrder(a) - getSourceGroupOrder(b)),
-    [questions],
-  );
-
+  const sourceQuestions = useMemo(() =>
+    questions.filter(q => matchesSource(q, sourceFilter)), [questions, sourceFilter]);
+  const sourceGroups = useMemo(() =>
+    [...new Set(questions.map(q => q.unit))]
+      .filter(group => subject.path !== "/drawing" || group.startsWith("Sheet "))
+      .sort((a,b) => getSourceGroupOrder(a) - getSourceGroupOrder(b)), [questions, subject]);
   const filters = useMemo(
     () => ({
       saved: onlySaved,
@@ -368,7 +360,7 @@ function QuestionBank() {
     }
   }
 
-  const paperIndex = paperNames.indexOf(sourceFilter);
+  const exam = examPath(subject, sourceFilter);
 
   function clearFilters() {
     setOnlySaved(false);
@@ -514,7 +506,7 @@ function QuestionBank() {
           <div className="top-actions">
             <Link
               className="exam-link"
-              href={paperIndex >= 0 ? `/exam?subject=paper-${paperIndex}` : `/exam?subject=${subject.path.slice(1)}`}
+              href={"/exam?subject=" + exam.slice(1)}
             >
               <Timer size={18} aria-hidden /> Exam mode
             </Link>
@@ -569,7 +561,7 @@ function QuestionBank() {
                     aria-current={item === subject ? "page" : undefined}
                   >
                     <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
-                    <span>{item.name}</span>
+                    <span title={item.title}>{item.name}</span>
                   </Link>
                 );
               })}
@@ -605,7 +597,7 @@ function QuestionBank() {
           <section
             id="questions"
             className="question-section"
-            aria-label={subject.name}
+            aria-label={subject.title}
           >
             <div className="tools">
               <label className="search-box">
@@ -625,7 +617,20 @@ function QuestionBank() {
                   placeholder="Search questions or topics…"
                 />
               </label>
-              <TopicPicker questions={sourceQuestions} value={topicFilter} onChange={setTopicFilter} />
+              <TopicPicker
+                groupLabel={subject.facet === "Marks" ? "By paper" : subject.path === "/drawing"
+                  ? "By source" : subject.path === "/spm" ? "By module" : "By unit"}
+                questions={sourceQuestions}
+                value={topicFilter}
+                onChange={(topic, group) => {
+                  if (group && (subject.facet === "Marks" || subject.path === "/drawing") &&
+                      (sourceFilter === ALL_SOURCES || sourceFilter === "ese-only")) {
+                    setSourceFilter(group);
+                    setExpanded(true);
+                  }
+                  setTopicFilter(topic);
+                }}
+              />
               <button
                 className="secondary-btn refine"
                 aria-controls="more"
@@ -646,16 +651,17 @@ function QuestionBank() {
             </div>
             <div id="more" className="more" hidden={!expanded}>
               <label className="select-wrap source-select">
-                Unit or paper
+                {subject.source} or paper
                 <select
                   aria-label="Filter by source"
                   value={sourceFilter}
                   onChange={(e) => chooseSource(e.target.value)}
                 >
-                  <option value="all">All units and papers</option>
-                  <optgroup label="Syllabus units">
+                  <option value="all">All {subject.source.toLowerCase()}s and papers</option>
+                  {["/drawing", "/spm"].includes(subject.path) && <option value="ese-only">ESE only</option>}
+                  <optgroup label={subject.source + "s"}>
                     {sourceGroups.map((name, i) => (
-                      <option key={name} value={name}>Unit {i + 1} · {name}</option>
+                      <option key={name} value={name}>{subject.source === "Unit" && name !== "Earlier syllabus" ? "Unit " + (i+1) + " · " : ""}{name}</option>
                     ))}
                   </optgroup>
                   <optgroup label="Exam papers">
@@ -664,15 +670,14 @@ function QuestionBank() {
                 </select>
               </label>
               <label className="select-wrap">
-                Type
+                {subject.facet}
                 <select
-                  aria-label="Filter by type"
+                  aria-label={"Filter by " + subject.facet.toLowerCase()}
                   value={outcomeFilter}
                   onChange={(e) => setOutcomeFilter(e.target.value)}
                 >
-                  <option value="all">All types</option>
-                  <option value="Numerical">Numerical</option>
-                  <option value="Theory">Theory</option>
+                  <option value="all">{subject.facet === "Marks" ? "All marks" : "All " + subject.facet.toLowerCase() + "s"}</option>
+                  {facets.map(value => <option key={value} value={value}>{value}</option>)}
                 </select>
               </label>
               <label className="select-wrap sort-select-wrap">
@@ -685,8 +690,8 @@ function QuestionBank() {
                     setSortOrder(e.target.value as "recent" | "sheet")
                   }
                 >
-                  <option value="sheet">Module order</option>
-                  <option value="recent">Newest papers first</option>
+                  <option value="sheet">{subject.path === "/chemistry" || subject.source === "Module" ? "Module order" : "Source order"}</option>
+                  <option value="recent">{subject.path === "/bee" ? "Bank order" : "Newest papers first"}</option>
                 </select>
               </label>
               <label className="select-wrap">
@@ -760,6 +765,7 @@ function QuestionBank() {
                     <div className="problem-cell" role="cell">
                       <Link
                         href={`/questions/${question.id}${suffix}`}
+                        prefetch={false}
                         className="problem-link"
                       >
                         <div className="problem-title">

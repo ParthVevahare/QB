@@ -1,8 +1,9 @@
 "use client";
 
+import { QuestionMedia } from "@/components/question-media";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,7 +19,6 @@ import type { ExamPaper } from "@/lib/exam-papers";
 const Comparison = lazy(() => import("./comparison"));
 
 const duration = 120 * 60_000;
-const key = "qb:chemistry:attempt:v1";
 type Attempt = {
   minutes?: number;
   path: string;
@@ -103,6 +103,7 @@ function Overlay({
 }
 
 export default function Exam({ papers }: { papers: ExamPaper[] }) {
+  const key = "qb:" + papers[0].subject.slice(1) + ":attempt:v1";
   const initial = useSearchParams().get("subject");
   const [minutes, setMinutes] = useState(120);
   const [selected, select] = useState(
@@ -149,9 +150,9 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
       setStorageError(true);
     }
     setReady(true);
-  }, [papers]);
+  }, [papers, key]);
 
-  function persist(next: Attempt | null) {
+  const persist = useCallback((next: Attempt | null) => {
     try {
       if (next) sessionStorage.setItem(key, JSON.stringify(next));
       else sessionStorage.removeItem(key);
@@ -159,7 +160,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
     } catch {
       setStorageError(true);
     }
-  }
+  }, [key]);
 
   function save(next: Attempt | null) {
     setAttempt(next);
@@ -169,7 +170,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
   // Keep expired attempts locked even if the system clock changes before a reload.
   useEffect(() => {
     if (attempt?.clock.state === "finished") persist(attempt);
-  }, [attempt]);
+  }, [attempt, persist]);
 
   useEffect(() => {
     if (clock?.state !== "running") return;
@@ -234,7 +235,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
     return (
       <main className={attempt ? "exam-lobby exam-result" : "exam-lobby"}>
         <header>
-          <Link className="back-link" href="/chemistry">
+          <Link className="back-link" href={paper.subject}>
             <ArrowLeft size={16} /> Question bank
           </Link>
           <ThemeToggle />
@@ -347,9 +348,9 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
               </>
             ) : (
               <>
-                <h2>Choose a Chemistry paper</h2>
+                <h2>{paper.title} · Choose a paper</h2>
                 <p>{paper.selection
-                  ? "Syllabus selection · " + paper.groups.flatMap(group => group.parts).length + " parts in original question order. Out-of-syllabus parts are omitted."
+                  ? "Practice selection · " + paper.groups.flatMap(group => group.parts).length + " parts in original question order."
                   : "50 marks · 5 questions with internal choices"}</p>
                 <fieldset className="paper-options">
                   <legend className="visually-hidden">Exam paper</legend>
@@ -416,7 +417,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
         <article className="exam-sheet">
           <header>
             <h1>{paper.name}</h1>
-            <p>{paper.selection ? "Syllabus selection · Original numbering" : "SVU2025 · 316U06C103"}</p>
+            <p>{paper.selection ? "Practice selection · Original numbering" : paper.scheme}</p>
             <div>
               <span>
                 Time allowed{" "}
@@ -452,6 +453,7 @@ export default function Exam({ papers }: { papers: ExamPaper[] }) {
                       <span>{part.title}</span>
                       {part.marks && <strong>{part.marks}</strong>}
                     </label>
+                    <QuestionMedia item={part} />
                     <textarea
                       id={ref}
                       aria-label={"Answer " + ref}

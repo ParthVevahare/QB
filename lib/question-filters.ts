@@ -1,7 +1,7 @@
-import { paperNames, resolvePaperName } from "./paper-names";
+import { physicsNames } from "./catalog";
+import { resolvePaperName } from "./paper-names";
 import {
   compareQuestionOrder,
-  getSourceGroup,
   type Question,
   type Status,
 } from "./questions";
@@ -21,14 +21,16 @@ export type Filters = {
   sortOrder: "recent" | "sheet";
 };
 
-export function readFilters(params: Pick<URLSearchParams, "get">): Filters {
+export function readFilters(params: Pick<URLSearchParams, "get">, subject = ""): Filters {
+  const source = params.get("source") || ALL_SOURCES;
+  const outcome = params.get("outcome") || ALL_OUTCOMES;
   const status = params.get("progress");
   return {
     saved: params.get("saved") === "1",
     query: params.get("q") ?? "",
     topicFilter: params.get("topic") || ALL_TOPICS,
-    sourceFilter: resolvePaperName(params.get("source") || ALL_SOURCES),
-    outcomeFilter: ["Numerical", "Theory"].includes(params.get("outcome") ?? "") ? params.get("outcome")! : ALL_OUTCOMES,
+    sourceFilter: subject === "/physics" ? physicsNames[source] ?? source : resolvePaperName(source),
+    outcomeFilter: /^\d+$/.test(outcome) ? outcome + " marks" : outcome,
     statusFilter:
       status === "solved" || status === "unsolved" || status === "attempted"
         ? status
@@ -51,6 +53,11 @@ export function filterSuffix(filters: Filters) {
     params.set("progress", filters.statusFilter);
   if (filters.sortOrder === "recent") params.set("sort", "recent");
   return params.size ? "?" + params.toString() : "";
+}
+
+export function matchesSource(q: Question, source: string) {
+  return source === ALL_SOURCES || source === q.unit || q.papers.includes(source) ||
+    (source === "ese-only" && q.papers.some(p => p.startsWith("ESE ")));
 }
 
 export function filterQuestions(questions: Question[], filters: Filters) {
@@ -76,14 +83,16 @@ export function filterQuestions(questions: Question[], filters: Filters) {
       words.every((word) => searchable.includes(word)) &&
       (topicFilter === ALL_TOPICS || q.topics.includes(topicFilter)) &&
       (statusFilter === ALL_STATUS || q.status === statusFilter) &&
-      (sourceFilter === ALL_SOURCES ||
-        getSourceGroup(q.source_tag) === sourceFilter ||
-        q.source_tag?.includes(" · " + sourceFilter + " · ")) &&
+      matchesSource(q, sourceFilter) &&
       (outcomeFilter === ALL_OUTCOMES || q.kind === outcomeFilter)
     );
   });
-  if (paperNames.includes(sourceFilter)) return matches.sort((a, b) => (a.question_number ?? 0) - (b.question_number ?? 0));
-  if (sortOrder === "sheet") return matches.sort(compareQuestionOrder);
-  const order = ["kt26", "old26", "ese25", "old25", "old24"];
-  return matches.sort((a,b) => order.indexOf(a.id.split("-")[1]) - order.indexOf(b.id.split("-")[1]));
+  if (matches[0]?.papers.includes(sourceFilter)) return matches.sort((a, b) => (a.question_number ?? 0) - (b.question_number ?? 0));
+  if (sortOrder === "sheet") {
+    if (/^(ep-|am1-|ed-)/.test(matches[0]?.id ?? "")) return matches;
+    return matches.sort(compareQuestionOrder);
+  }
+  if (matches[0]?.id.startsWith("bee-")) return matches;
+  const year = (q: Question) => Number(q.papers[0]?.match(/20\d\d/)?.[0] ?? 0);
+  return matches.sort((a,b) => year(b) - year(a));
 }

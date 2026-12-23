@@ -41,6 +41,20 @@ function wave(x: number, y: number, length: number) {
 type Figure = { title: string; description: string; height: number; draw: () => ReactNode };
 
 const diagrams = {
+  polarization: {
+    title: "Polarizability versus frequency",
+    description: "Schematic response without resonance peaks. Each label names the contribution lost at that drop as frequency increases.",
+    height: 285,
+    draw: () => <>
+      {arrow(38,237,468,237,ink)}{arrow(38,237,38,15,ink)}
+      {label(20,29,"α")}{label(250,271,"Frequency (log scale)")}
+      {line("M38 43H80C110 43 90 91 120 91H186C216 91 196 139 226 139H282C312 139 292 187 322 187H390C420 187 400 235 430 235H458",teal,undefined,3)}
+      {label(115,62,"Space charge",muted,"start")}
+      {label(221,110,"Orientation",muted,"start")}
+      {label(317,158,"Ionic",muted,"start")}
+      {label(395,218,"Electronic",muted,"end")}
+    </>,
+  },
   coating: {
     title: "Reflections from a quarter-wave coating",
     description: "Light enters from air. Ray 1 reflects at the coating surface. Ray 2 crosses the coating, reflects at the glass and returns through the coating. The rays are separated slightly for clarity.",

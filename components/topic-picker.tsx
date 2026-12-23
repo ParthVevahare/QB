@@ -1,20 +1,24 @@
 import { useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, ChevronRight, X } from "lucide-react";
 import { ALL_TOPICS } from "@/lib/question-filters";
-import { getSourceGroup, getSourceGroupOrder, type Question } from "@/lib/questions";
+import { getSourceGroupOrder, type Question } from "@/lib/questions";
 
 function indexTopics(questions: Question[]) {
   const totals = new Map<string, { solved: number; total: number }>();
-  const units = new Map<string, Set<string>>();
+  const units = new Map<string, Map<string, { solved: number; total: number }>>();
   for (const q of questions) {
-    const unit = getSourceGroup(q.source_tag) ?? "Other topics";
+    const unit = q.id.startsWith("ep-") || q.id.startsWith("am1-") || q.unit === q.kind ? q.papers[0] : q.unit;
     for (const name of new Set(q.topics)) {
       const count = totals.get(name) ?? { solved: 0, total: 0 };
       count.total++;
       if (q.status === "solved") count.solved++;
       totals.set(name, count);
-      if (!units.has(unit)) units.set(unit, new Set());
-      units.get(unit)!.add(name);
+      if (!units.has(unit)) units.set(unit, new Map());
+      const topics = units.get(unit)!;
+      const local = topics.get(name) ?? { solved: 0, total: 0 };
+      local.total++;
+      if (q.status === "solved") local.solved++;
+      topics.set(name, local);
     }
   }
   const names = [...totals.keys()].sort((a, b) => a.localeCompare(b));
@@ -22,10 +26,11 @@ function indexTopics(questions: Question[]) {
   return { totals, names, groups };
 }
 
-export function TopicPicker({ questions, value, onChange }: {
+export function TopicPicker({ questions, value, onChange, groupLabel = "By unit" }: {
   questions: Question[];
+  groupLabel?: string;
   value: string;
-  onChange: (topic: string) => void;
+  onChange: (topic: string, group?: string) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [flat, setFlat] = useState(false);
@@ -35,11 +40,10 @@ export function TopicPicker({ questions, value, onChange }: {
   const matches = names.filter(name => name.toLowerCase().includes(query));
   const active = totals.get(value);
 
-  function option(name: string) {
-    const count = totals.get(name);
+  function option(name: string, group?: string, count = totals.get(name)) {
     return (
       <button key={name} type="button" aria-pressed={value === name}
-        onClick={() => { onChange(name); dialog.current?.close(); }}>
+        onClick={() => { onChange(name, group); dialog.current?.close(); }}>
         <span>{name}</span>
         {value === name && <Check size={16} aria-hidden />}
         {count && <small>{count.solved}/{count.total}<span className="visually-hidden"> completed</span></small>}
@@ -64,20 +68,20 @@ export function TopicPicker({ questions, value, onChange }: {
           <input type="search" aria-label="Find a topic" placeholder="Find a topic or section…"
             value={search} onChange={e => setSearch(e.target.value)} />
           <div>
-            <button type="button" aria-pressed={!flat} onClick={() => setFlat(false)}>By unit</button>
+            <button type="button" aria-pressed={!flat} onClick={() => setFlat(false)}>{groupLabel}</button>
             <button type="button" aria-pressed={flat} onClick={() => setFlat(true)}>Flat list</button>
           </div>
           <small>Completed</small>
         </div>
         <div className="topic-list" key={String(flat) + query}>
           {option(ALL_TOPICS)}
-          {flat ? matches.map(option) : groups.map(([unit, topics]) => {
+          {flat ? matches.map(name => option(name)) : groups.map(([unit, topics]) => {
             const children = (unit.toLowerCase().includes(query) ? names : matches).filter(name => topics.has(name));
             if (!children.length) return null;
             return (
               <details key={unit} open={!!query || groups.length === 1 || topics.has(value)}>
                 <summary><ChevronRight size={16} aria-hidden />{unit}<small>{children.length} {children.length === 1 ? "topic" : "topics"}</small></summary>
-                <div>{children.map(option)}</div>
+                <div>{children.map(name => option(name, unit, topics.get(name)))}</div>
               </details>
             );
           })}

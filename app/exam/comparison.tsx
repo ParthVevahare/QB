@@ -1,3 +1,4 @@
+import { QuestionMedia } from "@/components/question-media";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SolutionSteps } from "@/components/solution-steps";
@@ -13,7 +14,7 @@ export default function Comparison({ paper, answers }: Props) {
   const [index, setIndex] = useState(() => Math.max(0, parts.findIndex(part => answers[part.ref]?.trim())));
   const part = parts[index];
   const answer = answers[part.ref];
-  const solution = subjects[0].rows
+  const solution = subjects.find(s => s.path === paper.subject)?.rows
     .find(row => row.id === part.id)?.solution;
 
   return <>
@@ -31,6 +32,7 @@ export default function Comparison({ paper, answers }: Props) {
     <div className="review-question" aria-live="polite">
       <strong>{part.ref}{part.marks && " · " + part.marks + " marks"}</strong>
       <p>{part.title}</p>
+      <QuestionMedia item={part} />
     </div>
     <div className="review-columns" key={part.ref}>
       <section className="review-response">

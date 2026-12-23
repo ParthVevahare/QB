@@ -1,0 +1,6849 @@
+[
+  {
+    "id": "bee-s00-05",
+    "ref": "1.9 Ex 5",
+    "topic": "1.2 Parallel conductors",
+    "title": "Find the copper wire diameter from parallel branch currents",
+    "kind": "Numerical",
+    "page": "1.9 Ex 5",
+    "question": [
+      "s00-05-q-23"
+    ],
+    "answer": [
+      "s00-05-a-23"
+    ]
+  },
+  {
+    "id": "bee-s01-01",
+    "ref": "1.13 Ex 1",
+    "topic": "1.2 Series and parallel",
+    "title": "Equivalent resistance between A and B · Fig. 1.17",
+    "kind": "Numerical",
+    "page": "1.13 Ex 1",
+    "question": [
+      "s01-01-q-27"
+    ],
+    "answer": [
+      "s01-01-a-27"
+    ]
+  },
+  {
+    "id": "bee-s01-02",
+    "ref": "1.14 Ex 2",
+    "topic": "1.2 Series and parallel",
+    "title": "Reduce the network between A and B · Fig. 1.21",
+    "kind": "Numerical",
+    "page": "1.14 Ex 2",
+    "question": [
+      "s01-02-q-28"
+    ],
+    "answer": [
+      "s01-02-a-28"
+    ]
+  },
+  {
+    "id": "bee-s01-03",
+    "ref": "1.14 Ex 3",
+    "topic": "1.2 Series and parallel",
+    "title": "Equivalent resistance of the resistor loop · Fig. 1.23",
+    "kind": "Numerical",
+    "page": "1.14 Ex 3",
+    "question": [
+      "s01-03-q-28"
+    ],
+    "answer": [
+      "s01-03-a-28",
+      "s01-03-a-29"
+    ]
+  },
+  {
+    "id": "bee-05",
+    "ref": "1.15 Ex 4",
+    "topic": "1.2 Series and parallel",
+    "title": "Count the parallel resistors",
+    "kind": "Numerical",
+    "page": "1.15 Ex 4",
+    "question": [
+      "s01-04-q-29"
+    ],
+    "answer": [
+      "s01-04-a-29"
+    ]
+  },
+  {
+    "id": "bee-s01-05",
+    "ref": "1.16 Ex 5",
+    "topic": "1.2 Series and parallel",
+    "title": "Equivalent resistance across the terminals · Fig. 1.19",
+    "kind": "Numerical",
+    "page": "1.16 Ex 5",
+    "question": [
+      "s01-05-q-30"
+    ],
+    "answer": [
+      "s01-05-a-30"
+    ]
+  },
+  {
+    "id": "bee-s01-06",
+    "ref": "1.16 Ex 6",
+    "topic": "1.2 Series and parallel",
+    "title": "Current delivered by the source · Fig. 1.26",
+    "kind": "Numerical",
+    "page": "1.16 Ex 6",
+    "question": [
+      "s01-06-q-30"
+    ],
+    "answer": [
+      "s01-06-a-31"
+    ]
+  },
+  {
+    "id": "bee-s01-07",
+    "ref": "1.17 Ex 7",
+    "topic": "1.2 Series and parallel",
+    "title": "Open and short circuits in a parallel bank · Fig. 1.28",
+    "kind": "Numerical",
+    "page": "1.17 Ex 7",
+    "question": [
+      "s01-07-q-31"
+    ],
+    "answer": [
+      "s01-07-a-32"
+    ]
+  },
+  {
+    "id": "bee-06",
+    "ref": "1.18 Ex 8",
+    "topic": "1.2 Series and parallel",
+    "title": "Series resistance and loss for a lamp",
+    "kind": "Numerical",
+    "page": "1.18 Ex 8",
+    "question": [
+      "s01-08-q-32"
+    ],
+    "answer": [
+      "s01-08-a-32",
+      "s01-08-a-33"
+    ]
+  },
+  {
+    "id": "bee-s01-09",
+    "ref": "1.19 Ex 9",
+    "topic": "1.2 Series and parallel",
+    "title": "Two lamps of different wattages in series",
+    "kind": "Numerical",
+    "page": "1.19 Ex 9",
+    "question": [
+      "s01-09-q-33"
+    ],
+    "answer": [
+      "s01-09-a-33"
+    ]
+  },
+  {
+    "id": "bee-s01-10",
+    "ref": "1.19 Ex 10",
+    "topic": "1.2 Series and parallel",
+    "title": "Supply current for unequal lamps in series",
+    "kind": "Numerical",
+    "page": "1.19 Ex 10",
+    "question": [
+      "s01-10-q-33"
+    ],
+    "answer": [
+      "s01-10-a-34"
+    ]
+  },
+  {
+    "id": "bee-s02-01",
+    "ref": "2.3 Ex 1",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Unknown resistance from the specified voltage drop · Fig. 2.4",
+    "kind": "Numerical",
+    "page": "2.3 Ex 1",
+    "question": [
+      "s02-01-q-43"
+    ],
+    "answer": [
+      "s02-01-a-43"
+    ]
+  },
+  {
+    "id": "bee-s02-02",
+    "ref": "2.4 Ex 2",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Calculate three labelled currents · Fig. 2.5",
+    "kind": "Numerical",
+    "page": "2.4 Ex 2",
+    "question": [
+      "s02-02-q-44"
+    ],
+    "answer": [
+      "s02-02-a-44"
+    ]
+  },
+  {
+    "id": "bee-s02-03",
+    "ref": "2.5 Ex 3",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Currents in every branch · Fig. 2.7",
+    "kind": "Numerical",
+    "page": "2.5 Ex 3",
+    "question": [
+      "s02-03-q-45"
+    ],
+    "answer": [
+      "s02-03-a-45",
+      "s02-03-a-46"
+    ]
+  },
+  {
+    "id": "bee-s02-04",
+    "ref": "2.6 Ex 4",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Determine the branch currents · Fig. 2.9",
+    "kind": "Numerical",
+    "page": "2.6 Ex 4",
+    "question": [
+      "s02-04-q-46"
+    ],
+    "answer": [
+      "s02-04-a-46",
+      "s02-04-a-47"
+    ]
+  },
+  {
+    "id": "bee-s02-05",
+    "ref": "2.7 Ex 5",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Potential difference between x and y · Fig. 2.11",
+    "kind": "Numerical",
+    "page": "2.7 Ex 5",
+    "question": [
+      "s02-05-q-47"
+    ],
+    "answer": [
+      "s02-05-a-47"
+    ]
+  },
+  {
+    "id": "bee-s02-06",
+    "ref": "2.8 Ex 6",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Voltage between A and B · Fig. 2.12",
+    "kind": "Numerical",
+    "page": "2.8 Ex 6",
+    "question": [
+      "s02-06-q-48"
+    ],
+    "answer": [
+      "s02-06-a-48"
+    ]
+  },
+  {
+    "id": "bee-s02-07",
+    "ref": "2.8 Ex 7",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Calculate the potential difference VAB · Fig. 2.14",
+    "kind": "Numerical",
+    "page": "2.8 Ex 7",
+    "question": [
+      "s02-07-q-48"
+    ],
+    "answer": [
+      "s02-07-a-49"
+    ]
+  },
+  {
+    "id": "bee-s02-08",
+    "ref": "2.9 Ex 8",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Voltage of A relative to B · Fig. 2.16",
+    "kind": "Numerical",
+    "page": "2.9 Ex 8",
+    "question": [
+      "s02-08-q-49"
+    ],
+    "answer": [
+      "s02-08-a-49",
+      "s02-08-a-50"
+    ]
+  },
+  {
+    "id": "bee-s02-09",
+    "ref": "2.10 Ex 9",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Determine the unknown resistance · Fig. 2.17",
+    "kind": "Numerical",
+    "page": "2.10 Ex 9",
+    "question": [
+      "s02-09-q-50"
+    ],
+    "answer": [
+      "s02-09-a-50",
+      "s02-09-a-51"
+    ]
+  },
+  {
+    "id": "bee-s02-10",
+    "ref": "2.11 Ex 10",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Battery charging and discharging resistances · Fig. 2.19",
+    "kind": "Numerical",
+    "page": "2.11 Ex 10",
+    "question": [
+      "s02-10-q-51"
+    ],
+    "answer": [
+      "s02-10-a-51",
+      "s02-10-a-52"
+    ]
+  },
+  {
+    "id": "bee-s02-11",
+    "ref": "2.12 Ex 11",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Battery currents as the resistance varies · Fig. 2.20",
+    "kind": "Numerical",
+    "page": "2.12 Ex 11",
+    "question": [
+      "s02-11-q-52"
+    ],
+    "answer": [
+      "s02-11-a-52",
+      "s02-11-a-53"
+    ]
+  },
+  {
+    "id": "bee-s02-12",
+    "ref": "2.13 Ex 12",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Determine the resistance R · Fig. 2.21",
+    "kind": "Numerical",
+    "page": "2.13 Ex 12",
+    "question": [
+      "s02-12-q-53"
+    ],
+    "answer": [
+      "s02-12-a-53",
+      "s02-12-a-54"
+    ]
+  },
+  {
+    "id": "bee-s02-13",
+    "ref": "2.14 Ex 13",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Find the ammeter reading · Fig. 2.23",
+    "kind": "Numerical",
+    "page": "2.14 Ex 13",
+    "question": [
+      "s02-13-q-54"
+    ],
+    "answer": [
+      "s02-13-a-54"
+    ]
+  },
+  {
+    "id": "bee-s02-14",
+    "ref": "2.14 Ex 14",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Find branch currents in the network · Fig. 2.25",
+    "kind": "Numerical",
+    "page": "2.14 Ex 14",
+    "question": [
+      "s02-14-q-54"
+    ],
+    "answer": [
+      "s02-14-a-55"
+    ]
+  },
+  {
+    "id": "bee-s02-15",
+    "ref": "2.15 Ex 15",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Resistance and current with zero current in OA · Fig. 2.27",
+    "kind": "Numerical",
+    "page": "2.15 Ex 15",
+    "question": [
+      "s02-15-q-55"
+    ],
+    "answer": [
+      "s02-15-a-56"
+    ]
+  },
+  {
+    "id": "bee-s02-16",
+    "ref": "2.17 Ex 16",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Current supplied by the battery · Fig. 2.29",
+    "kind": "Numerical",
+    "page": "2.17 Ex 16",
+    "question": [
+      "s02-16-q-57"
+    ],
+    "answer": [
+      "s02-16-a-57",
+      "s02-16-a-58"
+    ]
+  },
+  {
+    "id": "bee-s02-17",
+    "ref": "2.18 Ex 17",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Current in the 2 Ω resistor · Fig. 2.31",
+    "kind": "Numerical",
+    "page": "2.18 Ex 17",
+    "question": [
+      "s02-17-q-58"
+    ],
+    "answer": [
+      "s02-17-a-58"
+    ]
+  },
+  {
+    "id": "bee-s02-18",
+    "ref": "2.19 Ex 18",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Current in the 4 Ω resistor · Fig. 2.33",
+    "kind": "Numerical",
+    "page": "2.19 Ex 18",
+    "question": [
+      "s02-18-q-59"
+    ],
+    "answer": [
+      "s02-18-a-59"
+    ]
+  },
+  {
+    "id": "bee-s02-19",
+    "ref": "2.20 Ex 19",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Current in the 10 Ω resistor · Fig. 2.35",
+    "kind": "Numerical",
+    "page": "2.20 Ex 19",
+    "question": [
+      "s02-19-q-60"
+    ],
+    "answer": [
+      "s02-19-a-60"
+    ]
+  },
+  {
+    "id": "bee-s02-20",
+    "ref": "2.21 Ex 20",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Current supplied by each battery · Fig. 2.37",
+    "kind": "Numerical",
+    "page": "2.21 Ex 20",
+    "question": [
+      "s02-20-q-61"
+    ],
+    "answer": [
+      "s02-20-a-61"
+    ]
+  },
+  {
+    "id": "bee-s02-21",
+    "ref": "2.22 Ex 21",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Resistance required for 2 A · Fig. 2.39",
+    "kind": "Numerical",
+    "page": "2.22 Ex 21",
+    "question": [
+      "s02-21-q-62"
+    ],
+    "answer": [
+      "s02-21-a-62"
+    ]
+  },
+  {
+    "id": "bee-s02-22",
+    "ref": "2.23 Ex 22",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Current delivered by the 12 V battery · Fig. 2.41",
+    "kind": "Numerical",
+    "page": "2.23 Ex 22",
+    "question": [
+      "s02-22-q-63"
+    ],
+    "answer": [
+      "s02-22-a-63"
+    ]
+  },
+  {
+    "id": "bee-09",
+    "ref": "2.30 Ex 1",
+    "topic": "1.3 Mesh analysis",
+    "title": "Current in the 1 Ω resistor · Fig. 2.61",
+    "kind": "Numerical",
+    "page": "2.30 Ex 1",
+    "question": [
+      "s03-01-q-70"
+    ],
+    "answer": [
+      "s03-01-a-71"
+    ],
+    "note": "Use 0.50 A in the 1 Ω branch. The last line of the printed solution contradicts I₂ = 0.50 A."
+  },
+  {
+    "id": "bee-s03-02",
+    "ref": "2.31 Ex 2",
+    "topic": "1.3 Mesh analysis",
+    "title": "Current in the 5 Ω resistor · Fig. 2.63",
+    "kind": "Numerical",
+    "page": "2.31 Ex 2",
+    "question": [
+      "s03-02-q-71"
+    ],
+    "answer": [
+      "s03-02-a-72",
+      "s03-02-a-73"
+    ]
+  },
+  {
+    "id": "bee-s03-03",
+    "ref": "2.33 Ex 3",
+    "topic": "1.3 Mesh analysis",
+    "title": "Current in the 2 Ω resistor · Fig. 2.65",
+    "kind": "Numerical",
+    "page": "2.33 Ex 3",
+    "question": [
+      "s03-03-q-73"
+    ],
+    "answer": [
+      "s03-03-a-73",
+      "s03-03-a-74"
+    ]
+  },
+  {
+    "id": "bee-s03-04",
+    "ref": "2.34 Ex 4",
+    "topic": "1.3 Mesh analysis",
+    "title": "Current in the 5 Ω resistor · Fig. 2.67",
+    "kind": "Numerical",
+    "page": "2.34 Ex 4",
+    "question": [
+      "s03-04-q-74"
+    ],
+    "answer": [
+      "s03-04-a-74",
+      "s03-04-a-75"
+    ]
+  },
+  {
+    "id": "bee-s03-05",
+    "ref": "2.35 Ex 5",
+    "topic": "1.3 Mesh analysis",
+    "title": "Current in the 4 Ω resistor · Fig. 2.69",
+    "kind": "Numerical",
+    "page": "2.35 Ex 5",
+    "question": [
+      "s03-05-q-75"
+    ],
+    "answer": [
+      "s03-05-a-75",
+      "s03-05-a-76"
+    ]
+  },
+  {
+    "id": "bee-s03-06",
+    "ref": "2.36 Ex 6",
+    "topic": "1.3 Mesh analysis",
+    "title": "Current supplied by the battery · Fig. 2.71",
+    "kind": "Numerical",
+    "page": "2.36 Ex 6",
+    "question": [
+      "s03-06-q-76"
+    ],
+    "answer": [
+      "s03-06-a-76",
+      "s03-06-a-77"
+    ]
+  },
+  {
+    "id": "bee-s03-07",
+    "ref": "2.37 Ex 7",
+    "topic": "1.3 Mesh analysis",
+    "title": "Source voltage for zero current I₁ · Fig. 2.72",
+    "kind": "Numerical",
+    "page": "2.37 Ex 7",
+    "question": [
+      "s03-07-q-77"
+    ],
+    "answer": [
+      "s03-07-a-77",
+      "s03-07-a-78"
+    ]
+  },
+  {
+    "id": "bee-s03-08",
+    "ref": "2.38 Ex 8",
+    "topic": "1.3 Mesh analysis",
+    "title": "Current in the 10 Ω branch · Fig. 2.73",
+    "kind": "Numerical",
+    "page": "2.38 Ex 8",
+    "question": [
+      "s03-08-q-78"
+    ],
+    "answer": [
+      "s03-08-a-78",
+      "s03-08-a-79"
+    ]
+  },
+  {
+    "id": "bee-s03-09",
+    "ref": "2.39 Ex 9",
+    "topic": "1.3 Mesh analysis",
+    "title": "Current through 2 Ω · Fig. 2.75",
+    "kind": "Numerical",
+    "page": "2.39 Ex 9",
+    "question": [
+      "s03-09-q-79"
+    ],
+    "answer": [
+      "s03-09-a-79"
+    ]
+  },
+  {
+    "id": "bee-s03-10",
+    "ref": "2.40 Ex 10",
+    "topic": "1.3 Mesh analysis",
+    "title": "Three mesh currents · Fig. 2.76",
+    "kind": "Numerical",
+    "page": "2.40 Ex 10",
+    "question": [
+      "s03-10-q-80"
+    ],
+    "answer": [
+      "s03-10-a-80"
+    ]
+  },
+  {
+    "id": "bee-s03-11",
+    "ref": "2.40 Ex 11",
+    "topic": "1.3 Mesh analysis",
+    "title": "Current through the 5 Ω branch · Fig. 2.77",
+    "kind": "Numerical",
+    "page": "2.40 Ex 11",
+    "question": [
+      "s03-11-q-80"
+    ],
+    "answer": [
+      "s03-11-a-80",
+      "s03-11-a-81"
+    ]
+  },
+  {
+    "id": "bee-s04-01",
+    "ref": "2.41 Ex 1",
+    "topic": "1.3 Supermesh",
+    "title": "Current in the 10 Ω branch · Fig. 2.78",
+    "kind": "Numerical",
+    "page": "2.41 Ex 1",
+    "question": [
+      "s04-01-q-81"
+    ],
+    "answer": [
+      "s04-01-a-81",
+      "s04-01-a-82"
+    ]
+  },
+  {
+    "id": "bee-10",
+    "ref": "2.42 Ex 2",
+    "topic": "1.3 Supermesh",
+    "title": "Current in the 3 Ω link · Fig. 2.79",
+    "kind": "Numerical",
+    "page": "2.42 Ex 2",
+    "question": [
+      "s04-02-q-82"
+    ],
+    "answer": [
+      "s04-02-a-82",
+      "s04-02-a-83"
+    ]
+  },
+  {
+    "id": "bee-s04-03",
+    "ref": "2.43 Ex 3",
+    "topic": "1.3 Supermesh",
+    "title": "Current through the 5 Ω resistor · Fig. 2.80",
+    "kind": "Numerical",
+    "page": "2.43 Ex 3",
+    "question": [
+      "s04-03-q-83"
+    ],
+    "answer": [
+      "s04-03-a-83"
+    ]
+  },
+  {
+    "id": "bee-s04-04",
+    "ref": "2.44 Ex 4",
+    "topic": "1.3 Supermesh",
+    "title": "Source power and current in 10 Ω · Fig. 2.81",
+    "kind": "Numerical",
+    "page": "2.44 Ex 4",
+    "question": [
+      "s04-04-q-84"
+    ],
+    "answer": [
+      "s04-04-a-84"
+    ]
+  },
+  {
+    "id": "bee-s04-05",
+    "ref": "2.45 Ex 5",
+    "topic": "1.3 Supermesh",
+    "title": "Current through the 8 Ω resistor · Fig. 2.82",
+    "kind": "Numerical",
+    "page": "2.45 Ex 5",
+    "question": [
+      "s04-05-q-85"
+    ],
+    "answer": [
+      "s04-05-a-85"
+    ]
+  },
+  {
+    "id": "bee-11",
+    "ref": "2.49 Ex 1",
+    "topic": "1.3 Nodal analysis",
+    "title": "Current from node B through 2 Ω · Fig. 2.93",
+    "kind": "Numerical",
+    "page": "2.49 Ex 1",
+    "question": [
+      "s05-01-q-89"
+    ],
+    "answer": [
+      "s05-01-a-89"
+    ]
+  },
+  {
+    "id": "bee-s05-02",
+    "ref": "2.49 Ex 2",
+    "topic": "1.3 Nodal analysis",
+    "title": "Voltages at nodes 1 and 2 · Fig. 2.94",
+    "kind": "Numerical",
+    "page": "2.49 Ex 2",
+    "question": [
+      "s05-02-q-89"
+    ],
+    "answer": [
+      "s05-02-a-90"
+    ]
+  },
+  {
+    "id": "bee-s05-03",
+    "ref": "2.50 Ex 3",
+    "topic": "1.3 Nodal analysis",
+    "title": "Current through 4 Ω · Fig. 2.95",
+    "kind": "Numerical",
+    "page": "2.50 Ex 3",
+    "question": [
+      "s05-03-q-90"
+    ],
+    "answer": [
+      "s05-03-a-90",
+      "s05-03-a-91"
+    ]
+  },
+  {
+    "id": "bee-s05-04",
+    "ref": "2.51 Ex 4",
+    "topic": "1.3 Nodal analysis",
+    "title": "Current through 3 Ω · Fig. 2.96",
+    "kind": "Numerical",
+    "page": "2.51 Ex 4",
+    "question": [
+      "s05-04-q-91"
+    ],
+    "answer": [
+      "s05-04-a-91",
+      "s05-04-a-92"
+    ]
+  },
+  {
+    "id": "bee-s05-05",
+    "ref": "2.52 Ex 5",
+    "topic": "1.3 Nodal analysis",
+    "title": "Current through 100 Ω · Fig. 2.97",
+    "kind": "Numerical",
+    "page": "2.52 Ex 5",
+    "question": [
+      "s05-05-q-92"
+    ],
+    "answer": [
+      "s05-05-a-92",
+      "s05-05-a-93"
+    ]
+  },
+  {
+    "id": "bee-s05-06",
+    "ref": "2.53 Ex 6",
+    "topic": "1.3 Nodal analysis",
+    "title": "Find VA and VB · Fig. 2.98",
+    "kind": "Numerical",
+    "page": "2.53 Ex 6",
+    "question": [
+      "s05-06-q-93"
+    ],
+    "answer": [
+      "s05-06-a-93"
+    ]
+  },
+  {
+    "id": "bee-s05-07",
+    "ref": "2.54 Ex 7",
+    "topic": "1.3 Nodal analysis",
+    "title": "Find all three labelled currents · Fig. 2.99",
+    "kind": "Numerical",
+    "page": "2.54 Ex 7",
+    "question": [
+      "s05-07-q-94"
+    ],
+    "answer": [
+      "s05-07-a-94"
+    ]
+  },
+  {
+    "id": "bee-s05-08",
+    "ref": "2.55 Ex 8",
+    "topic": "1.3 Nodal analysis",
+    "title": "Find three currents and two node voltages · Fig. 2.100",
+    "kind": "Numerical",
+    "page": "2.55 Ex 8",
+    "question": [
+      "s05-08-q-95"
+    ],
+    "answer": [
+      "s05-08-a-95"
+    ]
+  },
+  {
+    "id": "bee-s05-09",
+    "ref": "2.56 Ex 9",
+    "topic": "1.3 Nodal analysis",
+    "title": "Current through 5 Ω · Fig. 2.101",
+    "kind": "Numerical",
+    "page": "2.56 Ex 9",
+    "question": [
+      "s05-09-q-96"
+    ],
+    "answer": [
+      "s05-09-a-96",
+      "s05-09-a-97"
+    ]
+  },
+  {
+    "id": "bee-s05-10",
+    "ref": "2.57 Ex 10",
+    "topic": "1.3 Nodal analysis",
+    "title": "Voltage across 5 Ω · Fig. 2.102",
+    "kind": "Numerical",
+    "page": "2.57 Ex 10",
+    "question": [
+      "s05-10-q-97"
+    ],
+    "answer": [
+      "s05-10-a-97",
+      "s05-10-a-98"
+    ]
+  },
+  {
+    "id": "bee-s05-11",
+    "ref": "2.58 Ex 11",
+    "topic": "1.3 Nodal analysis",
+    "title": "Current in the 5 Ω branch · Fig. 2.103",
+    "kind": "Numerical",
+    "page": "2.58 Ex 11",
+    "question": [
+      "s05-11-q-98"
+    ],
+    "answer": [
+      "s05-11-a-98",
+      "s05-11-a-99"
+    ]
+  },
+  {
+    "id": "bee-s05-12",
+    "ref": "2.59 Ex 12",
+    "topic": "1.3 Nodal analysis",
+    "title": "Voltage drop across 5 Ω · Fig. 2.104",
+    "kind": "Numerical",
+    "page": "2.59 Ex 12",
+    "question": [
+      "s05-12-q-99"
+    ],
+    "answer": [
+      "s05-12-a-99",
+      "s05-12-a-100"
+    ]
+  },
+  {
+    "id": "bee-s05-13",
+    "ref": "2.60 Ex 13",
+    "topic": "1.3 Nodal analysis",
+    "title": "Power dissipated in 6 Ω · Fig. 2.105",
+    "kind": "Numerical",
+    "page": "2.60 Ex 13",
+    "question": [
+      "s05-13-q-100"
+    ],
+    "answer": [
+      "s05-13-a-100",
+      "s05-13-a-101"
+    ]
+  },
+  {
+    "id": "bee-s05-14",
+    "ref": "2.61 Ex 14",
+    "topic": "1.3 Nodal analysis",
+    "title": "Choose V for zero current in 10 Ω · Fig. 2.106",
+    "kind": "Numerical",
+    "page": "2.61 Ex 14",
+    "question": [
+      "s05-14-q-101"
+    ],
+    "answer": [
+      "s05-14-a-101",
+      "s05-14-a-102"
+    ]
+  },
+  {
+    "id": "bee-s05-15",
+    "ref": "2.62 Ex 15",
+    "topic": "1.3 Nodal analysis",
+    "title": "Find the node voltages · Fig. 2.107",
+    "kind": "Numerical",
+    "page": "2.62 Ex 15",
+    "question": [
+      "s05-15-q-102"
+    ],
+    "answer": [
+      "s05-15-a-102",
+      "s05-15-a-103"
+    ]
+  },
+  {
+    "id": "bee-s05-16",
+    "ref": "2.63 Ex 16",
+    "topic": "1.3 Nodal analysis",
+    "title": "Find V₁ and V₂ · Fig. 2.108",
+    "kind": "Numerical",
+    "page": "2.63 Ex 16",
+    "question": [
+      "s05-16-q-103"
+    ],
+    "answer": [
+      "s05-16-a-103",
+      "s05-16-a-104"
+    ]
+  },
+  {
+    "id": "bee-s05-17",
+    "ref": "2.64 Ex 17",
+    "topic": "1.3 Nodal analysis",
+    "title": "Voltage across 100 Ω · Fig. 2.109",
+    "kind": "Numerical",
+    "page": "2.64 Ex 17",
+    "question": [
+      "s05-17-q-104"
+    ],
+    "answer": [
+      "s05-17-a-104",
+      "s05-17-a-105"
+    ]
+  },
+  {
+    "id": "bee-12",
+    "ref": "2.65 Ex 1",
+    "topic": "1.3 Supernode",
+    "title": "Current in the 5 Ω resistor · Fig. 2.110",
+    "kind": "Numerical",
+    "page": "2.65 Ex 1",
+    "question": [
+      "s06-01-q-105"
+    ],
+    "answer": [
+      "s06-01-a-106"
+    ]
+  },
+  {
+    "id": "bee-s06-02",
+    "ref": "2.66 Ex 2",
+    "topic": "1.3 Supernode",
+    "title": "Power delivered by the 5 A source · Fig. 2.111",
+    "kind": "Numerical",
+    "page": "2.66 Ex 2",
+    "question": [
+      "s06-02-q-106"
+    ],
+    "answer": [
+      "s06-02-a-107"
+    ]
+  },
+  {
+    "id": "bee-s06-03",
+    "ref": "2.67 Ex 3",
+    "topic": "1.3 Supernode",
+    "title": "Calculate three node voltages · Fig. 2.112",
+    "kind": "Numerical",
+    "page": "2.67 Ex 3",
+    "question": [
+      "s06-03-q-107"
+    ],
+    "answer": [
+      "s06-03-a-108"
+    ]
+  },
+  {
+    "id": "bee-s07-01",
+    "ref": "2.71 Ex 1",
+    "topic": "1.1 Source transformation",
+    "title": "Reduce the network to one current source and resistor · Fig. 2.123",
+    "kind": "Numerical",
+    "page": "2.71 Ex 1",
+    "question": [
+      "s07-01-q-111"
+    ],
+    "answer": [
+      "s07-01-a-111",
+      "s07-01-a-112"
+    ]
+  },
+  {
+    "id": "bee-04",
+    "ref": "2.72 Ex 2",
+    "topic": "1.1 Source transformation",
+    "title": "Equivalent current source at A and B · Fig. 2.126",
+    "kind": "Numerical",
+    "page": "2.72 Ex 2",
+    "question": [
+      "s07-02-q-112"
+    ],
+    "answer": [
+      "s07-02-a-112",
+      "s07-02-a-113"
+    ]
+  },
+  {
+    "id": "bee-s07-03",
+    "ref": "2.73 Ex 3",
+    "topic": "1.1 Source transformation",
+    "title": "Equivalent voltage source with series resistance · Fig. 2.129",
+    "kind": "Numerical",
+    "page": "2.73 Ex 3",
+    "question": [
+      "s07-03-q-113"
+    ],
+    "answer": [
+      "s07-03-a-113",
+      "s07-03-a-114"
+    ]
+  },
+  {
+    "id": "bee-s07-04",
+    "ref": "2.74 Ex 4",
+    "topic": "1.1 Source transformation",
+    "title": "Reduce the network to one source and resistor · Fig. 2.133",
+    "kind": "Numerical",
+    "page": "2.74 Ex 4",
+    "question": [
+      "s07-04-q-114"
+    ],
+    "answer": [
+      "s07-04-a-114",
+      "s07-04-a-115"
+    ]
+  },
+  {
+    "id": "bee-s07-05",
+    "ref": "2.75 Ex 5",
+    "topic": "1.1 Source transformation",
+    "title": "Equivalent voltage source between A and B · Fig. 2.137",
+    "kind": "Numerical",
+    "page": "2.75 Ex 5",
+    "question": [
+      "s07-05-q-115"
+    ],
+    "answer": [
+      "s07-05-a-115",
+      "s07-05-a-116"
+    ]
+  },
+  {
+    "id": "bee-s07-06",
+    "ref": "2.76 Ex 6",
+    "topic": "1.1 Source transformation",
+    "title": "Replace the circuit with one current source and resistor · Fig. 2.141",
+    "kind": "Numerical",
+    "page": "2.76 Ex 6",
+    "question": [
+      "s07-06-q-116"
+    ],
+    "answer": [
+      "s07-06-a-116",
+      "s07-06-a-117"
+    ]
+  },
+  {
+    "id": "bee-s07-07",
+    "ref": "2.77 Ex 7",
+    "topic": "1.1 Source transformation",
+    "title": "Power delivered by the 50 V source · Fig. 2.145",
+    "kind": "Numerical",
+    "page": "2.77 Ex 7",
+    "question": [
+      "s07-07-q-117"
+    ],
+    "answer": [
+      "s07-07-a-117",
+      "s07-07-a-118"
+    ]
+  },
+  {
+    "id": "bee-s07-08",
+    "ref": "2.78 Ex 8",
+    "topic": "1.1 Source transformation",
+    "title": "Calculate the marked current · Fig. 2.149",
+    "kind": "Numerical",
+    "page": "2.78 Ex 8",
+    "question": [
+      "s07-08-q-118"
+    ],
+    "answer": [
+      "s07-08-a-118",
+      "s07-08-a-119"
+    ]
+  },
+  {
+    "id": "bee-s07-09",
+    "ref": "2.79 Ex 9",
+    "topic": "1.1 Source transformation",
+    "title": "Current in the 4 Ω resistor · Fig. 2.153",
+    "kind": "Numerical",
+    "page": "2.79 Ex 9",
+    "question": [
+      "s07-09-q-119"
+    ],
+    "answer": [
+      "s07-09-a-119",
+      "s07-09-a-120"
+    ]
+  },
+  {
+    "id": "bee-s07-10",
+    "ref": "2.80 Ex 10",
+    "topic": "1.1 Source transformation",
+    "title": "Current in the 10 Ω resistor · Fig. 2.158",
+    "kind": "Numerical",
+    "page": "2.80 Ex 10",
+    "question": [
+      "s07-10-q-120"
+    ],
+    "answer": [
+      "s07-10-a-121",
+      "s07-10-a-122"
+    ]
+  },
+  {
+    "id": "bee-s07-11",
+    "ref": "2.82 Ex 11",
+    "topic": "1.1 Source transformation",
+    "title": "Current in the 8 Ω resistor · Fig. 2.164",
+    "kind": "Numerical",
+    "page": "2.82 Ex 11",
+    "question": [
+      "s07-11-q-122"
+    ],
+    "answer": [
+      "s07-11-a-122",
+      "s07-11-a-123"
+    ]
+  },
+  {
+    "id": "bee-s07-12",
+    "ref": "2.84 Ex 12",
+    "topic": "1.1 Source transformation",
+    "title": "Voltage across the 4 Ω resistor · Fig. 2.169",
+    "kind": "Numerical",
+    "page": "2.84 Ex 12",
+    "question": [
+      "s07-12-q-124"
+    ],
+    "answer": [
+      "s07-12-a-124",
+      "s07-12-a-125"
+    ]
+  },
+  {
+    "id": "bee-07",
+    "ref": "2.88 Ex 1",
+    "topic": "1.2 Star–delta",
+    "title": "Transform the resistive star to a delta · Fig. 2.177",
+    "kind": "Numerical",
+    "page": "2.88 Ex 1",
+    "question": [
+      "s08-01-q-128"
+    ],
+    "answer": [
+      "s08-01-a-128",
+      "s08-01-a-129"
+    ]
+  },
+  {
+    "id": "bee-s08-02",
+    "ref": "2.89 Ex 2",
+    "topic": "1.2 Star–delta",
+    "title": "Equivalent resistance between A and B · Fig. 2.179",
+    "kind": "Numerical",
+    "page": "2.89 Ex 2",
+    "question": [
+      "s08-02-q-129"
+    ],
+    "answer": [
+      "s08-02-a-129",
+      "s08-02-a-130"
+    ]
+  },
+  {
+    "id": "bee-s08-03",
+    "ref": "2.90 Ex 3",
+    "topic": "1.2 Star–delta",
+    "title": "Equivalent resistance between A and B · Fig. 2.183",
+    "kind": "Numerical",
+    "page": "2.90 Ex 3",
+    "question": [
+      "s08-03-q-130"
+    ],
+    "answer": [
+      "s08-03-a-130",
+      "s08-03-a-131"
+    ]
+  },
+  {
+    "id": "bee-s08-04",
+    "ref": "2.92 Ex 4",
+    "topic": "1.2 Star–delta",
+    "title": "Calculate resistance between x and y · Fig. 2.188",
+    "kind": "Numerical",
+    "page": "2.92 Ex 4",
+    "question": [
+      "s08-04-q-132"
+    ],
+    "answer": [
+      "s08-04-a-132",
+      "s08-04-a-133"
+    ]
+  },
+  {
+    "id": "bee-s08-05",
+    "ref": "2.93 Ex 5",
+    "topic": "1.2 Star–delta",
+    "title": "Equivalent resistance between A and B · Fig. 2.192",
+    "kind": "Numerical",
+    "page": "2.93 Ex 5",
+    "question": [
+      "s08-05-q-133"
+    ],
+    "answer": [
+      "s08-05-a-133",
+      "s08-05-a-134"
+    ]
+  },
+  {
+    "id": "bee-s08-06",
+    "ref": "2.94 Ex 6",
+    "topic": "1.2 Star–delta",
+    "title": "Equivalent resistance between A and B · Fig. 2.196",
+    "kind": "Numerical",
+    "page": "2.94 Ex 6",
+    "question": [
+      "s08-06-q-134"
+    ],
+    "answer": [
+      "s08-06-a-134",
+      "s08-06-a-135"
+    ]
+  },
+  {
+    "id": "bee-s08-07",
+    "ref": "2.95 Ex 7",
+    "topic": "1.2 Star–delta",
+    "title": "Equivalent resistance between A and B · Fig. 2.199",
+    "kind": "Numerical",
+    "page": "2.95 Ex 7",
+    "question": [
+      "s08-07-q-135"
+    ],
+    "answer": [
+      "s08-07-a-135",
+      "s08-07-a-136"
+    ]
+  },
+  {
+    "id": "bee-s08-08",
+    "ref": "2.97 Ex 8",
+    "topic": "1.2 Star–delta",
+    "title": "Equivalent resistance between A and B · Fig. 2.203",
+    "kind": "Numerical",
+    "page": "2.97 Ex 8",
+    "question": [
+      "s08-08-q-137"
+    ],
+    "answer": [
+      "s08-08-a-137",
+      "s08-08-a-138"
+    ]
+  },
+  {
+    "id": "bee-s08-09",
+    "ref": "2.99 Ex 9",
+    "topic": "1.2 Star–delta",
+    "title": "Equivalent resistance between A and B · Fig. 2.208",
+    "kind": "Numerical",
+    "page": "2.99 Ex 9",
+    "question": [
+      "s08-09-q-139"
+    ],
+    "answer": [
+      "s08-09-a-139",
+      "s08-09-a-140",
+      "s08-09-a-141"
+    ]
+  },
+  {
+    "id": "bee-s08-10",
+    "ref": "2.101 Ex 10",
+    "topic": "1.2 Star–delta",
+    "title": "Equivalent resistance between A and B · Fig. 2.214",
+    "kind": "Numerical",
+    "page": "2.101 Ex 10",
+    "question": [
+      "s08-10-q-141"
+    ],
+    "answer": [
+      "s08-10-a-141",
+      "s08-10-a-142",
+      "s08-10-a-143"
+    ]
+  },
+  {
+    "id": "bee-s08-11",
+    "ref": "2.103 Ex 11",
+    "topic": "1.2 Star–delta",
+    "title": "Equivalent resistance between A and B · Fig. 2.220",
+    "kind": "Numerical",
+    "page": "2.103 Ex 11",
+    "question": [
+      "s08-11-q-143"
+    ],
+    "answer": [
+      "s08-11-a-144",
+      "s08-11-a-145"
+    ]
+  },
+  {
+    "id": "bee-s08-12",
+    "ref": "2.105 Ex 12",
+    "topic": "1.2 Star–delta",
+    "title": "Current in the 6 Ω resistor · Fig. 2.225",
+    "kind": "Numerical",
+    "page": "2.105 Ex 12",
+    "question": [
+      "s08-12-q-145"
+    ],
+    "answer": [
+      "s08-12-a-145",
+      "s08-12-a-146"
+    ]
+  },
+  {
+    "id": "bee-s08-13",
+    "ref": "2.106 Ex 13",
+    "topic": "1.2 Star–delta",
+    "title": "Current supplied by the battery · Fig. 2.230",
+    "kind": "Numerical",
+    "page": "2.106 Ex 13",
+    "question": [
+      "s08-13-q-146"
+    ],
+    "answer": [
+      "s08-13-a-146",
+      "s08-13-a-147"
+    ]
+  },
+  {
+    "id": "bee-s08-14",
+    "ref": "2.107 Ex 14",
+    "topic": "1.2 Star–delta",
+    "title": "Current through the 10 Ω resistor · Fig. 2.233",
+    "kind": "Numerical",
+    "page": "2.107 Ex 14",
+    "question": [
+      "s08-14-q-147"
+    ],
+    "answer": [
+      "s08-14-a-147",
+      "s08-14-a-148"
+    ]
+  },
+  {
+    "id": "bee-s08-15",
+    "ref": "2.108 Ex 15",
+    "topic": "1.2 Star–delta",
+    "title": "Current through the 20 Ω resistor · Fig. 2.237",
+    "kind": "Numerical",
+    "page": "2.108 Ex 15",
+    "question": [
+      "s08-15-q-148"
+    ],
+    "answer": [
+      "s08-15-a-149",
+      "s08-15-a-150"
+    ]
+  },
+  {
+    "id": "bee-s08-16",
+    "ref": "2.110 Ex 16",
+    "topic": "1.2 Star–delta",
+    "title": "Current supplied by the battery · Fig. 2.240",
+    "kind": "Numerical",
+    "page": "2.110 Ex 16",
+    "question": [
+      "s08-16-q-150"
+    ],
+    "answer": [
+      "s08-16-a-150",
+      "s08-16-a-151",
+      "s08-16-a-152"
+    ]
+  },
+  {
+    "id": "bee-13",
+    "ref": "2.117 Ex 1",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 2 Ω branch · Fig. 2.264",
+    "kind": "Numerical",
+    "page": "2.117 Ex 1",
+    "question": [
+      "s09-01-q-157"
+    ],
+    "answer": [
+      "s09-01-a-158",
+      "s09-01-a-159"
+    ]
+  },
+  {
+    "id": "bee-s09-02",
+    "ref": "2.119 Ex 2",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 1 Ω branch · Fig. 2.271",
+    "kind": "Numerical",
+    "page": "2.119 Ex 2",
+    "question": [
+      "s09-02-q-159"
+    ],
+    "answer": [
+      "s09-02-a-160",
+      "s09-02-a-161"
+    ]
+  },
+  {
+    "id": "bee-s09-03",
+    "ref": "2.121 Ex 3",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 8 Ω branch · Fig. 2.278",
+    "kind": "Numerical",
+    "page": "2.121 Ex 3",
+    "question": [
+      "s09-03-q-161"
+    ],
+    "answer": [
+      "s09-03-a-162",
+      "s09-03-a-163"
+    ]
+  },
+  {
+    "id": "bee-s09-04",
+    "ref": "2.123 Ex 4",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 4 Ω branch · Fig. 2.283",
+    "kind": "Numerical",
+    "page": "2.123 Ex 4",
+    "question": [
+      "s09-04-q-163"
+    ],
+    "answer": [
+      "s09-04-a-164",
+      "s09-04-a-165"
+    ]
+  },
+  {
+    "id": "bee-s09-05",
+    "ref": "2.125 Ex 5",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 10 Ω branch · Fig. 2.288",
+    "kind": "Numerical",
+    "page": "2.125 Ex 5",
+    "question": [
+      "s09-05-q-165"
+    ],
+    "answer": [
+      "s09-05-a-165",
+      "s09-05-a-166"
+    ]
+  },
+  {
+    "id": "bee-s09-06",
+    "ref": "2.126 Ex 6",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 8 Ω branch · Fig. 2.293",
+    "kind": "Numerical",
+    "page": "2.126 Ex 6",
+    "question": [
+      "s09-06-q-166"
+    ],
+    "answer": [
+      "s09-06-a-167"
+    ]
+  },
+  {
+    "id": "bee-s09-07",
+    "ref": "2.127 Ex 7",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 4 Ω branch · Fig. 2.296",
+    "kind": "Numerical",
+    "page": "2.127 Ex 7",
+    "question": [
+      "s09-07-q-167"
+    ],
+    "answer": [
+      "s09-07-a-168",
+      "s09-07-a-169"
+    ]
+  },
+  {
+    "id": "bee-s09-08",
+    "ref": "2.129 Ex 8",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 3 Ω branch · Fig. 2.301",
+    "kind": "Numerical",
+    "page": "2.129 Ex 8",
+    "question": [
+      "s09-08-q-169"
+    ],
+    "answer": [
+      "s09-08-a-169",
+      "s09-08-a-170"
+    ]
+  },
+  {
+    "id": "bee-s09-09",
+    "ref": "2.130 Ex 9",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 1 Ω branch · Fig. 2.306",
+    "kind": "Numerical",
+    "page": "2.130 Ex 9",
+    "question": [
+      "s09-09-q-170"
+    ],
+    "answer": [
+      "s09-09-a-171",
+      "s09-09-a-172"
+    ]
+  },
+  {
+    "id": "bee-s09-10",
+    "ref": "2.132 Ex 10",
+    "topic": "1.4 Superposition",
+    "title": "Find the voltage between A and B · Fig. 2.311",
+    "kind": "Numerical",
+    "page": "2.132 Ex 10",
+    "question": [
+      "s09-10-q-172"
+    ],
+    "answer": [
+      "s09-10-a-172",
+      "s09-10-a-173"
+    ]
+  },
+  {
+    "id": "bee-s09-11",
+    "ref": "2.133 Ex 11",
+    "topic": "1.4 Superposition",
+    "title": "Voltage across the 4 kΩ branch · Fig. 2.315",
+    "kind": "Numerical",
+    "page": "2.133 Ex 11",
+    "question": [
+      "s09-11-q-173"
+    ],
+    "answer": [
+      "s09-11-a-173",
+      "s09-11-a-174"
+    ]
+  },
+  {
+    "id": "bee-s09-12",
+    "ref": "2.135 Ex 12",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 5 Ω branch · Fig. 2.320",
+    "kind": "Numerical",
+    "page": "2.135 Ex 12",
+    "question": [
+      "s09-12-q-175"
+    ],
+    "answer": [
+      "s09-12-a-175",
+      "s09-12-a-176"
+    ]
+  },
+  {
+    "id": "bee-s09-13",
+    "ref": "2.136 Ex 13",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 30 Ω branch · Fig. 2.325",
+    "kind": "Numerical",
+    "page": "2.136 Ex 13",
+    "question": [
+      "s09-13-q-176"
+    ],
+    "answer": [
+      "s09-13-a-177",
+      "s09-13-a-178",
+      "s09-13-a-179"
+    ]
+  },
+  {
+    "id": "bee-s09-14",
+    "ref": "2.139 Ex 14",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 5 Ω branch · Fig. 2.332",
+    "kind": "Numerical",
+    "page": "2.139 Ex 14",
+    "question": [
+      "s09-14-q-179"
+    ],
+    "answer": [
+      "s09-14-a-179",
+      "s09-14-a-180"
+    ]
+  },
+  {
+    "id": "bee-s09-15",
+    "ref": "2.141 Ex 15",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 4 Ω branch · Fig. 2.336",
+    "kind": "Numerical",
+    "page": "2.141 Ex 15",
+    "question": [
+      "s09-15-q-181"
+    ],
+    "answer": [
+      "s09-15-a-181",
+      "s09-15-a-182"
+    ]
+  },
+  {
+    "id": "bee-s09-16",
+    "ref": "2.142 Ex 16",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 5 Ω branch · Fig. 2.340",
+    "kind": "Numerical",
+    "page": "2.142 Ex 16",
+    "question": [
+      "s09-16-q-182"
+    ],
+    "answer": [
+      "s09-16-a-182",
+      "s09-16-a-183",
+      "s09-16-a-184"
+    ]
+  },
+  {
+    "id": "bee-s09-16b",
+    "ref": "2.144 Ex 16",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 3 Ω branch · Fig. 2.344",
+    "kind": "Numerical",
+    "page": "2.144 Ex 16",
+    "question": [
+      "s09-16b-q-184"
+    ],
+    "answer": [
+      "s09-16b-a-184",
+      "s09-16b-a-185",
+      "s09-16b-a-186"
+    ]
+  },
+  {
+    "id": "bee-s09-17",
+    "ref": "2.146 Ex 17",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 2 Ω branch · Fig. 2.348",
+    "kind": "Numerical",
+    "page": "2.146 Ex 17",
+    "question": [
+      "s09-17-q-186"
+    ],
+    "answer": [
+      "s09-17-a-186",
+      "s09-17-a-187",
+      "s09-17-a-188"
+    ]
+  },
+  {
+    "id": "bee-s09-18",
+    "ref": "2.148 Ex 18",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 1 Ω branch · Fig. 2.353",
+    "kind": "Numerical",
+    "page": "2.148 Ex 18",
+    "question": [
+      "s09-18-q-188"
+    ],
+    "answer": [
+      "s09-18-a-189",
+      "s09-18-a-190"
+    ]
+  },
+  {
+    "id": "bee-s09-19",
+    "ref": "2.150 Ex 19",
+    "topic": "1.4 Superposition",
+    "title": "Current through the 6 Ω branch · Fig. 2.357",
+    "kind": "Numerical",
+    "page": "2.150 Ex 19",
+    "question": [
+      "s09-19-q-190"
+    ],
+    "answer": [
+      "s09-19-a-190",
+      "s09-19-a-191",
+      "s09-19-a-192"
+    ]
+  },
+  {
+    "id": "bee-14",
+    "ref": "2.154 Ex 1",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 2 Ω branch · Fig. 2.369",
+    "kind": "Numerical",
+    "page": "2.154 Ex 1",
+    "question": [
+      "s10-01-q-194"
+    ],
+    "answer": [
+      "s10-01-a-194",
+      "s10-01-a-195"
+    ]
+  },
+  {
+    "id": "bee-s10-02",
+    "ref": "2.156 Ex 2",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 8 Ω branch · Fig. 2.373",
+    "kind": "Numerical",
+    "page": "2.156 Ex 2",
+    "question": [
+      "s10-02-q-196"
+    ],
+    "answer": [
+      "s10-02-a-196",
+      "s10-02-a-197"
+    ]
+  },
+  {
+    "id": "bee-s10-03",
+    "ref": "2.157 Ex 3",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 2 Ω branch · Fig. 2.377",
+    "kind": "Numerical",
+    "page": "2.157 Ex 3",
+    "question": [
+      "s10-03-q-197"
+    ],
+    "answer": [
+      "s10-03-a-197",
+      "s10-03-a-198"
+    ]
+  },
+  {
+    "id": "bee-s10-04",
+    "ref": "2.158 Ex 4",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 8 Ω branch · Fig. 2.381",
+    "kind": "Numerical",
+    "page": "2.158 Ex 4",
+    "question": [
+      "s10-04-q-198"
+    ],
+    "answer": [
+      "s10-04-a-198",
+      "s10-04-a-199",
+      "s10-04-a-200"
+    ]
+  },
+  {
+    "id": "bee-s10-05",
+    "ref": "2.160 Ex 5",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 10 Ω branch · Fig. 2.385",
+    "kind": "Numerical",
+    "page": "2.160 Ex 5",
+    "question": [
+      "s10-05-q-200"
+    ],
+    "answer": [
+      "s10-05-a-200",
+      "s10-05-a-201"
+    ]
+  },
+  {
+    "id": "bee-s10-06",
+    "ref": "2.161 Ex 6",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 10 Ω branch · Fig. 2.389",
+    "kind": "Numerical",
+    "page": "2.161 Ex 6",
+    "question": [
+      "s10-06-q-201"
+    ],
+    "answer": [
+      "s10-06-a-202"
+    ]
+  },
+  {
+    "id": "bee-s10-07",
+    "ref": "2.163 Ex 7",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 40 Ω branch · Fig. 2.393",
+    "kind": "Numerical",
+    "page": "2.163 Ex 7",
+    "question": [
+      "s10-07-q-203"
+    ],
+    "answer": [
+      "s10-07-a-203",
+      "s10-07-a-204"
+    ]
+  },
+  {
+    "id": "bee-s10-08",
+    "ref": "2.164 Ex 8",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 10 Ω branch · Fig. 2.397",
+    "kind": "Numerical",
+    "page": "2.164 Ex 8",
+    "question": [
+      "s10-08-q-204"
+    ],
+    "answer": [
+      "s10-08-a-204",
+      "s10-08-a-205"
+    ]
+  },
+  {
+    "id": "bee-s10-09",
+    "ref": "2.165 Ex 9",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 24 Ω branch · Fig. 2.401",
+    "kind": "Numerical",
+    "page": "2.165 Ex 9",
+    "question": [
+      "s10-09-q-205"
+    ],
+    "answer": [
+      "s10-09-a-206",
+      "s10-09-a-207"
+    ]
+  },
+  {
+    "id": "bee-s10-10",
+    "ref": "2.167 Ex 10",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 3 Ω branch · Fig. 2.406",
+    "kind": "Numerical",
+    "page": "2.167 Ex 10",
+    "question": [
+      "s10-10-q-207"
+    ],
+    "answer": [
+      "s10-10-a-207",
+      "s10-10-a-208",
+      "s10-10-a-209",
+      "s10-10-a-210"
+    ]
+  },
+  {
+    "id": "bee-s10-11",
+    "ref": "2.170 Ex 11",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 20 Ω branch · Fig. 2.414",
+    "kind": "Numerical",
+    "page": "2.170 Ex 11",
+    "question": [
+      "s10-11-q-210"
+    ],
+    "answer": [
+      "s10-11-a-210",
+      "s10-11-a-211",
+      "s10-11-a-212"
+    ]
+  },
+  {
+    "id": "bee-s10-12",
+    "ref": "2.172 Ex 12",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 3 Ω branch · Fig. 2.421",
+    "kind": "Numerical",
+    "page": "2.172 Ex 12",
+    "question": [
+      "s10-12-q-212"
+    ],
+    "answer": [
+      "s10-12-a-212",
+      "s10-12-a-213"
+    ]
+  },
+  {
+    "id": "bee-s10-13",
+    "ref": "2.173 Ex 13",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 30 Ω branch · Fig. 2.425",
+    "kind": "Numerical",
+    "page": "2.173 Ex 13",
+    "question": [
+      "s10-13-q-213"
+    ],
+    "answer": [
+      "s10-13-a-214",
+      "s10-13-a-215"
+    ]
+  },
+  {
+    "id": "bee-s10-14",
+    "ref": "2.175 Ex 14",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 20 Ω branch · Fig. 2.429",
+    "kind": "Numerical",
+    "page": "2.175 Ex 14",
+    "question": [
+      "s10-14-q-215"
+    ],
+    "answer": [
+      "s10-14-a-215",
+      "s10-14-a-216"
+    ]
+  },
+  {
+    "id": "bee-s10-15",
+    "ref": "2.176 Ex 15",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 20 Ω branch · Fig. 2.433",
+    "kind": "Numerical",
+    "page": "2.176 Ex 15",
+    "question": [
+      "s10-15-q-216"
+    ],
+    "answer": [
+      "s10-15-a-216",
+      "s10-15-a-217"
+    ]
+  },
+  {
+    "id": "bee-s10-16",
+    "ref": "2.177 Ex 16",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 5 Ω branch · Fig. 2.437",
+    "kind": "Numerical",
+    "page": "2.177 Ex 16",
+    "question": [
+      "s10-16-q-217"
+    ],
+    "answer": [
+      "s10-16-a-217",
+      "s10-16-a-218",
+      "s10-16-a-219"
+    ]
+  },
+  {
+    "id": "bee-s10-17",
+    "ref": "2.179 Ex 17",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 10 Ω branch · Fig. 2.441",
+    "kind": "Numerical",
+    "page": "2.179 Ex 17",
+    "question": [
+      "s10-17-q-219"
+    ],
+    "answer": [
+      "s10-17-a-219",
+      "s10-17-a-220",
+      "s10-17-a-221"
+    ]
+  },
+  {
+    "id": "bee-s10-18",
+    "ref": "2.181 Ex 18",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 1 Ω branch · Fig. 2.447",
+    "kind": "Numerical",
+    "page": "2.181 Ex 18",
+    "question": [
+      "s10-18-q-221"
+    ],
+    "answer": [
+      "s10-18-a-222",
+      "s10-18-a-223"
+    ]
+  },
+  {
+    "id": "bee-s10-19",
+    "ref": "2.183 Ex 19",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 3 Ω branch · Fig. 2.451",
+    "kind": "Numerical",
+    "page": "2.183 Ex 19",
+    "question": [
+      "s10-19-q-223"
+    ],
+    "answer": [
+      "s10-19-a-223",
+      "s10-19-a-224"
+    ]
+  },
+  {
+    "id": "bee-s10-20",
+    "ref": "2.184 Ex 20",
+    "topic": "1.4 Thévenin",
+    "title": "Current through the 60 Ω branch · Fig. 2.456",
+    "kind": "Numerical",
+    "page": "2.184 Ex 20",
+    "question": [
+      "s10-20-q-224"
+    ],
+    "answer": [
+      "s10-20-a-225",
+      "s10-20-a-226"
+    ]
+  },
+  {
+    "id": "bee-15",
+    "ref": "2.189 Ex 1",
+    "topic": "1.4 Norton",
+    "title": "Norton equivalent between terminals A and B · Fig. 2.469",
+    "kind": "Numerical",
+    "page": "2.189 Ex 1",
+    "question": [
+      "s11-01-q-229"
+    ],
+    "answer": [
+      "s11-01-a-229",
+      "s11-01-a-230"
+    ]
+  },
+  {
+    "id": "bee-s11-02",
+    "ref": "2.190 Ex 2",
+    "topic": "1.4 Norton",
+    "title": "Current through the 10 Ω branch · Fig. 2.473",
+    "kind": "Numerical",
+    "page": "2.190 Ex 2",
+    "question": [
+      "s11-02-q-230"
+    ],
+    "answer": [
+      "s11-02-a-230",
+      "s11-02-a-231"
+    ]
+  },
+  {
+    "id": "bee-s11-03",
+    "ref": "2.192 Ex 3",
+    "topic": "1.4 Norton",
+    "title": "Current through the 15 Ω branch · Fig. 2.477",
+    "kind": "Numerical",
+    "page": "2.192 Ex 3",
+    "question": [
+      "s11-03-q-232"
+    ],
+    "answer": [
+      "s11-03-a-232",
+      "s11-03-a-233"
+    ]
+  },
+  {
+    "id": "bee-s11-04",
+    "ref": "2.193 Ex 4",
+    "topic": "1.4 Norton",
+    "title": "Current through the 10 Ω branch · Fig. 2.481",
+    "kind": "Numerical",
+    "page": "2.193 Ex 4",
+    "question": [
+      "s11-04-q-233"
+    ],
+    "answer": [
+      "s11-04-a-234"
+    ]
+  },
+  {
+    "id": "bee-s11-05",
+    "ref": "2.195 Ex 5",
+    "topic": "1.4 Norton",
+    "title": "Current through the 10 Ω branch · Fig. 2.485",
+    "kind": "Numerical",
+    "page": "2.195 Ex 5",
+    "question": [
+      "s11-05-q-235"
+    ],
+    "answer": [
+      "s11-05-a-235",
+      "s11-05-a-236"
+    ]
+  },
+  {
+    "id": "bee-s11-06",
+    "ref": "2.196 Ex 6",
+    "topic": "1.4 Norton",
+    "title": "Current through the 10 Ω branch · Fig. 2.490",
+    "kind": "Numerical",
+    "page": "2.196 Ex 6",
+    "question": [
+      "s11-06-q-236"
+    ],
+    "answer": [
+      "s11-06-a-236",
+      "s11-06-a-237"
+    ]
+  },
+  {
+    "id": "bee-s11-07",
+    "ref": "2.197 Ex 7",
+    "topic": "1.4 Norton",
+    "title": "Current through the 10 Ω branch · Fig. 2.494",
+    "kind": "Numerical",
+    "page": "2.197 Ex 7",
+    "question": [
+      "s11-07-q-237"
+    ],
+    "answer": [
+      "s11-07-a-237",
+      "s11-07-a-238"
+    ]
+  },
+  {
+    "id": "bee-s11-08",
+    "ref": "2.198 Ex 8",
+    "topic": "1.4 Norton",
+    "title": "Norton equivalent seen by the load · Fig. 2.498",
+    "kind": "Numerical",
+    "page": "2.198 Ex 8",
+    "question": [
+      "s11-08-q-238"
+    ],
+    "answer": [
+      "s11-08-a-239"
+    ]
+  },
+  {
+    "id": "bee-s11-09",
+    "ref": "2.200 Ex 9",
+    "topic": "1.4 Norton",
+    "title": "Current through the 8 Ω branch · Fig. 2.502",
+    "kind": "Numerical",
+    "page": "2.200 Ex 9",
+    "question": [
+      "s11-09-q-240"
+    ],
+    "answer": [
+      "s11-09-a-240",
+      "s11-09-a-241"
+    ]
+  },
+  {
+    "id": "bee-s11-10",
+    "ref": "2.201 Ex 10",
+    "topic": "1.4 Norton",
+    "title": "Current through the 1 Ω branch · Fig. 2.507",
+    "kind": "Numerical",
+    "page": "2.201 Ex 10",
+    "question": [
+      "s11-10-q-241"
+    ],
+    "answer": [
+      "s11-10-a-241",
+      "s11-10-a-242",
+      "s11-10-a-243"
+    ]
+  },
+  {
+    "id": "bee-16",
+    "ref": "2.206 Ex 1",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.521",
+    "kind": "Numerical",
+    "page": "2.206 Ex 1",
+    "question": [
+      "s12-01-q-246"
+    ],
+    "answer": [
+      "s12-01-a-246",
+      "s12-01-a-247",
+      "s12-01-a-248"
+    ]
+  },
+  {
+    "id": "bee-s12-02",
+    "ref": "2.208 Ex 2",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.525",
+    "kind": "Numerical",
+    "page": "2.208 Ex 2",
+    "question": [
+      "s12-02-q-248"
+    ],
+    "answer": [
+      "s12-02-a-248",
+      "s12-02-a-249"
+    ]
+  },
+  {
+    "id": "bee-s12-03",
+    "ref": "2.209 Ex 3",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.529",
+    "kind": "Numerical",
+    "page": "2.209 Ex 3",
+    "question": [
+      "s12-03-q-249"
+    ],
+    "answer": [
+      "s12-03-a-249",
+      "s12-03-a-250"
+    ]
+  },
+  {
+    "id": "bee-s12-04",
+    "ref": "2.210 Ex 4",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.533",
+    "kind": "Numerical",
+    "page": "2.210 Ex 4",
+    "question": [
+      "s12-04-q-250"
+    ],
+    "answer": [
+      "s12-04-a-251",
+      "s12-04-a-252"
+    ]
+  },
+  {
+    "id": "bee-s12-05",
+    "ref": "2.212 Ex 5",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.537",
+    "kind": "Numerical",
+    "page": "2.212 Ex 5",
+    "question": [
+      "s12-05-q-252"
+    ],
+    "answer": [
+      "s12-05-a-252",
+      "s12-05-a-253"
+    ]
+  },
+  {
+    "id": "bee-s12-06",
+    "ref": "2.213 Ex 6",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.541",
+    "kind": "Numerical",
+    "page": "2.213 Ex 6",
+    "question": [
+      "s12-06-q-253"
+    ],
+    "answer": [
+      "s12-06-a-253",
+      "s12-06-a-254"
+    ]
+  },
+  {
+    "id": "bee-s12-07",
+    "ref": "2.214 Ex 7",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.545",
+    "kind": "Numerical",
+    "page": "2.214 Ex 7",
+    "question": [
+      "s12-07-q-254"
+    ],
+    "answer": [
+      "s12-07-a-255",
+      "s12-07-a-256"
+    ]
+  },
+  {
+    "id": "bee-s12-08",
+    "ref": "2.216 Ex 8",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.549",
+    "kind": "Numerical",
+    "page": "2.216 Ex 8",
+    "question": [
+      "s12-08-q-256"
+    ],
+    "answer": [
+      "s12-08-a-256",
+      "s12-08-a-257"
+    ]
+  },
+  {
+    "id": "bee-s12-09",
+    "ref": "2.217 Ex 9",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.553",
+    "kind": "Numerical",
+    "page": "2.217 Ex 9",
+    "question": [
+      "s12-09-q-257"
+    ],
+    "answer": [
+      "s12-09-a-258",
+      "s12-09-a-259"
+    ]
+  },
+  {
+    "id": "bee-s12-10",
+    "ref": "2.220 Ex 10",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.558",
+    "kind": "Numerical",
+    "page": "2.220 Ex 10",
+    "question": [
+      "s12-10-q-260"
+    ],
+    "answer": [
+      "s12-10-a-260",
+      "s12-10-a-261"
+    ]
+  },
+  {
+    "id": "bee-s12-11",
+    "ref": "2.221 Ex 11",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.562",
+    "kind": "Numerical",
+    "page": "2.221 Ex 11",
+    "question": [
+      "s12-11-q-261"
+    ],
+    "answer": [
+      "s12-11-a-261",
+      "s12-11-a-262",
+      "s12-11-a-263"
+    ]
+  },
+  {
+    "id": "bee-s12-12",
+    "ref": "2.223 Ex 12",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.567",
+    "kind": "Numerical",
+    "page": "2.223 Ex 12",
+    "question": [
+      "s12-12-q-263"
+    ],
+    "answer": [
+      "s12-12-a-263",
+      "s12-12-a-264",
+      "s12-12-a-265",
+      "s12-12-a-266"
+    ]
+  },
+  {
+    "id": "bee-s12-13",
+    "ref": "2.226 Ex 13",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.575",
+    "kind": "Numerical",
+    "page": "2.226 Ex 13",
+    "question": [
+      "s12-13-q-266"
+    ],
+    "answer": [
+      "s12-13-a-266",
+      "s12-13-a-267",
+      "s12-13-a-268"
+    ]
+  },
+  {
+    "id": "bee-s12-14",
+    "ref": "2.228 Ex 14",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.579",
+    "kind": "Numerical",
+    "page": "2.228 Ex 14",
+    "question": [
+      "s12-14-q-268"
+    ],
+    "answer": [
+      "s12-14-a-268",
+      "s12-14-a-269"
+    ]
+  },
+  {
+    "id": "bee-s12-15",
+    "ref": "2.229 Ex 15",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.583",
+    "kind": "Numerical",
+    "page": "2.229 Ex 15",
+    "question": [
+      "s12-15-q-269"
+    ],
+    "answer": [
+      "s12-15-a-270",
+      "s12-15-a-271"
+    ]
+  },
+  {
+    "id": "bee-s12-16",
+    "ref": "2.231 Ex 16",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.589",
+    "kind": "Numerical",
+    "page": "2.231 Ex 16",
+    "question": [
+      "s12-16-q-271"
+    ],
+    "answer": [
+      "s12-16-a-272",
+      "s12-16-a-273",
+      "s12-16-a-274"
+    ]
+  },
+  {
+    "id": "bee-s12-17",
+    "ref": "2.234 Ex 17",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.595",
+    "kind": "Numerical",
+    "page": "2.234 Ex 17",
+    "question": [
+      "s12-17-q-274"
+    ],
+    "answer": [
+      "s12-17-a-274",
+      "s12-17-a-275",
+      "s12-17-a-276"
+    ]
+  },
+  {
+    "id": "bee-s12-18",
+    "ref": "2.237 Ex 18",
+    "topic": "1.4 Maximum power",
+    "title": "Load resistance for maximum power transfer · Fig. 2.601",
+    "kind": "Numerical",
+    "page": "2.237 Ex 18",
+    "question": [
+      "s12-18-q-277"
+    ],
+    "answer": [
+      "s12-18-a-277",
+      "s12-18-a-278"
+    ]
+  },
+  {
+    "id": "bee-18",
+    "ref": "3.7 Ex 1",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Peak current from a timed sample",
+    "kind": "Numerical",
+    "page": "3.7 Ex 1",
+    "question": [
+      "s13-01-q-295"
+    ],
+    "answer": [
+      "s13-01-a-295"
+    ]
+  },
+  {
+    "id": "bee-19",
+    "ref": "3.7 Ex 2",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Current and first crossing time",
+    "kind": "Numerical",
+    "page": "3.7 Ex 2",
+    "question": [
+      "s13-02-q-295"
+    ],
+    "answer": [
+      "s13-02-a-295"
+    ]
+  },
+  {
+    "id": "bee-s13-03",
+    "ref": "3.8 Ex 3",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Sinusoidal current and timing",
+    "kind": "Numerical",
+    "page": "3.8 Ex 3",
+    "question": [
+      "s13-03-q-296"
+    ],
+    "answer": [
+      "s13-03-a-296"
+    ]
+  },
+  {
+    "id": "bee-s13-04",
+    "ref": "3.8 Ex 4",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Instantaneous current at 60 Hz",
+    "kind": "Numerical",
+    "page": "3.8 Ex 4",
+    "question": [
+      "s13-04-q-296"
+    ],
+    "answer": [
+      "s13-04-a-297"
+    ]
+  },
+  {
+    "id": "bee-s13-05",
+    "ref": "3.9 Ex 5",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Peak and instantaneous values at 50 Hz",
+    "kind": "Numerical",
+    "page": "3.9 Ex 5",
+    "question": [
+      "s13-05-q-297"
+    ],
+    "answer": [
+      "s13-05-a-297",
+      "s13-05-a-298"
+    ]
+  },
+  {
+    "id": "bee-s13-06",
+    "ref": "3.10 Ex 6",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "A sinusoidal current as a function of time",
+    "kind": "Numerical",
+    "page": "3.10 Ex 6",
+    "question": [
+      "s13-06-q-298"
+    ],
+    "answer": [
+      "s13-06-a-298",
+      "s13-06-a-299"
+    ]
+  },
+  {
+    "id": "bee-s13-07",
+    "ref": "3.11 Ex 7",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Peak voltage, frequency and period",
+    "kind": "Numerical",
+    "page": "3.11 Ex 7",
+    "question": [
+      "s13-07-q-299"
+    ],
+    "answer": [
+      "s13-07-a-299"
+    ]
+  },
+  {
+    "id": "bee-20",
+    "ref": "3.11 Ex 8",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Frequency, RMS, mean and instantaneous voltage",
+    "kind": "Numerical",
+    "page": "3.11 Ex 8",
+    "question": [
+      "s13-08-q-299"
+    ],
+    "answer": [
+      "s13-08-a-299",
+      "s13-08-a-300"
+    ]
+  },
+  {
+    "id": "bee-s13-09",
+    "ref": "3.12 Ex 9",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Analyse a sinusoidal current",
+    "kind": "Numerical",
+    "page": "3.12 Ex 9",
+    "question": [
+      "s13-09-q-300"
+    ],
+    "answer": [
+      "s13-09-a-300"
+    ]
+  },
+  {
+    "id": "bee-s13-10",
+    "ref": "3.12 Ex 10",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "RMS and instantaneous current at 50 Hz",
+    "kind": "Numerical",
+    "page": "3.12 Ex 10",
+    "question": [
+      "s13-10-q-300"
+    ],
+    "answer": [
+      "s13-10-a-300",
+      "s13-10-a-301"
+    ]
+  },
+  {
+    "id": "bee-s13-11",
+    "ref": "3.13 Ex 11",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Sketch the waveform and write its equation",
+    "kind": "Numerical",
+    "page": "3.13 Ex 11",
+    "question": [
+      "s13-11-q-301"
+    ],
+    "answer": [
+      "s13-11-a-301",
+      "s13-11-a-302"
+    ]
+  },
+  {
+    "id": "bee-s13-12",
+    "ref": "3.14 Ex 12",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "RMS, period and first positive peak",
+    "kind": "Numerical",
+    "page": "3.14 Ex 12",
+    "question": [
+      "s13-12-q-302"
+    ],
+    "answer": [
+      "s13-12-a-302"
+    ]
+  },
+  {
+    "id": "bee-s13-13",
+    "ref": "3.14 Ex 13",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Phase of a 60 Hz current",
+    "kind": "Numerical",
+    "page": "3.14 Ex 13",
+    "question": [
+      "s13-13-q-302"
+    ],
+    "answer": [
+      "s13-13-a-302",
+      "s13-13-a-303"
+    ]
+  },
+  {
+    "id": "bee-s13-14",
+    "ref": "3.15 Ex 14",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Instantaneous voltage at 50 Hz",
+    "kind": "Numerical",
+    "page": "3.15 Ex 14",
+    "question": [
+      "s13-14-q-303"
+    ],
+    "answer": [
+      "s13-14-a-303",
+      "s13-14-a-304"
+    ]
+  },
+  {
+    "id": "bee-s13-15",
+    "ref": "3.16 Ex 15",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Initial phase of a 50 Hz sinusoid",
+    "kind": "Numerical",
+    "page": "3.16 Ex 15",
+    "question": [
+      "s13-15-q-304"
+    ],
+    "answer": [
+      "s13-15-a-304",
+      "s13-15-a-305"
+    ]
+  },
+  {
+    "id": "bee-s13-16",
+    "ref": "3.17 Ex 16",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Potential difference on a 50 Hz supply",
+    "kind": "Numerical",
+    "page": "3.17 Ex 16",
+    "question": [
+      "s13-16-q-305"
+    ],
+    "answer": [
+      "s13-16-a-305",
+      "s13-16-a-306"
+    ]
+  },
+  {
+    "id": "bee-s13-17",
+    "ref": "3.18 Ex 17",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Parameters of a 200 V peak sine wave",
+    "kind": "Numerical",
+    "page": "3.18 Ex 17",
+    "question": [
+      "s13-17-q-306"
+    ],
+    "answer": [
+      "s13-17-a-306",
+      "s13-17-a-307"
+    ]
+  },
+  {
+    "id": "bee-21",
+    "ref": "3.19 Ex 18",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "RMS and peak from form and crest factors",
+    "kind": "Numerical",
+    "page": "3.19 Ex 18",
+    "question": [
+      "s13-18-q-307"
+    ],
+    "answer": [
+      "s13-18-a-307"
+    ]
+  },
+  {
+    "id": "bee-22",
+    "ref": "3.19 Ex 19",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Mean and RMS from peak voltage",
+    "kind": "Numerical",
+    "page": "3.19 Ex 19",
+    "question": [
+      "s13-19-q-307"
+    ],
+    "answer": [
+      "s13-19-a-307",
+      "s13-19-a-308"
+    ]
+  },
+  {
+    "id": "bee-s13-20",
+    "ref": "3.20 Ex 20",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Form factor and peak factor of a current",
+    "kind": "Numerical",
+    "page": "3.20 Ex 20",
+    "question": [
+      "s13-20-q-308"
+    ],
+    "answer": [
+      "s13-20-a-308"
+    ]
+  },
+  {
+    "id": "bee-s13-21",
+    "ref": "3.21 Ex 21",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Average and RMS of a periodic waveform · Fig. 3.18",
+    "kind": "Numerical",
+    "page": "3.21 Ex 21",
+    "question": [
+      "s13-21-q-309"
+    ],
+    "answer": [
+      "s13-21-a-309",
+      "s13-21-a-310"
+    ]
+  },
+  {
+    "id": "bee-s13-22",
+    "ref": "3.22 Ex 22",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Calculate the mean and RMS · Fig. 3.19",
+    "kind": "Numerical",
+    "page": "3.22 Ex 22",
+    "question": [
+      "s13-22-q-310"
+    ],
+    "answer": [
+      "s13-22-a-310",
+      "s13-22-a-311"
+    ]
+  },
+  {
+    "id": "bee-s13-23",
+    "ref": "3.23 Ex 23",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Mean and RMS from a graph · Fig. 3.20",
+    "kind": "Numerical",
+    "page": "3.23 Ex 23",
+    "question": [
+      "s13-23-q-311"
+    ],
+    "answer": [
+      "s13-23-a-311",
+      "s13-23-a-312"
+    ]
+  },
+  {
+    "id": "bee-s13-24",
+    "ref": "3.25 Ex 24",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Clipping a full-wave rectified sine wave · Fig. 3.21",
+    "kind": "Numerical",
+    "page": "3.25 Ex 24",
+    "question": [
+      "s13-24-q-313"
+    ],
+    "answer": [
+      "s13-24-a-313",
+      "s13-24-a-314"
+    ]
+  },
+  {
+    "id": "bee-s13-25",
+    "ref": "3.26 Ex 25",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Calculate the RMS from the plot · Fig. 3.22",
+    "kind": "Numerical",
+    "page": "3.26 Ex 25",
+    "question": [
+      "s13-25-q-314"
+    ],
+    "answer": [
+      "s13-25-a-314"
+    ]
+  },
+  {
+    "id": "bee-s13-26",
+    "ref": "3.27 Ex 26",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Effective value of the waveform · Fig. 3.23",
+    "kind": "Numerical",
+    "page": "3.27 Ex 26",
+    "question": [
+      "s13-26-q-315"
+    ],
+    "answer": [
+      "s13-26-a-315"
+    ]
+  },
+  {
+    "id": "bee-s13-27",
+    "ref": "3.28 Ex 27",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Average and RMS over one cycle · Fig. 3.24",
+    "kind": "Numerical",
+    "page": "3.28 Ex 27",
+    "question": [
+      "s13-27-q-316"
+    ],
+    "answer": [
+      "s13-27-a-316",
+      "s13-27-a-317"
+    ]
+  },
+  {
+    "id": "bee-s13-28",
+    "ref": "3.29 Ex 28",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Average value of the plotted waveform · Fig. 3.25",
+    "kind": "Numerical",
+    "page": "3.29 Ex 28",
+    "question": [
+      "s13-28-q-317"
+    ],
+    "answer": [
+      "s13-28-a-317"
+    ]
+  },
+  {
+    "id": "bee-s13-29",
+    "ref": "3.29 Ex 29",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Calculate the RMS from the given cycle · Fig. 3.26",
+    "kind": "Numerical",
+    "page": "3.29 Ex 29",
+    "question": [
+      "s13-29-q-317"
+    ],
+    "answer": [
+      "s13-29-a-318"
+    ]
+  },
+  {
+    "id": "bee-s13-30",
+    "ref": "3.30 Ex 30",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "RMS voltage from the time graph · Fig. 3.27",
+    "kind": "Numerical",
+    "page": "3.30 Ex 30",
+    "question": [
+      "s13-30-q-318"
+    ],
+    "answer": [
+      "s13-30-a-318",
+      "s13-30-a-319"
+    ]
+  },
+  {
+    "id": "bee-s13-31",
+    "ref": "3.31 Ex 31",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Mean and RMS of the periodic signal · Fig. 3.28",
+    "kind": "Numerical",
+    "page": "3.31 Ex 31",
+    "question": [
+      "s13-31-q-319"
+    ],
+    "answer": [
+      "s13-31-a-319",
+      "s13-31-a-320"
+    ]
+  },
+  {
+    "id": "bee-s13-32",
+    "ref": "3.32 Ex 32",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Mean and RMS from the time intervals · Fig. 3.29",
+    "kind": "Numerical",
+    "page": "3.32 Ex 32",
+    "question": [
+      "s13-32-q-320"
+    ],
+    "answer": [
+      "s13-32-a-320",
+      "s13-32-a-321"
+    ]
+  },
+  {
+    "id": "bee-s13-33",
+    "ref": "3.33 Ex 33",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Mean and RMS of the plotted signal · Fig. 3.30",
+    "kind": "Numerical",
+    "page": "3.33 Ex 33",
+    "question": [
+      "s13-33-q-321"
+    ],
+    "answer": [
+      "s13-33-a-321"
+    ]
+  },
+  {
+    "id": "bee-s13-34",
+    "ref": "3.33 Ex 34",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Average and effective values · Fig. 3.31",
+    "kind": "Numerical",
+    "page": "3.33 Ex 34",
+    "question": [
+      "s13-34-q-321"
+    ],
+    "answer": [
+      "s13-34-a-321",
+      "s13-34-a-322"
+    ]
+  },
+  {
+    "id": "bee-s13-35",
+    "ref": "3.34 Ex 35",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Effective value of a combined current",
+    "kind": "Numerical",
+    "page": "3.34 Ex 35",
+    "question": [
+      "s13-35-q-322"
+    ],
+    "answer": [
+      "s13-35-a-322",
+      "s13-35-a-323"
+    ]
+  },
+  {
+    "id": "bee-s13-36",
+    "ref": "3.35 Ex 36",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "RMS of a resultant current",
+    "kind": "Numerical",
+    "page": "3.35 Ex 36",
+    "question": [
+      "s13-36-q-323"
+    ],
+    "answer": [
+      "s13-36-a-323"
+    ]
+  },
+  {
+    "id": "bee-s13-37",
+    "ref": "3.35 Ex 37",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Compare the heating effects of two waveforms",
+    "kind": "Numerical",
+    "page": "3.35 Ex 37",
+    "question": [
+      "s13-37-q-323"
+    ],
+    "answer": [
+      "s13-37-a-324"
+    ]
+  },
+  {
+    "id": "bee-s14-01",
+    "ref": "3.39 Ex 1",
+    "topic": "2.1 Phasor diagrams",
+    "title": "Resultant of two sinusoidal currents",
+    "kind": "Numerical",
+    "page": "3.39 Ex 1",
+    "question": [
+      "s14-01-q-327"
+    ],
+    "answer": [
+      "s14-01-a-327",
+      "s14-01-a-328",
+      "s14-01-a-329",
+      "s14-01-a-330"
+    ]
+  },
+  {
+    "id": "bee-s14-02",
+    "ref": "3.42 Ex 2",
+    "topic": "2.1 Phasor diagrams",
+    "title": "Magnitude and angle of three combined voltages",
+    "kind": "Numerical",
+    "page": "3.42 Ex 2",
+    "question": [
+      "s14-02-q-330"
+    ],
+    "answer": [
+      "s14-02-a-330",
+      "s14-02-a-331"
+    ]
+  },
+  {
+    "id": "bee-s14-03",
+    "ref": "3.43 Ex 3",
+    "topic": "2.1 Phasor diagrams",
+    "title": "Add instantaneous voltage drops analytically",
+    "kind": "Numerical",
+    "page": "3.43 Ex 3",
+    "question": [
+      "s14-03-q-331"
+    ],
+    "answer": [
+      "s14-03-a-332"
+    ]
+  },
+  {
+    "id": "bee-s15-01",
+    "ref": "3.45 Ex 1",
+    "topic": "2.1 Phasors",
+    "title": "Combine two sinusoidal currents",
+    "kind": "Numerical",
+    "page": "3.45 Ex 1",
+    "question": [
+      "s15-01-q-333"
+    ],
+    "answer": [
+      "s15-01-a-333",
+      "s15-01-a-334"
+    ]
+  },
+  {
+    "id": "bee-23",
+    "ref": "3.46 Ex 2",
+    "topic": "2.1 Phasors",
+    "title": "Current leaving a junction",
+    "kind": "Numerical",
+    "page": "3.46 Ex 2",
+    "question": [
+      "s15-02-q-334"
+    ],
+    "answer": [
+      "s15-02-a-334"
+    ]
+  },
+  {
+    "id": "bee-s15-03",
+    "ref": "3.46 Ex 3",
+    "topic": "2.1 Phasors",
+    "title": "Four currents meeting at a point",
+    "kind": "Numerical",
+    "page": "3.46 Ex 3",
+    "question": [
+      "s15-03-q-334"
+    ],
+    "answer": [
+      "s15-03-a-334",
+      "s15-03-a-335"
+    ]
+  },
+  {
+    "id": "bee-s15-04",
+    "ref": "3.47 Ex 4",
+    "topic": "2.1 Phasors",
+    "title": "Resultant voltage and its time equation",
+    "kind": "Numerical",
+    "page": "3.47 Ex 4",
+    "question": [
+      "s15-04-q-335"
+    ],
+    "answer": [
+      "s15-04-a-335",
+      "s15-04-a-336"
+    ]
+  },
+  {
+    "id": "bee-s15-05",
+    "ref": "3.48 Ex 5",
+    "topic": "2.1 Phasors",
+    "title": "Sum of three voltage phasors",
+    "kind": "Numerical",
+    "page": "3.48 Ex 5",
+    "question": [
+      "s15-05-q-336"
+    ],
+    "answer": [
+      "s15-05-a-336"
+    ]
+  },
+  {
+    "id": "bee-s15-06",
+    "ref": "3.48 Ex 6",
+    "topic": "2.1 Phasors",
+    "title": "Add four voltages vectorially",
+    "kind": "Numerical",
+    "page": "3.48 Ex 6",
+    "question": [
+      "s15-06-q-336"
+    ],
+    "answer": [
+      "s15-06-a-337"
+    ]
+  },
+  {
+    "id": "bee-s15-07",
+    "ref": "3.49 Ex 7",
+    "topic": "2.1 Phasors",
+    "title": "Combine currents with different phase angles",
+    "kind": "Numerical",
+    "page": "3.49 Ex 7",
+    "question": [
+      "s15-07-q-337"
+    ],
+    "answer": [
+      "s15-07-a-337",
+      "s15-07-a-338"
+    ]
+  },
+  {
+    "id": "bee-s15-08",
+    "ref": "3.50 Ex 8",
+    "topic": "2.1 Phasors",
+    "title": "Represent two currents as phasors",
+    "kind": "Numerical",
+    "page": "3.50 Ex 8",
+    "question": [
+      "s15-08-q-338"
+    ],
+    "answer": [
+      "s15-08-a-338",
+      "s15-08-a-339"
+    ]
+  },
+  {
+    "id": "bee-s15-09",
+    "ref": "3.51 Ex 9",
+    "topic": "2.1 Phasors",
+    "title": "Voltage drops across four series elements",
+    "kind": "Numerical",
+    "page": "3.51 Ex 9",
+    "question": [
+      "s15-09-q-339"
+    ],
+    "answer": [
+      "s15-09-a-339",
+      "s15-09-a-340"
+    ]
+  },
+  {
+    "id": "bee-s15-10",
+    "ref": "3.52 Ex 10",
+    "topic": "2.1 Phasors",
+    "title": "Combine three parallel branch currents",
+    "kind": "Numerical",
+    "page": "3.52 Ex 10",
+    "question": [
+      "s15-10-q-340"
+    ],
+    "answer": [
+      "s15-10-a-340"
+    ]
+  },
+  {
+    "id": "bee-s15-11",
+    "ref": "3.53 Ex 11",
+    "topic": "2.1 Phasors",
+    "title": "Current phasors in polar form",
+    "kind": "Numerical",
+    "page": "3.53 Ex 11",
+    "question": [
+      "s15-11-q-341"
+    ],
+    "answer": [
+      "s15-11-a-341"
+    ]
+  },
+  {
+    "id": "bee-s15-12",
+    "ref": "3.53 Ex 12",
+    "topic": "2.1 Phasors",
+    "title": "Two RMS voltages of 50 V and 75 V",
+    "kind": "Numerical",
+    "page": "3.53 Ex 12",
+    "question": [
+      "s15-12-q-341"
+    ],
+    "answer": [
+      "s15-12-a-341"
+    ]
+  },
+  {
+    "id": "bee-s15-13",
+    "ref": "3.53 Ex 13",
+    "topic": "2.1 Phasors",
+    "title": "Current supplied by two alternators",
+    "kind": "Numerical",
+    "page": "3.53 Ex 13",
+    "question": [
+      "s15-13-q-341"
+    ],
+    "answer": [
+      "s15-13-a-341",
+      "s15-13-a-342"
+    ]
+  },
+  {
+    "id": "bee-s15-14",
+    "ref": "3.54 Ex 14",
+    "topic": "2.1 Phasors",
+    "title": "Equal sources with a phase difference",
+    "kind": "Numerical",
+    "page": "3.54 Ex 14",
+    "question": [
+      "s15-14-q-342"
+    ],
+    "answer": [
+      "s15-14-a-342",
+      "s15-14-a-343"
+    ]
+  },
+  {
+    "id": "bee-s15-15",
+    "ref": "3.55 Ex 15",
+    "topic": "2.1 Phasors",
+    "title": "Recover two source EMFs and their phase difference",
+    "kind": "Numerical",
+    "page": "3.55 Ex 15",
+    "question": [
+      "s15-15-q-343"
+    ],
+    "answer": [
+      "s15-15-a-343",
+      "s15-15-a-344"
+    ]
+  },
+  {
+    "id": "bee-24",
+    "ref": "4.7 Ex 1",
+    "topic": "2.2 Pure R / L / C",
+    "title": "AC current and power in a 10 Ω resistor",
+    "kind": "Numerical",
+    "page": "4.7 Ex 1",
+    "question": [
+      "s16-01-q-355"
+    ],
+    "answer": [
+      "s16-01-a-355"
+    ]
+  },
+  {
+    "id": "bee-25",
+    "ref": "4.7 Ex 2",
+    "topic": "2.2 Pure R / L / C",
+    "title": "Time equations for an ideal 0.2 H coil",
+    "kind": "Numerical",
+    "page": "4.7 Ex 2",
+    "question": [
+      "s16-02-q-355"
+    ],
+    "answer": [
+      "s16-02-a-355",
+      "s16-02-a-356"
+    ]
+  },
+  {
+    "id": "bee-26",
+    "ref": "4.8 Ex 3",
+    "topic": "2.2 Pure R / L / C",
+    "title": "Reactance and current of a lossless coil",
+    "kind": "Numerical",
+    "page": "4.8 Ex 3",
+    "question": [
+      "s16-03-q-356"
+    ],
+    "answer": [
+      "s16-03-a-356"
+    ]
+  },
+  {
+    "id": "bee-s16-04",
+    "ref": "4.8 Ex 4",
+    "topic": "2.2 Pure R / L / C",
+    "title": "Identify an element from voltage and current phase",
+    "kind": "Numerical",
+    "page": "4.8 Ex 4",
+    "question": [
+      "s16-04-q-356"
+    ],
+    "answer": [
+      "s16-04-a-357"
+    ]
+  },
+  {
+    "id": "bee-27",
+    "ref": "4.9 Ex 5",
+    "topic": "2.2 Pure R / L / C",
+    "title": "Capacitive reactance and RMS current",
+    "kind": "Numerical",
+    "page": "4.9 Ex 5",
+    "question": [
+      "s16-05-q-357"
+    ],
+    "answer": [
+      "s16-05-a-357",
+      "s16-05-a-358"
+    ]
+  },
+  {
+    "id": "bee-s16-06",
+    "ref": "4.10 Ex 6",
+    "topic": "2.2 Pure R / L / C",
+    "title": "RMS current through a 314 µF capacitor",
+    "kind": "Numerical",
+    "page": "4.10 Ex 6",
+    "question": [
+      "s16-06-q-358"
+    ],
+    "answer": [
+      "s16-06-a-358"
+    ]
+  },
+  {
+    "id": "bee-s17-01",
+    "ref": "4.13 Ex 1",
+    "topic": "2.3 Series RL",
+    "title": "Apply a complex voltage of 80 + j60 V",
+    "kind": "Numerical",
+    "page": "4.13 Ex 1",
+    "question": [
+      "s17-01-q-361"
+    ],
+    "answer": [
+      "s17-01-a-361"
+    ]
+  },
+  {
+    "id": "bee-s17-02",
+    "ref": "4.14 Ex 2",
+    "topic": "2.3 Series RL",
+    "title": "Impedance and power from voltage and current phasors",
+    "kind": "Numerical",
+    "page": "4.14 Ex 2",
+    "question": [
+      "s17-02-q-362"
+    ],
+    "answer": [
+      "s17-02-a-362"
+    ]
+  },
+  {
+    "id": "bee-s17-03",
+    "ref": "4.14 Ex 3",
+    "topic": "2.3 Series RL",
+    "title": "Reactance of a second series impedance",
+    "kind": "Numerical",
+    "page": "4.14 Ex 3",
+    "question": [
+      "s17-03-q-362"
+    ],
+    "answer": [
+      "s17-03-a-362"
+    ]
+  },
+  {
+    "id": "bee-29",
+    "ref": "4.15 Ex 4",
+    "topic": "2.3 Series RL",
+    "title": "Phase difference, power factor and average power",
+    "kind": "Numerical",
+    "page": "4.15 Ex 4",
+    "question": [
+      "s17-04-q-363"
+    ],
+    "answer": [
+      "s17-04-a-363"
+    ]
+  },
+  {
+    "id": "bee-s17-05",
+    "ref": "4.15 Ex 5",
+    "topic": "2.3 Series RL",
+    "title": "Find resistance and inductance from real power",
+    "kind": "Numerical",
+    "page": "4.15 Ex 5",
+    "question": [
+      "s17-05-q-363"
+    ],
+    "answer": [
+      "s17-05-a-363"
+    ]
+  },
+  {
+    "id": "bee-s17-06",
+    "ref": "4.16 Ex 6",
+    "topic": "2.3 Series RL",
+    "title": "Voltage and current in an RL circuit",
+    "kind": "Numerical",
+    "page": "4.16 Ex 6",
+    "question": [
+      "s17-06-q-364"
+    ],
+    "answer": [
+      "s17-06-a-364"
+    ]
+  },
+  {
+    "id": "bee-s17-07",
+    "ref": "4.16 Ex 7",
+    "topic": "2.3 Series RL",
+    "title": "Combine a non-inductive resistor and coil",
+    "kind": "Numerical",
+    "page": "4.16 Ex 7",
+    "question": [
+      "s17-07-q-364"
+    ],
+    "answer": [
+      "s17-07-a-364",
+      "s17-07-a-365"
+    ]
+  },
+  {
+    "id": "bee-s17-08",
+    "ref": "4.17 Ex 8",
+    "topic": "2.3 Series RL",
+    "title": "AC response of a coil with 10 Ω resistance",
+    "kind": "Numerical",
+    "page": "4.17 Ex 8",
+    "question": [
+      "s17-08-q-365"
+    ],
+    "answer": [
+      "s17-08-a-365"
+    ]
+  },
+  {
+    "id": "bee-s17-09",
+    "ref": "4.18 Ex 9",
+    "topic": "2.3 Series RL",
+    "title": "Coil measurements on DC and AC",
+    "kind": "Numerical",
+    "page": "4.18 Ex 9",
+    "question": [
+      "s17-09-q-366"
+    ],
+    "answer": [
+      "s17-09-a-366"
+    ]
+  },
+  {
+    "id": "bee-s17-10",
+    "ref": "4.18 Ex 10",
+    "topic": "2.3 Series RL",
+    "title": "Power and current in an inductive coil",
+    "kind": "Numerical",
+    "page": "4.18 Ex 10",
+    "question": [
+      "s17-10-q-366"
+    ],
+    "answer": [
+      "s17-10-a-366",
+      "s17-10-a-367"
+    ]
+  },
+  {
+    "id": "bee-s17-11",
+    "ref": "4.19 Ex 11",
+    "topic": "2.3 Series RL",
+    "title": "Coil power when changing from 250 V at 50 Hz to 200 V at 25 Hz",
+    "kind": "Numerical",
+    "page": "4.19 Ex 11",
+    "question": [
+      "s17-11-q-367"
+    ],
+    "answer": [
+      "s17-11-a-367",
+      "s17-11-a-368"
+    ]
+  },
+  {
+    "id": "bee-30",
+    "ref": "4.20 Ex 12",
+    "topic": "2.3 Series RL",
+    "title": "Current and impedance of a 22 kW load",
+    "kind": "Numerical",
+    "page": "4.20 Ex 12",
+    "question": [
+      "s17-12-q-368"
+    ],
+    "answer": [
+      "s17-12-a-368"
+    ]
+  },
+  {
+    "id": "bee-s17-13",
+    "ref": "4.21 Ex 13",
+    "topic": "2.3 Series RL",
+    "title": "Choke coil in series with a fixed resistance",
+    "kind": "Numerical",
+    "page": "4.21 Ex 13",
+    "question": [
+      "s17-13-q-369"
+    ],
+    "answer": [
+      "s17-13-a-369",
+      "s17-13-a-370"
+    ]
+  },
+  {
+    "id": "bee-s17-14",
+    "ref": "4.22 Ex 14",
+    "topic": "2.3 Series RL",
+    "title": "A 100 Ω resistor in series with a coil",
+    "kind": "Numerical",
+    "page": "4.22 Ex 14",
+    "question": [
+      "s17-14-q-370"
+    ],
+    "answer": [
+      "s17-14-a-370",
+      "s17-14-a-371"
+    ]
+  },
+  {
+    "id": "bee-s17-15",
+    "ref": "4.23 Ex 15",
+    "topic": "2.3 Series RL",
+    "title": "A 25 Ω resistor in a series circuit",
+    "kind": "Numerical",
+    "page": "4.23 Ex 15",
+    "question": [
+      "s17-15-q-371"
+    ],
+    "answer": [
+      "s17-15-a-371",
+      "s17-15-a-372"
+    ]
+  },
+  {
+    "id": "bee-s17-16",
+    "ref": "4.24 Ex 16",
+    "topic": "2.3 Series RL",
+    "title": "Series combination of a resistor and coil",
+    "kind": "Numerical",
+    "page": "4.24 Ex 16",
+    "question": [
+      "s17-16-q-372"
+    ],
+    "answer": [
+      "s17-16-a-372"
+    ]
+  },
+  {
+    "id": "bee-s17-17",
+    "ref": "4.25 Ex 17",
+    "topic": "2.3 Series RL",
+    "title": "Measurements on a choke coil and resistor",
+    "kind": "Numerical",
+    "page": "4.25 Ex 17",
+    "question": [
+      "s17-17-q-373"
+    ],
+    "answer": [
+      "s17-17-a-373"
+    ]
+  },
+  {
+    "id": "bee-s17-18",
+    "ref": "4.25 Ex 18",
+    "topic": "2.3 Series RL",
+    "title": "Pure resistance in series with a practical coil",
+    "kind": "Numerical",
+    "page": "4.25 Ex 18",
+    "question": [
+      "s17-18-q-373"
+    ],
+    "answer": [
+      "s17-18-a-373",
+      "s17-18-a-374"
+    ]
+  },
+  {
+    "id": "bee-s17-19",
+    "ref": "4.26 Ex 19",
+    "topic": "2.3 Series RL",
+    "title": "Series connection of coils A and B",
+    "kind": "Numerical",
+    "page": "4.26 Ex 19",
+    "question": [
+      "s17-19-q-374"
+    ],
+    "answer": [
+      "s17-19-a-374",
+      "s17-19-a-375"
+    ]
+  },
+  {
+    "id": "bee-s17-20",
+    "ref": "4.27 Ex 20",
+    "topic": "2.3 Series RL",
+    "title": "Two coils on a 200 V supply",
+    "kind": "Numerical",
+    "page": "4.27 Ex 20",
+    "question": [
+      "s17-20-q-375"
+    ],
+    "answer": [
+      "s17-20-a-375",
+      "s17-20-a-376"
+    ]
+  },
+  {
+    "id": "bee-s17-21",
+    "ref": "4.28 Ex 21",
+    "topic": "2.3 Series RL",
+    "title": "Combining coils with different power factors",
+    "kind": "Numerical",
+    "page": "4.28 Ex 21",
+    "question": [
+      "s17-21-q-376"
+    ],
+    "answer": [
+      "s17-21-a-376",
+      "s17-21-a-377"
+    ]
+  },
+  {
+    "id": "bee-s17-22",
+    "ref": "4.30 Ex 22",
+    "topic": "2.3 Series RL",
+    "title": "Coil measurements at 100 V",
+    "kind": "Numerical",
+    "page": "4.30 Ex 22",
+    "question": [
+      "s17-22-q-378"
+    ],
+    "answer": [
+      "s17-22-a-378",
+      "s17-22-a-379"
+    ]
+  },
+  {
+    "id": "bee-s17-23",
+    "ref": "4.31 Ex 23",
+    "topic": "2.3 Series RL",
+    "title": "Impedance from a 10 V test",
+    "kind": "Numerical",
+    "page": "4.31 Ex 23",
+    "question": [
+      "s17-23-q-379"
+    ],
+    "answer": [
+      "s17-23-a-379"
+    ]
+  },
+  {
+    "id": "bee-s17-24",
+    "ref": "4.32 Ex 24",
+    "topic": "2.3 Series RL",
+    "title": "Measurements on three coils carrying 1 A",
+    "kind": "Numerical",
+    "page": "4.32 Ex 24",
+    "question": [
+      "s17-24-q-380"
+    ],
+    "answer": [
+      "s17-24-a-380",
+      "s17-24-a-381"
+    ]
+  },
+  {
+    "id": "bee-s17-25",
+    "ref": "4.33 Ex 25",
+    "topic": "2.3 Series RL",
+    "title": "Air-cored coil carrying 5 A",
+    "kind": "Numerical",
+    "page": "4.33 Ex 25",
+    "question": [
+      "s17-25-q-381"
+    ],
+    "answer": [
+      "s17-25-a-381",
+      "s17-25-a-382"
+    ]
+  },
+  {
+    "id": "bee-s17-26",
+    "ref": "4.34 Ex 26",
+    "topic": "2.3 Series RL",
+    "title": "Measurements on an iron-cored choke",
+    "kind": "Numerical",
+    "page": "4.34 Ex 26",
+    "question": [
+      "s17-26-q-382"
+    ],
+    "answer": [
+      "s17-26-a-382",
+      "s17-26-a-383"
+    ]
+  },
+  {
+    "id": "bee-s17-27",
+    "ref": "4.35 Ex 27",
+    "topic": "2.3 Series RL",
+    "title": "Power factor of an iron-cored coil",
+    "kind": "Numerical",
+    "page": "4.35 Ex 27",
+    "question": [
+      "s17-27-q-383"
+    ],
+    "answer": [
+      "s17-27-a-383",
+      "s17-27-a-384"
+    ]
+  },
+  {
+    "id": "bee-s18-01",
+    "ref": "4.38 Ex 1",
+    "topic": "2.3 Series RC",
+    "title": "Voltage and current with different phase angles",
+    "kind": "Numerical",
+    "page": "4.38 Ex 1",
+    "question": [
+      "s18-01-q-386"
+    ],
+    "answer": [
+      "s18-01-a-386",
+      "s18-01-a-387"
+    ]
+  },
+  {
+    "id": "bee-s18-02",
+    "ref": "4.39 Ex 2",
+    "topic": "2.3 Series RC",
+    "title": "Determine RC circuit parameters from phasors",
+    "kind": "Numerical",
+    "page": "4.39 Ex 2",
+    "question": [
+      "s18-02-q-387"
+    ],
+    "answer": [
+      "s18-02-a-387"
+    ]
+  },
+  {
+    "id": "bee-31",
+    "ref": "4.40 Ex 3",
+    "topic": "2.3 Series RC",
+    "title": "Apparent and reactive power for a leading load",
+    "kind": "Numerical",
+    "page": "4.40 Ex 3",
+    "question": [
+      "s18-03-q-388"
+    ],
+    "answer": [
+      "s18-03-a-388"
+    ]
+  },
+  {
+    "id": "bee-s18-04",
+    "ref": "4.40 Ex 4",
+    "topic": "2.3 Series RC",
+    "title": "Series capacitor and resistor at 240 V",
+    "kind": "Numerical",
+    "page": "4.40 Ex 4",
+    "question": [
+      "s18-04-q-388"
+    ],
+    "answer": [
+      "s18-04-a-388",
+      "s18-04-a-389"
+    ]
+  },
+  {
+    "id": "bee-s18-05",
+    "ref": "4.41 Ex 5",
+    "topic": "2.3 Series RC",
+    "title": "Variable resistance in series with 35 µF",
+    "kind": "Numerical",
+    "page": "4.41 Ex 5",
+    "question": [
+      "s18-05-q-389"
+    ],
+    "answer": [
+      "s18-05-a-389",
+      "s18-05-a-390"
+    ]
+  },
+  {
+    "id": "bee-s18-06",
+    "ref": "4.42 Ex 6",
+    "topic": "2.3 Series RC",
+    "title": "Series RC circuit on a 125 V supply",
+    "kind": "Numerical",
+    "page": "4.42 Ex 6",
+    "question": [
+      "s18-06-q-390"
+    ],
+    "answer": [
+      "s18-06-a-390"
+    ]
+  },
+  {
+    "id": "bee-s18-07",
+    "ref": "4.43 Ex 7",
+    "topic": "2.3 Series RC",
+    "title": "Find R and C using two frequencies",
+    "kind": "Numerical",
+    "page": "4.43 Ex 7",
+    "question": [
+      "s18-07-q-391"
+    ],
+    "answer": [
+      "s18-07-a-391"
+    ]
+  },
+  {
+    "id": "bee-32",
+    "ref": "4.49 Ex 1",
+    "topic": "2.3 Series RLC",
+    "title": "Impedance, current and power of a series RLC circuit",
+    "kind": "Numerical",
+    "page": "4.49 Ex 1",
+    "question": [
+      "s19-01-q-397"
+    ],
+    "answer": [
+      "s19-01-a-397",
+      "s19-01-a-398"
+    ]
+  },
+  {
+    "id": "bee-s19-02",
+    "ref": "4.50 Ex 2",
+    "topic": "2.3 Series RLC",
+    "title": "Combine a pure inductor, resistor and capacitor",
+    "kind": "Numerical",
+    "page": "4.50 Ex 2",
+    "question": [
+      "s19-02-q-398"
+    ],
+    "answer": [
+      "s19-02-a-398",
+      "s19-02-a-399"
+    ]
+  },
+  {
+    "id": "bee-s19-03",
+    "ref": "4.51 Ex 3",
+    "topic": "2.3 Series RLC",
+    "title": "Series impedances in polar form",
+    "kind": "Numerical",
+    "page": "4.51 Ex 3",
+    "question": [
+      "s19-03-q-399"
+    ],
+    "answer": [
+      "s19-03-a-399",
+      "s19-03-a-400"
+    ]
+  },
+  {
+    "id": "bee-s19-04",
+    "ref": "4.52 Ex 4",
+    "topic": "2.3 Series RLC",
+    "title": "A 3 A load with lagging power factor",
+    "kind": "Numerical",
+    "page": "4.52 Ex 4",
+    "question": [
+      "s19-04-q-400"
+    ],
+    "answer": [
+      "s19-04-a-400"
+    ]
+  },
+  {
+    "id": "bee-s19-05",
+    "ref": "4.52 Ex 5",
+    "topic": "2.3 Series RLC",
+    "title": "Series impedances of equal magnitude",
+    "kind": "Numerical",
+    "page": "4.52 Ex 5",
+    "question": [
+      "s19-05-q-400"
+    ],
+    "answer": [
+      "s19-05-a-400",
+      "s19-05-a-401"
+    ]
+  },
+  {
+    "id": "bee-s19-06",
+    "ref": "4.53 Ex 6",
+    "topic": "2.3 Series RLC",
+    "title": "A coil with 3 Ω resistance",
+    "kind": "Numerical",
+    "page": "4.53 Ex 6",
+    "question": [
+      "s19-06-q-401"
+    ],
+    "answer": [
+      "s19-06-a-401"
+    ]
+  },
+  {
+    "id": "bee-s19-07",
+    "ref": "4.54 Ex 7",
+    "topic": "2.3 Series RLC",
+    "title": "Lagging current in a series RLC circuit",
+    "kind": "Numerical",
+    "page": "4.54 Ex 7",
+    "question": [
+      "s19-07-q-402"
+    ],
+    "answer": [
+      "s19-07-a-402"
+    ]
+  },
+  {
+    "id": "bee-s19-08",
+    "ref": "4.55 Ex 8",
+    "topic": "2.3 Series RLC",
+    "title": "A coil in series with 79.57 µF",
+    "kind": "Numerical",
+    "page": "4.55 Ex 8",
+    "question": [
+      "s19-08-q-403"
+    ],
+    "answer": [
+      "s19-08-a-403"
+    ]
+  },
+  {
+    "id": "bee-s19-09",
+    "ref": "4.55 Ex 9",
+    "topic": "2.3 Series RLC",
+    "title": "Find series capacitance from a 300 V coil drop on a 250 V supply",
+    "kind": "Numerical",
+    "page": "4.55 Ex 9",
+    "question": [
+      "s19-09-q-403"
+    ],
+    "answer": [
+      "s19-09-a-403",
+      "s19-09-a-404"
+    ]
+  },
+  {
+    "id": "bee-s19-10",
+    "ref": "4.56 Ex 10",
+    "topic": "2.3 Series RLC",
+    "title": "Draw the series circuit phasor diagram",
+    "kind": "Numerical",
+    "page": "4.56 Ex 10",
+    "question": [
+      "s19-10-q-404"
+    ],
+    "answer": [
+      "s19-10-a-404",
+      "s19-10-a-405"
+    ]
+  },
+  {
+    "id": "bee-s19-11",
+    "ref": "4.57 Ex 11",
+    "topic": "2.3 Series RLC",
+    "title": "Draw a vector diagram for the given network",
+    "kind": "Numerical",
+    "page": "4.57 Ex 11",
+    "question": [
+      "s19-11-q-405"
+    ],
+    "answer": [
+      "s19-11-a-405",
+      "s19-11-a-406"
+    ]
+  },
+  {
+    "id": "bee-s19-12",
+    "ref": "4.58 Ex 12",
+    "topic": "2.3 Series RLC",
+    "title": "Select R and C for a specified voltage ratio",
+    "kind": "Numerical",
+    "page": "4.58 Ex 12",
+    "question": [
+      "s19-12-q-406"
+    ],
+    "answer": [
+      "s19-12-a-406",
+      "s19-12-a-407"
+    ]
+  },
+  {
+    "id": "bee-s19-13",
+    "ref": "4.59 Ex 13",
+    "topic": "2.3 Series RLC",
+    "title": "Series resistor, choke and capacitor",
+    "kind": "Numerical",
+    "page": "4.59 Ex 13",
+    "question": [
+      "s19-13-q-407"
+    ],
+    "answer": [
+      "s19-13-a-407",
+      "s19-13-a-408"
+    ]
+  },
+  {
+    "id": "bee-s19-14",
+    "ref": "4.60 Ex 14",
+    "topic": "2.3 Series RLC",
+    "title": "Series inductive and capacitive impedances",
+    "kind": "Numerical",
+    "page": "4.60 Ex 14",
+    "question": [
+      "s19-14-q-408"
+    ],
+    "answer": [
+      "s19-14-a-408",
+      "s19-14-a-409"
+    ]
+  },
+  {
+    "id": "bee-s20-01",
+    "ref": "4.64 Ex 1",
+    "topic": "2.3 Parallel AC",
+    "title": "A 10 Ω resistor and an ideal coil",
+    "kind": "Numerical",
+    "page": "4.64 Ex 1",
+    "question": [
+      "s20-01-q-412"
+    ],
+    "answer": [
+      "s20-01-a-412"
+    ]
+  },
+  {
+    "id": "bee-s20-02",
+    "ref": "4.64 Ex 2",
+    "topic": "2.3 Parallel AC",
+    "title": "Parallel circuit with a 50 Ω coil winding",
+    "kind": "Numerical",
+    "page": "4.64 Ex 2",
+    "question": [
+      "s20-02-q-412"
+    ],
+    "answer": [
+      "s20-02-a-412",
+      "s20-02-a-413"
+    ]
+  },
+  {
+    "id": "bee-s20-03",
+    "ref": "4.65 Ex 3",
+    "topic": "2.3 Parallel AC",
+    "title": "Supply current and individual branch currents · Fig. 4.62",
+    "kind": "Numerical",
+    "page": "4.65 Ex 3",
+    "question": [
+      "s20-03-q-413"
+    ],
+    "answer": [
+      "s20-03-a-413",
+      "s20-03-a-414"
+    ]
+  },
+  {
+    "id": "bee-s20-04",
+    "ref": "4.66 Ex 4",
+    "topic": "2.3 Parallel AC",
+    "title": "Find the two branch currents · Fig. 4.63",
+    "kind": "Numerical",
+    "page": "4.66 Ex 4",
+    "question": [
+      "s20-04-q-414"
+    ],
+    "answer": [
+      "s20-04-a-414"
+    ]
+  },
+  {
+    "id": "bee-s20-05",
+    "ref": "4.66 Ex 5",
+    "topic": "2.3 Parallel AC",
+    "title": "Parallel impedances in polar form",
+    "kind": "Numerical",
+    "page": "4.66 Ex 5",
+    "question": [
+      "s20-05-q-414"
+    ],
+    "answer": [
+      "s20-05-a-414",
+      "s20-05-a-415"
+    ]
+  },
+  {
+    "id": "bee-33",
+    "ref": "4.67 Ex 6",
+    "topic": "2.3 Parallel AC",
+    "title": "Real power in two parallel branches",
+    "kind": "Numerical",
+    "page": "4.67 Ex 6",
+    "question": [
+      "s20-06-q-415"
+    ],
+    "answer": [
+      "s20-06-a-415",
+      "s20-06-a-416"
+    ]
+  },
+  {
+    "id": "bee-34",
+    "ref": "4.68 Ex 7",
+    "topic": "2.3 Parallel AC",
+    "title": "Individual currents and overall power factor",
+    "kind": "Numerical",
+    "page": "4.68 Ex 7",
+    "question": [
+      "s20-07-q-416"
+    ],
+    "answer": [
+      "s20-07-a-416",
+      "s20-07-a-417"
+    ]
+  },
+  {
+    "id": "bee-s20-08",
+    "ref": "4.69 Ex 8",
+    "topic": "2.3 Parallel AC",
+    "title": "Two parallel branches at 200 V",
+    "kind": "Numerical",
+    "page": "4.69 Ex 8",
+    "question": [
+      "s20-08-q-417"
+    ],
+    "answer": [
+      "s20-08-a-417",
+      "s20-08-a-418"
+    ]
+  },
+  {
+    "id": "bee-s20-09",
+    "ref": "4.70 Ex 9",
+    "topic": "2.3 Parallel AC",
+    "title": "Parallel circuits A and B",
+    "kind": "Numerical",
+    "page": "4.70 Ex 9",
+    "question": [
+      "s20-09-q-418"
+    ],
+    "answer": [
+      "s20-09-a-418"
+    ]
+  },
+  {
+    "id": "bee-s20-10",
+    "ref": "4.71 Ex 10",
+    "topic": "2.3 Parallel AC",
+    "title": "Combine two complex branch impedances",
+    "kind": "Numerical",
+    "page": "4.71 Ex 10",
+    "question": [
+      "s20-10-q-419"
+    ],
+    "answer": [
+      "s20-10-a-419"
+    ]
+  },
+  {
+    "id": "bee-s20-11",
+    "ref": "4.71 Ex 11",
+    "topic": "2.3 Parallel AC",
+    "title": "Inductive and capacitive branches",
+    "kind": "Numerical",
+    "page": "4.71 Ex 11",
+    "question": [
+      "s20-11-q-419"
+    ],
+    "answer": [
+      "s20-11-a-419",
+      "s20-11-a-420"
+    ]
+  },
+  {
+    "id": "bee-s20-12",
+    "ref": "4.72 Ex 12",
+    "topic": "2.3 Parallel AC",
+    "title": "General RC and RL branches in parallel",
+    "kind": "Numerical",
+    "page": "4.72 Ex 12",
+    "question": [
+      "s20-12-q-420"
+    ],
+    "answer": [
+      "s20-12-a-420",
+      "s20-12-a-421"
+    ]
+  },
+  {
+    "id": "bee-s20-13",
+    "ref": "4.73 Ex 13",
+    "topic": "2.3 Parallel AC",
+    "title": "Connect a 7 + j5 Ω load in parallel",
+    "kind": "Numerical",
+    "page": "4.73 Ex 13",
+    "question": [
+      "s20-13-q-421"
+    ],
+    "answer": [
+      "s20-13-a-421",
+      "s20-13-a-422"
+    ]
+  },
+  {
+    "id": "bee-s20-14",
+    "ref": "4.74 Ex 14",
+    "topic": "2.3 Parallel AC",
+    "title": "Analyse two parallel impedances",
+    "kind": "Numerical",
+    "page": "4.74 Ex 14",
+    "question": [
+      "s20-14-q-422"
+    ],
+    "answer": [
+      "s20-14-a-422"
+    ]
+  },
+  {
+    "id": "bee-s20-15",
+    "ref": "4.74 Ex 15",
+    "topic": "2.3 Parallel AC",
+    "title": "Find equivalent impedance and admittance · Fig. 4.73",
+    "kind": "Numerical",
+    "page": "4.74 Ex 15",
+    "question": [
+      "s20-15-q-422"
+    ],
+    "answer": [
+      "s20-15-a-422",
+      "s20-15-a-423"
+    ]
+  },
+  {
+    "id": "bee-s20-16",
+    "ref": "4.75 Ex 16",
+    "topic": "2.3 Parallel AC",
+    "title": "Find the two labelled currents · Fig. 4.74",
+    "kind": "Numerical",
+    "page": "4.75 Ex 16",
+    "question": [
+      "s20-16-q-423"
+    ],
+    "answer": [
+      "s20-16-a-423"
+    ]
+  },
+  {
+    "id": "bee-s20-17",
+    "ref": "4.75 Ex 17",
+    "topic": "2.3 Parallel AC",
+    "title": "Combine three impedance phasors",
+    "kind": "Numerical",
+    "page": "4.75 Ex 17",
+    "question": [
+      "s20-17-q-423"
+    ],
+    "answer": [
+      "s20-17-a-423",
+      "s20-17-a-424"
+    ]
+  },
+  {
+    "id": "bee-s20-18",
+    "ref": "4.76 Ex 18",
+    "topic": "2.3 Parallel AC",
+    "title": "Apply a 200 V phasor at 25°",
+    "kind": "Numerical",
+    "page": "4.76 Ex 18",
+    "question": [
+      "s20-18-q-424"
+    ],
+    "answer": [
+      "s20-18-a-424"
+    ]
+  },
+  {
+    "id": "bee-s20-19",
+    "ref": "4.77 Ex 19",
+    "topic": "2.3 Parallel AC",
+    "title": "Analyse the combined load on a supply",
+    "kind": "Numerical",
+    "page": "4.77 Ex 19",
+    "question": [
+      "s20-19-q-425"
+    ],
+    "answer": [
+      "s20-19-a-425"
+    ]
+  },
+  {
+    "id": "bee-s20-20",
+    "ref": "4.77 Ex 20",
+    "topic": "2.3 Parallel AC",
+    "title": "Power factor of equal-magnitude impedances in parallel",
+    "kind": "Numerical",
+    "page": "4.77 Ex 20",
+    "question": [
+      "s20-20-q-425"
+    ],
+    "answer": [
+      "s20-20-a-425",
+      "s20-20-a-426"
+    ]
+  },
+  {
+    "id": "bee-s20-21",
+    "ref": "4.78 Ex 21",
+    "topic": "2.3 Parallel AC",
+    "title": "Current on a 240 V supply",
+    "kind": "Numerical",
+    "page": "4.78 Ex 21",
+    "question": [
+      "s20-21-q-426"
+    ],
+    "answer": [
+      "s20-21-a-426"
+    ]
+  },
+  {
+    "id": "bee-s20-22",
+    "ref": "4.79 Ex 22",
+    "topic": "2.3 Parallel AC",
+    "title": "Find current in the given AC network · Fig. 4.76",
+    "kind": "Numerical",
+    "page": "4.79 Ex 22",
+    "question": [
+      "s20-22-q-427"
+    ],
+    "answer": [
+      "s20-22-a-427"
+    ]
+  },
+  {
+    "id": "bee-s20-23",
+    "ref": "4.79 Ex 23",
+    "topic": "2.3 Parallel AC",
+    "title": "Two complex impedances A and B",
+    "kind": "Numerical",
+    "page": "4.79 Ex 23",
+    "question": [
+      "s20-23-q-427"
+    ],
+    "answer": [
+      "s20-23-a-427",
+      "s20-23-a-428"
+    ]
+  },
+  {
+    "id": "bee-s20-24",
+    "ref": "4.80 Ex 24",
+    "topic": "2.3 Parallel AC",
+    "title": "Analyse a series–parallel AC network",
+    "kind": "Numerical",
+    "page": "4.80 Ex 24",
+    "question": [
+      "s20-24-q-428"
+    ],
+    "answer": [
+      "s20-24-a-428",
+      "s20-24-a-429"
+    ]
+  },
+  {
+    "id": "bee-s20-25",
+    "ref": "4.81 Ex 25",
+    "topic": "2.3 Parallel AC",
+    "title": "Choose the applied voltage for 10 A · Fig. 4.79",
+    "kind": "Numerical",
+    "page": "4.81 Ex 25",
+    "question": [
+      "s20-25-q-429"
+    ],
+    "answer": [
+      "s20-25-a-429",
+      "s20-25-a-430"
+    ]
+  },
+  {
+    "id": "bee-s20-26",
+    "ref": "4.82 Ex 26",
+    "topic": "2.3 Parallel AC",
+    "title": "Apply 150 V across the terminals · Fig. 4.80",
+    "kind": "Numerical",
+    "page": "4.82 Ex 26",
+    "question": [
+      "s20-26-q-430"
+    ],
+    "answer": [
+      "s20-26-a-430"
+    ]
+  },
+  {
+    "id": "bee-s20-27",
+    "ref": "4.82 Ex 27",
+    "topic": "2.3 Parallel AC",
+    "title": "Unknown impedance in a parallel circuit",
+    "kind": "Numerical",
+    "page": "4.82 Ex 27",
+    "question": [
+      "s20-27-q-430"
+    ],
+    "answer": [
+      "s20-27-a-430",
+      "s20-27-a-431"
+    ]
+  },
+  {
+    "id": "bee-s20-28",
+    "ref": "4.83 Ex 28",
+    "topic": "2.3 Parallel AC",
+    "title": "Correct a lagging power factor · Fig. 4.82",
+    "kind": "Numerical",
+    "page": "4.83 Ex 28",
+    "question": [
+      "s20-28-q-431"
+    ],
+    "answer": [
+      "s20-28-a-431",
+      "s20-28-a-432"
+    ]
+  },
+  {
+    "id": "bee-s20-29",
+    "ref": "4.84 Ex 29",
+    "topic": "2.3 Parallel AC",
+    "title": "Admittance, conductance and power factor correction · Fig. 4.83",
+    "kind": "Numerical",
+    "page": "4.84 Ex 29",
+    "question": [
+      "s20-29-q-432"
+    ],
+    "answer": [
+      "s20-29-a-433"
+    ]
+  },
+  {
+    "id": "bee-s21-01",
+    "ref": "4.94 Ex 1",
+    "topic": "2.4 Series resonance",
+    "title": "Resonant frequency, bandwidth and half-power points",
+    "kind": "Numerical",
+    "page": "4.94 Ex 1",
+    "question": [
+      "s21-01-q-442"
+    ],
+    "answer": [
+      "s21-01-a-443"
+    ],
+    "note": "The exact half-power frequencies are √(f₀² + (BW/2)²) ± BW/2, giving 98.36 Hz and 257.52 Hz. Using f₀ ± BW/2 is only a narrow-band approximation."
+  },
+  {
+    "id": "bee-36",
+    "ref": "4.95 Ex 2",
+    "topic": "2.4 Series resonance",
+    "title": "Find resonant frequency, Q and bandwidth",
+    "kind": "Numerical",
+    "page": "4.95 Ex 2",
+    "question": [
+      "s21-02-q-443"
+    ],
+    "answer": [
+      "s21-02-a-443"
+    ]
+  },
+  {
+    "id": "bee-s21-03",
+    "ref": "4.95 Ex 3",
+    "topic": "2.4 Series resonance",
+    "title": "Calculate both cut-off frequencies",
+    "kind": "Numerical",
+    "page": "4.95 Ex 3",
+    "question": [
+      "s21-03-q-443"
+    ],
+    "answer": [
+      "s21-03-a-444"
+    ],
+    "note": "The exact half-power frequencies are √(f₀² + (BW/2)²) ± BW/2, giving 89.19 Hz and 202.87 Hz. Using f₀ ± BW/2 is only a narrow-band approximation."
+  },
+  {
+    "id": "bee-s21-04",
+    "ref": "4.96 Ex 4",
+    "topic": "2.4 Series resonance",
+    "title": "Series resonance with 100 mH inductance",
+    "kind": "Numerical",
+    "page": "4.96 Ex 4",
+    "question": [
+      "s21-04-q-444"
+    ],
+    "answer": [
+      "s21-04-a-444",
+      "s21-04-a-445"
+    ]
+  },
+  {
+    "id": "bee-s21-05",
+    "ref": "4.97 Ex 5",
+    "topic": "2.4 Series resonance",
+    "title": "Series RLC with 10 Ω resistance",
+    "kind": "Numerical",
+    "page": "4.97 Ex 5",
+    "question": [
+      "s21-05-q-445"
+    ],
+    "answer": [
+      "s21-05-a-445",
+      "s21-05-a-446"
+    ],
+    "note": "The exact half-power frequencies are √(f₀² + (BW/2)²) ± BW/2, giving 52.43 Hz and 60.39 Hz. Using f₀ ± BW/2 is only a narrow-band approximation."
+  },
+  {
+    "id": "bee-s21-06",
+    "ref": "4.98 Ex 6",
+    "topic": "2.4 Series resonance",
+    "title": "Sinusoidal excitation at 1000 rad/s",
+    "kind": "Numerical",
+    "page": "4.98 Ex 6",
+    "question": [
+      "s21-06-q-446"
+    ],
+    "answer": [
+      "s21-06-a-446"
+    ]
+  },
+  {
+    "id": "bee-s21-07",
+    "ref": "4.98 Ex 7",
+    "topic": "2.4 Series resonance",
+    "title": "Series resonance on a 200 V supply",
+    "kind": "Numerical",
+    "page": "4.98 Ex 7",
+    "question": [
+      "s21-07-q-446"
+    ],
+    "answer": [
+      "s21-07-a-446",
+      "s21-07-a-447"
+    ]
+  },
+  {
+    "id": "bee-s21-08",
+    "ref": "4.99 Ex 8",
+    "topic": "2.4 Series resonance",
+    "title": "Variable inductance in a series network",
+    "kind": "Numerical",
+    "page": "4.99 Ex 8",
+    "question": [
+      "s21-08-q-447"
+    ],
+    "answer": [
+      "s21-08-a-447",
+      "s21-08-a-448"
+    ]
+  },
+  {
+    "id": "bee-s21-09",
+    "ref": "4.100 Ex 9",
+    "topic": "2.4 Series resonance",
+    "title": "Resonance with a 2 Ω coil",
+    "kind": "Numerical",
+    "page": "4.100 Ex 9",
+    "question": [
+      "s21-09-q-448"
+    ],
+    "answer": [
+      "s21-09-a-448"
+    ]
+  },
+  {
+    "id": "bee-s21-10",
+    "ref": "4.100 Ex 10",
+    "topic": "2.4 Series resonance",
+    "title": "Frequency response under sinusoidal voltage",
+    "kind": "Numerical",
+    "page": "4.100 Ex 10",
+    "question": [
+      "s21-10-q-448"
+    ],
+    "answer": [
+      "s21-10-a-448",
+      "s21-10-a-449"
+    ],
+    "note": "Taking 500 V as RMS, the supply is 10/√2 V RMS, so Q = 50√2. With Δω = 400 rad/s, L = 100/400 = 0.25 H and ω₀ = QΔω. Thus C = 5.00 nF and f₀ = 4501.58 Hz. The exact half-power frequencies are 4469.86 Hz and 4533.53 Hz. The printed solution rounds C early."
+  },
+  {
+    "id": "bee-s21-11",
+    "ref": "4.101 Ex 11",
+    "topic": "2.4 Series resonance",
+    "title": "A resonant inductor with Q of 10",
+    "kind": "Numerical",
+    "page": "4.101 Ex 11",
+    "question": [
+      "s21-11-q-449"
+    ],
+    "answer": [
+      "s21-11-a-450",
+      "s21-11-a-451"
+    ]
+  },
+  {
+    "id": "bee-s21-12",
+    "ref": "4.103 Ex 12",
+    "topic": "2.4 Series resonance",
+    "title": "Find R, L, C and Q from the cut-off frequencies",
+    "kind": "Numerical",
+    "page": "4.103 Ex 12",
+    "question": [
+      "s21-12-q-451"
+    ],
+    "answer": [
+      "s21-12-a-451"
+    ],
+    "note": "The exact resonance is the geometric mean √(100 × 10000) = 1000 Hz. The printed arithmetic mean is incorrect. Bandwidth = 9900 Hz, R = 500 Ω, L = R/(2π × 9900) = 8.038 mH, C = 1/[(2π × 1000)²L] = 3.151 µF and Q = 1000/9900 = 0.1010."
+  },
+  {
+    "id": "bee-s21-13",
+    "ref": "4.104 Ex 13",
+    "topic": "2.4 Series resonance",
+    "title": "Impedance changing from capacitive to inductive",
+    "kind": "Numerical",
+    "page": "4.104 Ex 13",
+    "question": [
+      "s21-13-q-452"
+    ],
+    "answer": [
+      "s21-13-a-452"
+    ]
+  },
+  {
+    "id": "bee-s21-14",
+    "ref": "4.105 Ex 14",
+    "topic": "2.4 Series resonance",
+    "title": "Response at a frequency of 1 MHz",
+    "kind": "Numerical",
+    "page": "4.105 Ex 14",
+    "question": [
+      "s21-14-q-453"
+    ],
+    "answer": [
+      "s21-14-a-453"
+    ]
+  },
+  {
+    "id": "bee-s22-01",
+    "ref": "4.109 Ex 1",
+    "topic": "2.4 Parallel resonance",
+    "title": "Derive the resonance condition for a parallel network",
+    "kind": "Theory",
+    "page": "4.109 Ex 1",
+    "question": [
+      "s22-01-q-457"
+    ],
+    "answer": [
+      "s22-01-a-457",
+      "s22-01-a-458"
+    ],
+    "note": "Use the parallel network printed directly below the question, captioned Fig. 4.104."
+  },
+  {
+    "id": "bee-s22-02",
+    "ref": "4.111 Ex 2",
+    "topic": "2.4 Parallel resonance",
+    "title": "Derive the parallel resonant frequency",
+    "kind": "Theory",
+    "page": "4.111 Ex 2",
+    "question": [
+      "s22-02-q-459"
+    ],
+    "answer": [
+      "s22-02-a-459",
+      "s22-02-a-460"
+    ]
+  },
+  {
+    "id": "bee-s22-03",
+    "ref": "4.112 Ex 3",
+    "topic": "2.4 Parallel resonance",
+    "title": "Resonance with unknown inductance",
+    "kind": "Numerical",
+    "page": "4.112 Ex 3",
+    "question": [
+      "s22-03-q-460"
+    ],
+    "answer": [
+      "s22-03-a-460"
+    ]
+  },
+  {
+    "id": "bee-s22-04",
+    "ref": "4.112 Ex 4",
+    "topic": "2.4 Parallel resonance",
+    "title": "A 31.8 mH coil with 12 Ω resistance",
+    "kind": "Numerical",
+    "page": "4.112 Ex 4",
+    "question": [
+      "s22-04-q-460"
+    ],
+    "answer": [
+      "s22-04-a-460",
+      "s22-04-a-461"
+    ]
+  },
+  {
+    "id": "bee-37",
+    "ref": "4.113 Ex 5",
+    "topic": "2.4 Parallel resonance",
+    "title": "Dynamic resistance at parallel resonance",
+    "kind": "Numerical",
+    "page": "4.113 Ex 5",
+    "question": [
+      "s22-05-q-461"
+    ],
+    "answer": [
+      "s22-05-a-461"
+    ]
+  },
+  {
+    "id": "bee-s22-06",
+    "ref": "4.113 Ex 6",
+    "topic": "2.4 Parallel resonance",
+    "title": "Unity power factor at variable frequency",
+    "kind": "Numerical",
+    "page": "4.113 Ex 6",
+    "question": [
+      "s22-06-q-461"
+    ],
+    "answer": [
+      "s22-06-a-461",
+      "s22-06-a-462"
+    ]
+  },
+  {
+    "id": "bee-s22-07",
+    "ref": "4.114 Ex 7",
+    "topic": "2.4 Parallel resonance",
+    "title": "Parallel circuit with a 0.1 H coil",
+    "kind": "Numerical",
+    "page": "4.114 Ex 7",
+    "question": [
+      "s22-07-q-462"
+    ],
+    "answer": [
+      "s22-07-a-462",
+      "s22-07-a-463"
+    ]
+  },
+  {
+    "id": "bee-s22-08",
+    "ref": "4.115 Ex 8",
+    "topic": "2.4 Parallel resonance",
+    "title": "Parallel circuit with a 200 µH coil",
+    "kind": "Numerical",
+    "page": "4.115 Ex 8",
+    "question": [
+      "s22-08-q-463"
+    ],
+    "answer": [
+      "s22-08-a-463",
+      "s22-08-a-464"
+    ]
+  },
+  {
+    "id": "bee-s22-09",
+    "ref": "4.116 Ex 9",
+    "topic": "2.4 Parallel resonance",
+    "title": "Resonance with a 400 Ω coil",
+    "kind": "Numerical",
+    "page": "4.116 Ex 9",
+    "question": [
+      "s22-09-q-464"
+    ],
+    "answer": [
+      "s22-09-a-464"
+    ]
+  },
+  {
+    "id": "bee-s22-10",
+    "ref": "4.116 Ex 10",
+    "topic": "2.4 Parallel resonance",
+    "title": "Capacitance for resonance with a 46 mH coil",
+    "kind": "Numerical",
+    "page": "4.116 Ex 10",
+    "question": [
+      "s22-10-q-464"
+    ],
+    "answer": [
+      "s22-10-a-465"
+    ]
+  },
+  {
+    "id": "bee-s22-11",
+    "ref": "4.117 Ex 11",
+    "topic": "2.4 Parallel resonance",
+    "title": "Resonance of an 8 mH coil",
+    "kind": "Numerical",
+    "page": "4.117 Ex 11",
+    "question": [
+      "s22-11-q-465"
+    ],
+    "answer": [
+      "s22-11-a-465",
+      "s22-11-a-466"
+    ]
+  },
+  {
+    "id": "bee-s22-12",
+    "ref": "4.118 Ex 12",
+    "topic": "2.4 Parallel resonance",
+    "title": "Parallel compensation of a series RLC branch",
+    "kind": "Numerical",
+    "page": "4.118 Ex 12",
+    "question": [
+      "s22-12-q-466"
+    ],
+    "answer": [
+      "s22-12-a-467"
+    ],
+    "note": "At 50 Hz, series resonance leaves only 12 Ω. The power requested in the first part is 100²/12 = 833.33 W."
+  },
+  {
+    "id": "bee-s23-01",
+    "ref": "5.15 Ex 1",
+    "topic": "3.1 Star and delta",
+    "title": "Three identical coils of 4.2 + j5.6 Ω",
+    "kind": "Numerical",
+    "page": "5.15 Ex 1",
+    "question": [
+      "s23-01-q-489"
+    ],
+    "answer": [
+      "s23-01-a-489"
+    ]
+  },
+  {
+    "id": "bee-s23-02",
+    "ref": "5.15 Ex 2",
+    "topic": "3.1 Star and delta",
+    "title": "Three equal impedances of 8 + j10 Ω",
+    "kind": "Numerical",
+    "page": "5.15 Ex 2",
+    "question": [
+      "s23-02-q-489"
+    ],
+    "answer": [
+      "s23-02-a-489",
+      "s23-02-a-490"
+    ]
+  },
+  {
+    "id": "bee-s23-03",
+    "ref": "5.16 Ex 3",
+    "topic": "3.1 Star and delta",
+    "title": "Balanced delta with capacitive reactance",
+    "kind": "Numerical",
+    "page": "5.16 Ex 3",
+    "question": [
+      "s23-03-q-490"
+    ],
+    "answer": [
+      "s23-03-a-490"
+    ]
+  },
+  {
+    "id": "bee-s23-04",
+    "ref": "5.16 Ex 4",
+    "topic": "3.1 Star and delta",
+    "title": "Three coils and total apparent power",
+    "kind": "Numerical",
+    "page": "5.16 Ex 4",
+    "question": [
+      "s23-04-q-490"
+    ],
+    "answer": [
+      "s23-04-a-490",
+      "s23-04-a-491"
+    ]
+  },
+  {
+    "id": "bee-39",
+    "ref": "5.17 Ex 5",
+    "topic": "3.1 Star and delta",
+    "title": "Power triangle for star-connected coils",
+    "kind": "Numerical",
+    "page": "5.17 Ex 5",
+    "question": [
+      "s23-05-q-491"
+    ],
+    "answer": [
+      "s23-05-a-491",
+      "s23-05-a-492"
+    ]
+  },
+  {
+    "id": "bee-40",
+    "ref": "5.18 Ex 6",
+    "topic": "3.1 Star and delta",
+    "title": "Line current and power of delta-connected coils",
+    "kind": "Numerical",
+    "page": "5.18 Ex 6",
+    "question": [
+      "s23-06-q-492"
+    ],
+    "answer": [
+      "s23-06-a-492"
+    ]
+  },
+  {
+    "id": "bee-41",
+    "ref": "5.18 Ex 7",
+    "topic": "3.1 Star and delta",
+    "title": "Compare star and delta for a 400 V supply",
+    "kind": "Numerical",
+    "page": "5.18 Ex 7",
+    "question": [
+      "s23-07-q-492"
+    ],
+    "answer": [
+      "s23-07-a-493"
+    ]
+  },
+  {
+    "id": "bee-s23-08",
+    "ref": "5.19 Ex 8",
+    "topic": "3.1 Star and delta",
+    "title": "Compare connections of coils A, B and C",
+    "kind": "Numerical",
+    "page": "5.19 Ex 8",
+    "question": [
+      "s23-08-q-493"
+    ],
+    "answer": [
+      "s23-08-a-493",
+      "s23-08-a-494",
+      "s23-08-a-495"
+    ]
+  },
+  {
+    "id": "bee-s23-09",
+    "ref": "5.21 Ex 9",
+    "topic": "3.1 Star and delta",
+    "title": "Three identical coils forming a balanced load",
+    "kind": "Numerical",
+    "page": "5.21 Ex 9",
+    "question": [
+      "s23-09-q-495"
+    ],
+    "answer": [
+      "s23-09-a-495"
+    ]
+  },
+  {
+    "id": "bee-s23-10",
+    "ref": "5.21 Ex 10",
+    "topic": "3.1 Star and delta",
+    "title": "Star-connected load at 415 V",
+    "kind": "Numerical",
+    "page": "5.21 Ex 10",
+    "question": [
+      "s23-10-q-495"
+    ],
+    "answer": [
+      "s23-10-a-496",
+      "s23-10-a-497"
+    ]
+  },
+  {
+    "id": "bee-s23-11",
+    "ref": "5.23 Ex 11",
+    "topic": "3.1 Star and delta",
+    "title": "Phase quantities and kVA of a delta load",
+    "kind": "Numerical",
+    "page": "5.23 Ex 11",
+    "question": [
+      "s23-11-q-497"
+    ],
+    "answer": [
+      "s23-11-a-497",
+      "s23-11-a-498"
+    ]
+  },
+  {
+    "id": "bee-s23-12",
+    "ref": "5.24 Ex 12",
+    "topic": "3.1 Star and delta",
+    "title": "Power per phase and total star power",
+    "kind": "Numerical",
+    "page": "5.24 Ex 12",
+    "question": [
+      "s23-12-q-498"
+    ],
+    "answer": [
+      "s23-12-a-498",
+      "s23-12-a-499"
+    ]
+  },
+  {
+    "id": "bee-s23-13",
+    "ref": "5.25 Ex 13",
+    "topic": "3.1 Star and delta",
+    "title": "Reactive power on a 400 V system",
+    "kind": "Numerical",
+    "page": "5.25 Ex 13",
+    "question": [
+      "s23-13-q-499"
+    ],
+    "answer": [
+      "s23-13-a-499",
+      "s23-13-a-500"
+    ]
+  },
+  {
+    "id": "bee-s23-14",
+    "ref": "5.26 Ex 14",
+    "topic": "3.1 Star and delta",
+    "title": "Reconnect a balanced star load in delta",
+    "kind": "Numerical",
+    "page": "5.26 Ex 14",
+    "question": [
+      "s23-14-q-500"
+    ],
+    "answer": [
+      "s23-14-a-500",
+      "s23-14-a-501"
+    ]
+  },
+  {
+    "id": "bee-s23-15",
+    "ref": "5.27 Ex 15",
+    "topic": "3.1 Star and delta",
+    "title": "Delta-connected coils on 440 V",
+    "kind": "Numerical",
+    "page": "5.27 Ex 15",
+    "question": [
+      "s23-15-q-501"
+    ],
+    "answer": [
+      "s23-15-a-501"
+    ]
+  },
+  {
+    "id": "bee-s23-16",
+    "ref": "5.27 Ex 16",
+    "topic": "3.1 Star and delta",
+    "title": "Active and reactive power of three choke coils",
+    "kind": "Numerical",
+    "page": "5.27 Ex 16",
+    "question": [
+      "s23-16-q-501"
+    ],
+    "answer": [
+      "s23-16-a-501",
+      "s23-16-a-502"
+    ]
+  },
+  {
+    "id": "bee-s23-17",
+    "ref": "5.28 Ex 17",
+    "topic": "3.1 Star and delta",
+    "title": "Find the inductance of each star-connected coil",
+    "kind": "Numerical",
+    "page": "5.28 Ex 17",
+    "question": [
+      "s23-17-q-502"
+    ],
+    "answer": [
+      "s23-17-a-503"
+    ]
+  },
+  {
+    "id": "bee-s23-18",
+    "ref": "5.29 Ex 18",
+    "topic": "3.1 Star and delta",
+    "title": "A 1500 kW load supplied at 2.2 kV",
+    "kind": "Numerical",
+    "page": "5.29 Ex 18",
+    "question": [
+      "s23-18-q-503"
+    ],
+    "answer": [
+      "s23-18-a-503",
+      "s23-18-a-504"
+    ]
+  },
+  {
+    "id": "bee-s23-19",
+    "ref": "5.30 Ex 19",
+    "topic": "3.1 Star and delta",
+    "title": "Phase impedance supplied by a 208 V generator",
+    "kind": "Numerical",
+    "page": "5.30 Ex 19",
+    "question": [
+      "s23-19-q-504"
+    ],
+    "answer": [
+      "s23-19-a-504"
+    ]
+  },
+  {
+    "id": "bee-s23-20",
+    "ref": "5.31 Ex 20",
+    "topic": "3.1 Star and delta",
+    "title": "Find the constants of a balanced star load",
+    "kind": "Numerical",
+    "page": "5.31 Ex 20",
+    "question": [
+      "s23-20-q-505"
+    ],
+    "answer": [
+      "s23-20-a-505"
+    ]
+  },
+  {
+    "id": "bee-s23-21",
+    "ref": "5.31 Ex 21",
+    "topic": "3.1 Star and delta",
+    "title": "Resistance and reactance of a delta load",
+    "kind": "Numerical",
+    "page": "5.31 Ex 21",
+    "question": [
+      "s23-21-q-505"
+    ],
+    "answer": [
+      "s23-21-a-505",
+      "s23-21-a-506"
+    ]
+  },
+  {
+    "id": "bee-s23-22",
+    "ref": "5.32 Ex 22",
+    "topic": "3.1 Star and delta",
+    "title": "Determine star coil parameters",
+    "kind": "Numerical",
+    "page": "5.32 Ex 22",
+    "question": [
+      "s23-22-q-506"
+    ],
+    "answer": [
+      "s23-22-a-506",
+      "s23-22-a-507"
+    ]
+  },
+  {
+    "id": "bee-s23-23",
+    "ref": "5.33 Ex 23",
+    "topic": "3.1 Star and delta",
+    "title": "Element values for a 10 kW leading load",
+    "kind": "Numerical",
+    "page": "5.33 Ex 23",
+    "question": [
+      "s23-23-q-507"
+    ],
+    "answer": [
+      "s23-23-a-507"
+    ]
+  },
+  {
+    "id": "bee-s23-24",
+    "ref": "5.34 Ex 24",
+    "topic": "3.1 Star and delta",
+    "title": "Circuit elements at 0.7 leading power factor",
+    "kind": "Numerical",
+    "page": "5.34 Ex 24",
+    "question": [
+      "s23-24-q-508"
+    ],
+    "answer": [
+      "s23-24-a-508"
+    ]
+  },
+  {
+    "id": "bee-s23-25",
+    "ref": "5.34 Ex 25",
+    "topic": "3.1 Star and delta",
+    "title": "Phase angle and power factor of a delta load",
+    "kind": "Numerical",
+    "page": "5.34 Ex 25",
+    "question": [
+      "s23-25-q-508"
+    ],
+    "answer": [
+      "s23-25-a-508",
+      "s23-25-a-509"
+    ]
+  },
+  {
+    "id": "bee-s23-26",
+    "ref": "5.35 Ex 26",
+    "topic": "3.1 Star and delta",
+    "title": "Current components of a 200 kW load",
+    "kind": "Numerical",
+    "page": "5.35 Ex 26",
+    "question": [
+      "s23-26-q-509"
+    ],
+    "answer": [
+      "s23-26-a-509",
+      "s23-26-a-510"
+    ]
+  },
+  {
+    "id": "bee-s23-27",
+    "ref": "5.36 Ex 27",
+    "topic": "3.1 Star and delta",
+    "title": "Current components from a star-connected alternator",
+    "kind": "Numerical",
+    "page": "5.36 Ex 27",
+    "question": [
+      "s23-27-q-510"
+    ],
+    "answer": [
+      "s23-27-a-510",
+      "s23-27-a-511"
+    ]
+  },
+  {
+    "id": "bee-s23-28",
+    "ref": "5.37 Ex 28",
+    "topic": "3.1 Star and delta",
+    "title": "Reconnect three equal resistors in delta",
+    "kind": "Numerical",
+    "page": "5.37 Ex 28",
+    "question": [
+      "s23-28-q-511"
+    ],
+    "answer": [
+      "s23-28-a-511"
+    ]
+  },
+  {
+    "id": "bee-s23-29",
+    "ref": "5.38 Ex 29",
+    "topic": "3.1 Star and delta",
+    "title": "Power drawn by three 100 Ω resistors",
+    "kind": "Numerical",
+    "page": "5.38 Ex 29",
+    "question": [
+      "s23-29-q-512"
+    ],
+    "answer": [
+      "s23-29-a-512",
+      "s23-29-a-513"
+    ],
+    "note": "The first part uses balanced star and delta loads. The last part is an optional extension with one open branch."
+  },
+  {
+    "id": "bee-s23-30",
+    "ref": "5.39 Ex 30",
+    "topic": "3.1 Star and delta",
+    "title": "Compare real and reactive power in both connections",
+    "kind": "Numerical",
+    "page": "5.39 Ex 30",
+    "question": [
+      "s23-30-q-513"
+    ],
+    "answer": [
+      "s23-30-a-513"
+    ]
+  },
+  {
+    "id": "bee-s23-31",
+    "ref": "5.40 Ex 31",
+    "topic": "3.1 Star and delta",
+    "title": "Combined star and delta loads",
+    "kind": "Numerical",
+    "page": "5.40 Ex 31",
+    "question": [
+      "s23-31-q-514"
+    ],
+    "answer": [
+      "s23-31-a-514"
+    ]
+  },
+  {
+    "id": "bee-s23-32",
+    "ref": "5.40 Ex 32",
+    "topic": "3.1 Star and delta",
+    "title": "Improve the overall power factor to 0.95 lagging",
+    "kind": "Numerical",
+    "page": "5.40 Ex 32",
+    "question": [
+      "s23-32-q-514"
+    ],
+    "answer": [
+      "s23-32-a-514",
+      "s23-32-a-515"
+    ]
+  },
+  {
+    "id": "bee-s24-01",
+    "ref": "5.51 Ex 1",
+    "topic": "3.2 Two wattmeters",
+    "title": "Interpret a zero wattmeter reading",
+    "kind": "Theory",
+    "page": "5.51 Ex 1",
+    "question": [
+      "s24-01-q-525"
+    ],
+    "answer": [
+      "s24-01-a-525",
+      "s24-01-a-526"
+    ]
+  },
+  {
+    "id": "bee-43",
+    "ref": "5.52 Ex 2",
+    "topic": "3.2 Two wattmeters",
+    "title": "Wattmeter readings at three power factors",
+    "kind": "Theory",
+    "page": "5.52 Ex 2",
+    "question": [
+      "s24-02-q-526"
+    ],
+    "answer": [
+      "s24-02-a-526",
+      "s24-02-a-527"
+    ]
+  },
+  {
+    "id": "bee-44",
+    "ref": "5.53 Ex 3",
+    "topic": "3.2 Two wattmeters",
+    "title": "Power factor from a 2 to 1 ratio",
+    "kind": "Numerical",
+    "page": "5.53 Ex 3",
+    "question": [
+      "s24-03-q-527"
+    ],
+    "answer": [
+      "s24-03-a-527"
+    ]
+  },
+  {
+    "id": "bee-45",
+    "ref": "5.53 Ex 4",
+    "topic": "3.2 Two wattmeters",
+    "title": "Power factor from a 4 to 1 ratio",
+    "kind": "Numerical",
+    "page": "5.53 Ex 4",
+    "question": [
+      "s24-04-q-527"
+    ],
+    "answer": [
+      "s24-04-a-527"
+    ]
+  },
+  {
+    "id": "bee-46",
+    "ref": "5.53 Ex 5",
+    "topic": "3.2 Two wattmeters",
+    "title": "Power measured on a balanced delta load",
+    "kind": "Numerical",
+    "page": "5.53 Ex 5",
+    "question": [
+      "s24-05-q-527"
+    ],
+    "answer": [
+      "s24-05-a-528"
+    ]
+  },
+  {
+    "id": "bee-47",
+    "ref": "5.54 Ex 6",
+    "topic": "3.2 Two wattmeters",
+    "title": "Restore the sign after reversing a current coil",
+    "kind": "Numerical",
+    "page": "5.54 Ex 6",
+    "question": [
+      "s24-06-q-528"
+    ],
+    "answer": [
+      "s24-06-a-528"
+    ]
+  },
+  {
+    "id": "bee-48",
+    "ref": "5.54 Ex 7",
+    "topic": "3.2 Two wattmeters",
+    "title": "Star load with readings of 8 kW and 4 kW",
+    "kind": "Numerical",
+    "page": "5.54 Ex 7",
+    "question": [
+      "s24-07-q-528"
+    ],
+    "answer": [
+      "s24-07-a-528",
+      "s24-07-a-529"
+    ]
+  },
+  {
+    "id": "bee-49",
+    "ref": "5.55 Ex 8",
+    "topic": "3.2 Two wattmeters",
+    "title": "Motor input power and line current",
+    "kind": "Numerical",
+    "page": "5.55 Ex 8",
+    "question": [
+      "s24-08-q-529"
+    ],
+    "answer": [
+      "s24-08-a-529"
+    ]
+  },
+  {
+    "id": "bee-s24-09",
+    "ref": "5.55 Ex 9",
+    "topic": "3.2 Two wattmeters",
+    "title": "Compare positive and reversed meter readings",
+    "kind": "Numerical",
+    "page": "5.55 Ex 9",
+    "question": [
+      "s24-09-q-529"
+    ],
+    "answer": [
+      "s24-09-a-529",
+      "s24-09-a-530"
+    ]
+  },
+  {
+    "id": "bee-s24-10",
+    "ref": "5.56 Ex 10",
+    "topic": "3.2 Two wattmeters",
+    "title": "Two wattmeters on a 10 kVA load",
+    "kind": "Numerical",
+    "page": "5.56 Ex 10",
+    "question": [
+      "s24-10-q-530"
+    ],
+    "answer": [
+      "s24-10-a-530"
+    ]
+  },
+  {
+    "id": "bee-s24-11",
+    "ref": "5.56 Ex 11",
+    "topic": "3.2 Two wattmeters",
+    "title": "Measure power on a 20 A star load",
+    "kind": "Numerical",
+    "page": "5.56 Ex 11",
+    "question": [
+      "s24-11-q-530"
+    ],
+    "answer": [
+      "s24-11-a-531"
+    ]
+  },
+  {
+    "id": "bee-s24-12",
+    "ref": "5.57 Ex 12",
+    "topic": "3.2 Two wattmeters",
+    "title": "Readings for a load drawing 15 kvar",
+    "kind": "Numerical",
+    "page": "5.57 Ex 12",
+    "question": [
+      "s24-12-q-531"
+    ],
+    "answer": [
+      "s24-12-a-531"
+    ]
+  },
+  {
+    "id": "bee-s24-13",
+    "ref": "5.57 Ex 13",
+    "topic": "3.2 Two wattmeters",
+    "title": "Recover the two readings from total power",
+    "kind": "Numerical",
+    "page": "5.57 Ex 13",
+    "question": [
+      "s24-13-q-531"
+    ],
+    "answer": [
+      "s24-13-a-531",
+      "s24-13-a-532"
+    ]
+  },
+  {
+    "id": "bee-s24-14",
+    "ref": "5.58 Ex 14",
+    "topic": "3.2 Two wattmeters",
+    "title": "Determine individual wattmeter readings",
+    "kind": "Numerical",
+    "page": "5.58 Ex 14",
+    "question": [
+      "s24-14-q-532"
+    ],
+    "answer": [
+      "s24-14-a-532"
+    ]
+  },
+  {
+    "id": "bee-s24-15",
+    "ref": "5.59 Ex 15",
+    "topic": "3.2 Two wattmeters",
+    "title": "Readings of two meters measuring a balanced load",
+    "kind": "Numerical",
+    "page": "5.59 Ex 15",
+    "question": [
+      "s24-15-q-533"
+    ],
+    "answer": [
+      "s24-15-a-533"
+    ]
+  },
+  {
+    "id": "bee-s24-16",
+    "ref": "5.59 Ex 16",
+    "topic": "3.2 Two wattmeters",
+    "title": "Meter readings on an RYB supply",
+    "kind": "Numerical",
+    "page": "5.59 Ex 16",
+    "question": [
+      "s24-16-q-533"
+    ],
+    "answer": [
+      "s24-16-a-533",
+      "s24-16-a-534"
+    ]
+  },
+  {
+    "id": "bee-s24-17",
+    "ref": "5.60 Ex 17",
+    "topic": "3.2 Two wattmeters",
+    "title": "Wattmeters on a delta-connected impedance",
+    "kind": "Numerical",
+    "page": "5.60 Ex 17",
+    "question": [
+      "s24-17-q-534"
+    ],
+    "answer": [
+      "s24-17-a-534"
+    ]
+  },
+  {
+    "id": "bee-s24-18",
+    "ref": "5.60 Ex 18",
+    "topic": "3.2 Two wattmeters",
+    "title": "Measure power of three identical coils",
+    "kind": "Numerical",
+    "page": "5.60 Ex 18",
+    "question": [
+      "s24-18-q-534"
+    ],
+    "answer": [
+      "s24-18-a-534",
+      "s24-18-a-535"
+    ]
+  },
+  {
+    "id": "bee-s24-19",
+    "ref": "5.61 Ex 19",
+    "topic": "3.2 Two wattmeters",
+    "title": "Power input to three coils",
+    "kind": "Numerical",
+    "page": "5.61 Ex 19",
+    "question": [
+      "s24-19-q-535"
+    ],
+    "answer": [
+      "s24-19-a-535",
+      "s24-19-a-536"
+    ]
+  },
+  {
+    "id": "bee-s24-20",
+    "ref": "5.62 Ex 20",
+    "topic": "3.2 Two wattmeters",
+    "title": "Determine phase resistance and reactance",
+    "kind": "Numerical",
+    "page": "5.62 Ex 20",
+    "question": [
+      "s24-20-q-536"
+    ],
+    "answer": [
+      "s24-20-a-536",
+      "s24-20-a-537"
+    ]
+  },
+  {
+    "id": "bee-s24-21",
+    "ref": "5.63 Ex 21",
+    "topic": "3.2 Two wattmeters",
+    "title": "Motor power factor and line current at 2000 V",
+    "kind": "Numerical",
+    "page": "5.63 Ex 21",
+    "question": [
+      "s24-21-q-537"
+    ],
+    "answer": [
+      "s24-21-a-537"
+    ]
+  },
+  {
+    "id": "bee-s24-22",
+    "ref": "5.63 Ex 22",
+    "topic": "3.2 Two wattmeters",
+    "title": "Power readings of a three-phase 400 V motor",
+    "kind": "Numerical",
+    "page": "5.63 Ex 22",
+    "question": [
+      "s24-22-q-537"
+    ],
+    "answer": [
+      "s24-22-a-537",
+      "s24-22-a-538"
+    ]
+  },
+  {
+    "id": "bee-s24-23",
+    "ref": "5.64 Ex 23",
+    "topic": "3.2 Two wattmeters",
+    "title": "Power readings of an 11.2 kW motor",
+    "kind": "Numerical",
+    "page": "5.64 Ex 23",
+    "question": [
+      "s24-23-q-538"
+    ],
+    "answer": [
+      "s24-23-a-538",
+      "s24-23-a-539"
+    ]
+  },
+  {
+    "id": "bee-paper0-1a",
+    "ref": "May 2018 Paper · Q1 (a)",
+    "topic": "1.1 Sources",
+    "title": "Ideal and actual source characteristics",
+    "kind": "Theory",
+    "page": "A.1",
+    "question": [
+      "paper0-1a-q-635"
+    ],
+    "answer": [
+      "paper0-1a-a-635"
+    ]
+  },
+  {
+    "id": "bee-paper0-1b",
+    "ref": "May 2018 Paper · Q1 (b)",
+    "topic": "3.2 Two wattmeters",
+    "title": "Ratio of two wattmeter readings",
+    "kind": "Numerical",
+    "page": "A.1",
+    "question": [
+      "paper0-1b-q-635"
+    ],
+    "answer": [
+      "paper0-1b-a-635",
+      "paper0-1b-a-636"
+    ]
+  },
+  {
+    "id": "bee-paper0-1c",
+    "ref": "May 2018 Paper · Q1 (c)",
+    "topic": "1.2 Series and parallel",
+    "title": "Equivalent resistance between A and B",
+    "kind": "Numerical",
+    "page": "A.2",
+    "question": [
+      "paper0-1c-q-636"
+    ],
+    "answer": [
+      "paper0-1c-a-636"
+    ]
+  },
+  {
+    "id": "bee-paper0-1d",
+    "ref": "May 2018 Paper · Q1 (d)",
+    "topic": "2.4 Parallel resonance",
+    "title": "Parallel resonance with a practical or ideal coil",
+    "kind": "Theory",
+    "page": "A.3",
+    "question": [
+      "paper0-1d-q-637"
+    ],
+    "answer": [
+      "section-453-106-454",
+      "section-453-106-455"
+    ]
+  },
+  {
+    "id": "bee-paper0-1e",
+    "ref": "May 2018 Paper · Q1 (e)",
+    "topic": "4.2 DC motors",
+    "title": "DC motor classifications and applications",
+    "kind": "Theory",
+    "page": "A.3",
+    "question": [
+      "paper0-1e-q-637"
+    ],
+    "answer": [
+      "section-617-294-618",
+      "section-617-294-619",
+      "section-620-390-621",
+      "section-620-390-622"
+    ]
+  },
+  {
+    "id": "bee-paper0-1f",
+    "ref": "May 2018 Paper · Q1 (f)",
+    "topic": "4.1 Transformers",
+    "title": "Derive the transformer EMF equation",
+    "kind": "Theory",
+    "page": "A.3",
+    "question": [
+      "paper0-1f-q-637"
+    ],
+    "answer": [
+      "section-547-562-548",
+      "section-547-562-549"
+    ]
+  },
+  {
+    "id": "bee-paper0-2a",
+    "ref": "May 2018 Paper · Q2 (a)",
+    "topic": "1.3 Supermesh",
+    "title": "Current in the 5 Ω branch using a supermesh",
+    "kind": "Numerical",
+    "page": "A.3",
+    "question": [
+      "paper0-2a-q-637"
+    ],
+    "answer": [
+      "paper0-2a-a-637"
+    ]
+  },
+  {
+    "id": "bee-paper0-2b",
+    "ref": "May 2018 Paper · Q2 (b)",
+    "topic": "2.3 Impedance and power",
+    "title": "Change in current when adding a second impedance",
+    "kind": "Numerical",
+    "page": "A.4",
+    "question": [
+      "paper0-2b-q-638"
+    ],
+    "answer": [
+      "paper0-2b-a-638"
+    ]
+  },
+  {
+    "id": "bee-paper0-2c",
+    "ref": "May 2018 Paper · Q2 (c)",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Potential difference between A and B",
+    "kind": "Numerical",
+    "page": "A.4",
+    "question": [
+      "paper0-2c-q-638"
+    ],
+    "answer": [
+      "paper0-2c-a-638",
+      "paper0-2c-a-639"
+    ]
+  },
+  {
+    "id": "bee-paper0-3a",
+    "ref": "May 2018 Paper · Q3 (a)",
+    "topic": "2.3 Impedance and power",
+    "title": "Two impedances tested separately and in series",
+    "kind": "Numerical",
+    "page": "A.5",
+    "question": [
+      "paper0-3a-q-639"
+    ],
+    "answer": [
+      "paper0-3a-a-639",
+      "paper0-3a-a-640"
+    ]
+  },
+  {
+    "id": "bee-paper0-3b",
+    "ref": "May 2018 Paper · Q3 (b)",
+    "topic": "1.4 Thévenin",
+    "title": "Thévenin current in the 10 Ω resistor",
+    "kind": "Numerical",
+    "page": "A.6",
+    "question": [
+      "paper0-3b-q-640"
+    ],
+    "answer": [
+      "paper0-3b-a-640",
+      "paper0-3b-a-641",
+      "paper0-3b-a-642"
+    ]
+  },
+  {
+    "id": "bee-paper0-3c",
+    "ref": "May 2018 Paper · Q3 (c)",
+    "topic": "4.1 Transformers",
+    "title": "Refer copper loss to the primary winding",
+    "kind": "Theory",
+    "page": "A.8",
+    "question": [
+      "paper0-3c-q-642"
+    ],
+    "answer": [
+      "section-564-106-565",
+      "section-564-106-566",
+      "section-564-106-567"
+    ],
+    "note": "Let a = N₁/N₂. The secondary resistance referred to the primary is a²R₂. Since I₂ = aI₁ for the load component, total copper loss is I₁²(R₁ + a²R₂), neglecting excitation current."
+  },
+  {
+    "id": "bee-paper0-4a",
+    "ref": "May 2018 Paper · Q4 (a)",
+    "topic": "1.4 Superposition",
+    "title": "Voltage V₁ by superposition",
+    "kind": "Numerical",
+    "page": "A.8",
+    "question": [
+      "paper0-4a-q-642"
+    ],
+    "answer": [
+      "paper0-4a-a-642",
+      "paper0-4a-a-643",
+      "paper0-4a-a-644"
+    ]
+  },
+  {
+    "id": "bee-paper0-4b",
+    "ref": "May 2018 Paper · Q4 (b)",
+    "topic": "2.3 Parallel AC",
+    "title": "Supply current and phasor diagram for parallel RLC",
+    "kind": "Numerical",
+    "page": "A.10",
+    "question": [
+      "paper0-4b-q-644"
+    ],
+    "answer": [
+      "paper0-4b-a-644"
+    ]
+  },
+  {
+    "id": "bee-paper0-4c",
+    "ref": "May 2018 Paper · Q4 (c)",
+    "topic": "2.1 Phasors",
+    "title": "Source voltages from voltmeter readings",
+    "kind": "Numerical",
+    "page": "A.10",
+    "question": [
+      "paper0-4c-q-644"
+    ],
+    "answer": [
+      "s15-15-a-343",
+      "s15-15-a-344"
+    ]
+  },
+  {
+    "id": "bee-paper0-5a",
+    "ref": "May 2018 Paper · Q5 (a)",
+    "topic": "3.2 Two wattmeters",
+    "title": "Two-wattmeter proof for a balanced delta",
+    "kind": "Theory",
+    "page": "A.10",
+    "question": [
+      "paper0-5a-q-644"
+    ],
+    "answer": [
+      "section-521-228-522",
+      "section-521-228-523",
+      "section-523-380-524",
+      "section-523-380-525"
+    ]
+  },
+  {
+    "id": "bee-paper0-5c",
+    "ref": "May 2018 Paper · Q5 (c)",
+    "topic": "3.1 Star and delta",
+    "title": "Compare balanced delta and star power",
+    "kind": "Theory",
+    "page": "A.10",
+    "question": [
+      "paper0-5c-q-644"
+    ],
+    "answer": [
+      "section-486-391-487",
+      "section-486-391-488"
+    ]
+  },
+  {
+    "id": "bee-paper0-6a",
+    "ref": "May 2018 Paper · Q6 (a)",
+    "topic": "3.2 Two wattmeters",
+    "title": "Three-phase coil currents, power and meter readings",
+    "kind": "Numerical",
+    "page": "A.10",
+    "question": [
+      "paper0-6a-q-644"
+    ],
+    "answer": [
+      "paper0-6a-a-645"
+    ]
+  },
+  {
+    "id": "bee-paper0-6b",
+    "ref": "May 2018 Paper · Q6 (b)",
+    "topic": "2.4 Series resonance",
+    "title": "RLC parameters from the half-power frequencies",
+    "kind": "Numerical",
+    "page": "A.11",
+    "question": [
+      "paper0-6b-q-645"
+    ],
+    "answer": [
+      "s21-12-a-451"
+    ],
+    "note": "The exact resonance is the geometric mean √(100 × 10000) = 1000 Hz. The printed arithmetic mean is incorrect. Bandwidth = 9900 Hz, R = 500 Ω, L = R/(2π × 9900) = 8.038 mH, C = 1/[(2π × 1000)²L] = 3.151 µF and Q = 1000/9900 = 0.1010."
+  },
+  {
+    "id": "bee-paper1-1a",
+    "ref": "December 2017 Paper · Q1 (a)",
+    "topic": "2.3 Series RL",
+    "title": "Coil current, power and power factor",
+    "kind": "Numerical",
+    "page": "A.12",
+    "question": [
+      "paper1-1a-q-646"
+    ],
+    "answer": [
+      "paper1-1a-a-646"
+    ]
+  },
+  {
+    "id": "bee-paper1-1b",
+    "ref": "December 2017 Paper · Q1 (b)",
+    "topic": "3.1 Star and delta",
+    "title": "Derive the star voltage relation",
+    "kind": "Theory",
+    "page": "A.12",
+    "question": [
+      "paper1-1b-q-646"
+    ],
+    "answer": [
+      "section-480-532-481",
+      "section-480-532-482"
+    ]
+  },
+  {
+    "id": "bee-paper1-1c",
+    "ref": "December 2017 Paper · Q1 (c)",
+    "topic": "1.3 Supernode",
+    "title": "Node voltage V₂ using a supernode",
+    "kind": "Numerical",
+    "page": "A.12",
+    "question": [
+      "paper1-1c-q-646",
+      "paper1-1c-q-647"
+    ],
+    "answer": [
+      "paper1-1c-a-647"
+    ]
+  },
+  {
+    "id": "bee-paper1-1e",
+    "ref": "December 2017 Paper · Q1 (e)",
+    "topic": "1.4 Norton",
+    "title": "Norton equivalent across the load",
+    "kind": "Numerical",
+    "page": "A.14",
+    "question": [
+      "paper1-1e-q-648"
+    ],
+    "answer": [
+      "paper1-1e-a-648",
+      "paper1-1e-a-649"
+    ]
+  },
+  {
+    "id": "bee-paper1-1f",
+    "ref": "December 2017 Paper · Q1 (f)",
+    "topic": "2.4 Series resonance",
+    "title": "Maximum current and Q of a series resonant circuit",
+    "kind": "Numerical",
+    "page": "A.15",
+    "question": [
+      "paper1-1f-q-649",
+      "coil-series"
+    ],
+    "answer": [
+      "paper1-1f-a-649"
+    ]
+  },
+  {
+    "id": "bee-paper1-2a",
+    "ref": "December 2017 Paper · Q2 (a)",
+    "topic": "3.2 Two wattmeters",
+    "title": "Two-wattmeter measurement of real and reactive power",
+    "kind": "Theory",
+    "page": "A.15",
+    "question": [
+      "paper1-2a-q-649"
+    ],
+    "answer": [
+      "section-520-173-521",
+      "section-520-173-522",
+      "section-520-173-523",
+      "section-520-173-524"
+    ]
+  },
+  {
+    "id": "bee-paper1-2b",
+    "ref": "December 2017 Paper · Q2 (b)",
+    "topic": "2.4 Parallel resonance",
+    "title": "Parallel resonance and branch currents",
+    "kind": "Numerical",
+    "page": "A.15",
+    "question": [
+      "paper1-2b-q-649"
+    ],
+    "answer": [
+      "section-453-106-454",
+      "section-453-106-455",
+      "paper1-2b-a-649",
+      "paper1-2b-a-650"
+    ],
+    "note": "The question also requests supply current. At resonance the dynamic resistance is 50 Ω, so the supply draws 230/50 = 4.60 A. The coil and capacitor currents are branch currents."
+  },
+  {
+    "id": "bee-paper1-3a",
+    "ref": "December 2017 Paper · Q3 (a)",
+    "topic": "2.3 Parallel AC",
+    "title": "Admittance and power in two parallel impedances",
+    "kind": "Numerical",
+    "page": "A.16",
+    "question": [
+      "paper1-3a-q-650",
+      "parallel-branches"
+    ],
+    "answer": [
+      "paper1-3a-a-650",
+      "paper1-3a-a-651"
+    ]
+  },
+  {
+    "id": "bee-paper1-3b",
+    "ref": "December 2017 Paper · Q3 (b)",
+    "topic": "4.1 Transformers",
+    "title": "Derive the EMF equation of a single-phase transformer. (Theory part only.)",
+    "kind": "Theory",
+    "page": "A.17",
+    "question": [],
+    "answer": [
+      "section-547-562-548",
+      "section-547-562-549"
+    ]
+  },
+  {
+    "id": "bee-paper1-3c",
+    "ref": "December 2017 Paper · Q3 (c)",
+    "topic": "4.1 Transformers",
+    "title": "Compare core and shell transformers",
+    "kind": "Theory",
+    "page": "A.18",
+    "question": [
+      "paper1-3c-q-652"
+    ],
+    "answer": [
+      "section-546-483-547"
+    ]
+  },
+  {
+    "id": "bee-paper1-4a",
+    "ref": "December 2017 Paper · Q4 (a)",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "RMS derivation and instantaneous voltage",
+    "kind": "Numerical",
+    "page": "A.18",
+    "question": [
+      "paper1-4a-q-652"
+    ],
+    "answer": [
+      "section-292-229-293",
+      "paper1-4a-a-652"
+    ]
+  },
+  {
+    "id": "bee-paper1-4b",
+    "ref": "December 2017 Paper · Q4 (b)",
+    "topic": "1.4 Superposition",
+    "title": "Find the marked current by superposition",
+    "kind": "Numerical",
+    "page": "A.18",
+    "question": [
+      "paper1-4b-q-652"
+    ],
+    "answer": [
+      "section-155-482-156",
+      "paper1-4b-a-652",
+      "paper1-4b-a-653",
+      "paper1-4b-a-654"
+    ]
+  },
+  {
+    "id": "bee-paper1-5a",
+    "ref": "December 2017 Paper · Q5 (a)",
+    "topic": "1.4 Maximum power",
+    "title": "Maximum power transfer proof and load calculation",
+    "kind": "Numerical",
+    "page": "A.20",
+    "question": [
+      "paper1-5a-q-654"
+    ],
+    "answer": [
+      "section-244-306-245",
+      "section-244-306-246",
+      "paper1-5a-a-655",
+      "paper1-5a-a-656"
+    ]
+  },
+  {
+    "id": "bee-paper1-5b",
+    "ref": "December 2017 Paper · Q5 (b)",
+    "topic": "3.1 Star and delta",
+    "title": "Power and current in a balanced three-phase load",
+    "kind": "Numerical",
+    "page": "A.22",
+    "question": [
+      "paper1-5b-q-656"
+    ],
+    "answer": [
+      "paper1-5b-a-656",
+      "paper1-5b-a-657"
+    ]
+  },
+  {
+    "id": "bee-paper1-6b",
+    "ref": "December 2017 Paper · Q6 (b)",
+    "topic": "4.2 DC motors",
+    "title": "Parts of a DC machine and their functions",
+    "kind": "Theory",
+    "page": "A.25",
+    "question": [
+      "paper1-6b-q-659"
+    ],
+    "answer": [
+      "section-615-492-616",
+      "section-615-492-617"
+    ]
+  },
+  {
+    "id": "bee-paper2-1a",
+    "ref": "May 2017 Paper · Q1 (a)",
+    "topic": "1.1 Kirchhoff’s laws",
+    "title": "Voltage ratio using Kirchhoff’s laws",
+    "kind": "Numerical",
+    "page": "A.26",
+    "question": [
+      "paper2-1a-q-660"
+    ],
+    "answer": [
+      "paper2-1a-a-660"
+    ]
+  },
+  {
+    "id": "bee-paper2-1b",
+    "ref": "May 2017 Paper · Q1 (b)",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "RMS of the plotted waveform",
+    "kind": "Numerical",
+    "page": "A.27",
+    "question": [
+      "paper2-1b-q-661"
+    ],
+    "answer": [
+      "paper2-1b-a-661",
+      "paper2-1b-a-662"
+    ]
+  },
+  {
+    "id": "bee-paper2-1c",
+    "ref": "May 2017 Paper · Q1 (c)",
+    "topic": "3.1 Star and delta",
+    "title": "Leading star load phasor diagram",
+    "kind": "Theory",
+    "page": "A.28",
+    "question": [
+      "paper2-1c-q-662"
+    ],
+    "answer": [
+      "paper2-1c-a-662"
+    ],
+    "note": "For a leading load, each phase current leads its corresponding phase voltage by the power factor angle. The three phase currents are separated by 120°."
+  },
+  {
+    "id": "bee-paper2-2a",
+    "ref": "May 2017 Paper · Q2 (a)",
+    "topic": "1.3 Mesh analysis",
+    "title": "Mesh current through 3 Ω",
+    "kind": "Numerical",
+    "page": "A.29",
+    "question": [
+      "paper2-2a-q-663"
+    ],
+    "answer": [
+      "paper2-2a-a-663",
+      "paper2-2a-a-664"
+    ]
+  },
+  {
+    "id": "bee-paper2-2b",
+    "ref": "May 2017 Paper · Q2 (b)",
+    "topic": "1.2 Star–delta",
+    "title": "Source current by star–delta transformation",
+    "kind": "Numerical",
+    "page": "A.30",
+    "question": [
+      "paper2-2b-q-664"
+    ],
+    "answer": [
+      "paper2-2b-a-664",
+      "paper2-2b-a-665"
+    ]
+  },
+  {
+    "id": "bee-paper2-2c",
+    "ref": "May 2017 Paper · Q2 (c)",
+    "topic": "2.3 Impedance and power",
+    "title": "Series circuit from voltage and current phasors",
+    "kind": "Numerical",
+    "page": "A.31",
+    "question": [
+      "paper2-2c-q-665"
+    ],
+    "answer": [
+      "paper2-2c-a-666"
+    ]
+  },
+  {
+    "id": "bee-paper2-3a",
+    "ref": "May 2017 Paper · Q3 (a)",
+    "topic": "2.1 Phasors",
+    "title": "Resultant of the given voltages",
+    "kind": "Numerical",
+    "page": "A.33",
+    "question": [
+      "paper2-3a-q-667"
+    ],
+    "answer": [
+      "paper2-3a-a-667"
+    ]
+  },
+  {
+    "id": "bee-paper2-3b",
+    "ref": "May 2017 Paper · Q3 (b)",
+    "topic": "1.4 Superposition",
+    "title": "Current through 20 Ω by superposition",
+    "kind": "Numerical",
+    "page": "A.33",
+    "question": [
+      "paper2-3b-q-667"
+    ],
+    "answer": [
+      "paper2-3b-a-668",
+      "paper2-3b-a-669"
+    ]
+  },
+  {
+    "id": "bee-paper2-3c",
+    "ref": "May 2017 Paper · Q3 (c)",
+    "topic": "2.3 Parallel AC",
+    "title": "Two parallel AC branches and phasor diagram",
+    "kind": "Numerical",
+    "page": "A.35",
+    "question": [
+      "paper2-3c-q-669"
+    ],
+    "answer": [
+      "paper2-3c-a-669",
+      "paper2-3c-a-670"
+    ]
+  },
+  {
+    "id": "bee-paper2-4a",
+    "ref": "May 2017 Paper · Q4 (a)",
+    "topic": "4.2 DC motors",
+    "title": "Classification of DC machines",
+    "kind": "Theory",
+    "page": "A.36",
+    "question": [
+      "paper2-4a-q-670"
+    ],
+    "answer": [
+      "section-617-294-618",
+      "section-617-294-619"
+    ]
+  },
+  {
+    "id": "bee-paper2-4b",
+    "ref": "May 2017 Paper · Q4 (b)",
+    "topic": "1.4 Norton",
+    "title": "Current in 10 Ω using Norton’s theorem",
+    "kind": "Numerical",
+    "page": "A.36",
+    "question": [
+      "paper2-4b-q-670"
+    ],
+    "answer": [
+      "paper2-4b-a-670",
+      "paper2-4b-a-671"
+    ]
+  },
+  {
+    "id": "bee-paper2-4c",
+    "ref": "May 2017 Paper · Q4 (c)",
+    "topic": "2.4 Parallel resonance",
+    "title": "Parallel resonance with variable frequency",
+    "kind": "Numerical",
+    "page": "A.37",
+    "question": [
+      "paper2-4c-q-671",
+      "paper2-4c-q-672"
+    ],
+    "answer": [
+      "s22-06-a-461",
+      "s22-06-a-462"
+    ]
+  },
+  {
+    "id": "bee-paper2-5a",
+    "ref": "May 2017 Paper · Q5 (a)",
+    "topic": "2.3 Series RL",
+    "title": "Current, phase angle and power of a 0.2 H coil",
+    "kind": "Numerical",
+    "page": "A.38",
+    "question": [
+      "paper2-5a-q-672"
+    ],
+    "answer": [
+      "paper2-5a-a-672"
+    ]
+  },
+  {
+    "id": "bee-paper2-5b",
+    "ref": "May 2017 Paper · Q5 (b)",
+    "topic": "3.1 Star and delta",
+    "title": "Elements of a balanced delta load",
+    "kind": "Numerical",
+    "page": "A.38",
+    "question": [
+      "paper2-5b-q-672"
+    ],
+    "answer": [
+      "s23-23-a-507"
+    ]
+  },
+  {
+    "id": "bee-paper2-6a",
+    "ref": "May 2017 Paper · Q6 (a)",
+    "topic": "4.1 Transformers",
+    "title": "Transformer losses",
+    "kind": "Theory",
+    "page": "A.38",
+    "question": [
+      "paper2-6a-q-672"
+    ],
+    "answer": [
+      "section-556-446-557",
+      "section-556-446-558"
+    ]
+  },
+  {
+    "id": "bee-paper2-6b",
+    "ref": "May 2017 Paper · Q6 (b)",
+    "topic": "3.2 Two wattmeters",
+    "title": "Wattmeter readings with reversed polarity",
+    "kind": "Numerical",
+    "page": "A.38",
+    "question": [
+      "paper2-6b-q-672"
+    ],
+    "answer": [
+      "paper2-6b-a-673"
+    ]
+  },
+  {
+    "id": "bee-paper3-1a",
+    "ref": "December 2016 Paper · Q1 (a)",
+    "topic": "1.4 Maximum power",
+    "title": "State the maximum power transfer theorem",
+    "kind": "Theory",
+    "page": "A.40",
+    "question": [
+      "paper3-1a-q-674"
+    ],
+    "answer": [
+      "section-244-306-245",
+      "section-244-306-246"
+    ]
+  },
+  {
+    "id": "bee-paper3-1b",
+    "ref": "December 2016 Paper · Q1 (b)",
+    "topic": "1.2 Star–delta",
+    "title": "Derive the delta-to-star transformation",
+    "kind": "Theory",
+    "page": "A.40",
+    "question": [
+      "paper3-1b-q-674"
+    ],
+    "answer": [
+      "section-125-106-126",
+      "section-125-106-127"
+    ]
+  },
+  {
+    "id": "bee-paper3-1c",
+    "ref": "December 2016 Paper · Q1 (c)",
+    "topic": "2.1 Waveforms and RMS",
+    "title": "Define average and RMS values",
+    "kind": "Theory",
+    "page": "A.40",
+    "question": [
+      "paper3-1c-q-674"
+    ],
+    "answer": [
+      "section-291-261-292",
+      "section-291-261-293",
+      "section-293-106-294"
+    ]
+  },
+  {
+    "id": "bee-paper3-1d",
+    "ref": "December 2016 Paper · Q1 (d)",
+    "topic": "3.1 Star and delta",
+    "title": "Prove the delta-to-star power ratio",
+    "kind": "Theory",
+    "page": "A.40",
+    "question": [
+      "paper3-1d-q-674"
+    ],
+    "answer": [
+      "section-486-391-487",
+      "section-486-391-488"
+    ]
+  },
+  {
+    "id": "bee-paper3-1e",
+    "ref": "December 2016 Paper · Q1 (e)",
+    "topic": "4.1 Transformers",
+    "title": "Working principle of a transformer",
+    "kind": "Theory",
+    "page": "A.40",
+    "question": [
+      "paper3-1e-q-674"
+    ],
+    "answer": [
+      "section-547-106-548"
+    ]
+  },
+  {
+    "id": "bee-paper3-1f",
+    "ref": "December 2016 Paper · Q1 (f)",
+    "topic": "4.2 DC motors",
+    "title": "Function of the commutator",
+    "kind": "Theory",
+    "page": "A.40",
+    "question": [
+      "paper3-1f-q-674"
+    ],
+    "answer": [
+      "section-616-318-617"
+    ],
+    "note": "In a motor the commutator reverses the current in a coil as it crosses the neutral axis, keeping its torque in the same rotational direction."
+  },
+  {
+    "id": "bee-paper3-2a",
+    "ref": "December 2016 Paper · Q2 (a)",
+    "topic": "1.4 Superposition",
+    "title": "Current in 1 Ω by superposition",
+    "kind": "Numerical",
+    "page": "A.40",
+    "question": [
+      "paper3-2a-q-674"
+    ],
+    "answer": [
+      "paper3-2a-a-674",
+      "paper3-2a-a-675"
+    ],
+    "note": "In the last line, the second contribution is −0.03125 A. The sum is 0.375 − 0.03125 = 0.34375 A downward."
+  },
+  {
+    "id": "bee-paper3-2b",
+    "ref": "December 2016 Paper · Q2 (b)",
+    "topic": "2.3 Parallel AC",
+    "title": "Power factors of a coil and a parallel circuit",
+    "kind": "Numerical",
+    "page": "A.41",
+    "question": [
+      "paper3-2b-q-675"
+    ],
+    "answer": [
+      "paper3-2b-a-675",
+      "paper3-2b-a-676"
+    ]
+  },
+  {
+    "id": "bee-paper3-3a",
+    "ref": "December 2016 Paper · Q3 (a)",
+    "topic": "1.4 Norton",
+    "title": "Norton equivalent between A and B",
+    "kind": "Numerical",
+    "page": "A.42",
+    "question": [
+      "paper3-3a-q-676"
+    ],
+    "answer": [
+      "paper3-3a-a-677",
+      "paper3-3a-a-678"
+    ]
+  },
+  {
+    "id": "bee-paper3-3b",
+    "ref": "December 2016 Paper · Q3 (b)",
+    "topic": "2.4 Series resonance",
+    "title": "Prove the geometric mean relation for half-power frequencies",
+    "kind": "Theory",
+    "page": "A.44",
+    "question": [
+      "paper3-3b-q-678"
+    ],
+    "answer": [
+      "paper3-3b-a-678"
+    ],
+    "note": "The relation is exact. At the two half-power points, ω₂L − 1/(ω₂C) = R and ω₁L − 1/(ω₁C) = −R. Add and divide by ω₁ + ω₂ to get ω₁ω₂ = 1/(LC) = ω₀²."
+  },
+  {
+    "id": "bee-paper3-3c",
+    "ref": "December 2016 Paper · Q3 (c)",
+    "topic": "4.1 Transformers",
+    "title": "Derive the transformer equivalent circuit",
+    "kind": "Theory",
+    "page": "A.44",
+    "question": [
+      "paper3-3c-q-678"
+    ],
+    "answer": [
+      "section-564-106-565",
+      "section-564-106-566",
+      "section-564-106-567"
+    ]
+  },
+  {
+    "id": "bee-paper3-4a",
+    "ref": "December 2016 Paper · Q4 (a)",
+    "topic": "1.3 Supernode",
+    "title": "Nodal analysis of current in 15 Ω",
+    "kind": "Numerical",
+    "page": "A.44",
+    "question": [
+      "paper3-4a-q-678"
+    ],
+    "answer": [
+      "paper3-4a-a-679"
+    ]
+  },
+  {
+    "id": "bee-paper3-4b",
+    "ref": "December 2016 Paper · Q4 (b)",
+    "topic": "3.2 Two wattmeters",
+    "title": "Wattmeter connection and phasor diagram",
+    "kind": "Theory",
+    "page": "A.45",
+    "question": [
+      "paper3-4b-q-679"
+    ],
+    "answer": [
+      "paper3-4b-a-680"
+    ]
+  },
+  {
+    "id": "bee-paper3-5a",
+    "ref": "December 2016 Paper · Q5 (a)",
+    "topic": "1.3 Mesh analysis",
+    "title": "Mesh analysis of current in 60 Ω",
+    "kind": "Numerical",
+    "page": "A.46",
+    "question": [
+      "paper3-5a-q-680"
+    ],
+    "answer": [
+      "paper3-5a-a-680",
+      "paper3-5a-a-681"
+    ]
+  },
+  {
+    "id": "bee-paper3-6a",
+    "ref": "December 2016 Paper · Q6 (a)",
+    "topic": "2.3 Impedance and power",
+    "title": "Find the reactance type using two frequencies",
+    "kind": "Numerical",
+    "page": "A.47",
+    "question": [
+      "paper3-6a-q-681"
+    ],
+    "answer": [
+      "paper3-6a-a-681",
+      "paper3-6a-a-682"
+    ]
+  },
+  {
+    "id": "bee-01",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-15-379-16",
+      "section-15-379-17",
+      "section-15-379-18"
+    ]
+  },
+  {
+    "id": "bee-02",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "paper0-1a-a-635"
+    ]
+  },
+  {
+    "id": "bee-03",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-41-106-42"
+    ]
+  },
+  {
+    "id": "bee-08",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-125-106-126",
+      "section-125-106-127"
+    ]
+  },
+  {
+    "id": "bee-17",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-289-106-290",
+      "section-289-106-291"
+    ]
+  },
+  {
+    "id": "bee-28",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-391-106-392"
+    ]
+  },
+  {
+    "id": "bee-38",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-453-106-454",
+      "section-453-106-455"
+    ]
+  },
+  {
+    "id": "bee-42",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-480-532-481",
+      "section-480-532-482",
+      "section-480-532-483",
+      "section-480-532-484",
+      "section-480-532-485",
+      "section-480-532-486"
+    ]
+  },
+  {
+    "id": "bee-50",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-545-268-546",
+      "section-545-268-547",
+      "section-545-268-548"
+    ]
+  },
+  {
+    "id": "bee-51",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-547-562-548",
+      "section-547-562-549"
+    ]
+  },
+  {
+    "id": "bee-52",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-556-446-557",
+      "section-556-446-558"
+    ]
+  },
+  {
+    "id": "bee-53",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-564-106-565",
+      "section-564-106-566",
+      "section-564-106-567"
+    ]
+  },
+  {
+    "id": "bee-54",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-576-442-577",
+      "section-576-442-578"
+    ]
+  },
+  {
+    "id": "bee-55",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-615-492-616",
+      "section-615-492-617"
+    ]
+  },
+  {
+    "id": "bee-56",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-617-294-618",
+      "section-617-294-619",
+      "section-620-390-621",
+      "section-620-390-622"
+    ]
+  },
+  {
+    "id": "bee-57",
+    "ref": "",
+    "topic": "",
+    "title": "",
+    "kind": "Theory",
+    "page": "",
+    "question": [],
+    "answer": [
+      "section-620-390-621",
+      "section-620-390-622"
+    ]
+  }
+]
