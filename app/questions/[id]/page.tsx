@@ -383,7 +383,7 @@ export default function QuestionPage() {
                 <QuestionMedia item={question} />
               </article>
 
-              {question.solution.promptOnly ? <p className="book-note">Theory review prompt · No model answer was supplied.</p> : <section className="answer-card">
+              <section className="answer-card">
                 <div className="answer-heading-row">
                   <h2>{question.solution.drawing ? "Drawing procedure" : question.solution.program ? "C solution" : "Worked solution"}</h2>
                   <button
@@ -407,7 +407,7 @@ export default function QuestionPage() {
                     </Suspense>
                   )}
                 </div>
-              </section>}
+              </section>
               {practice && (
                 <div className="set-actions">
                   {nextQuestionId ? (

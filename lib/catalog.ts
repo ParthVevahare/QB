@@ -7,6 +7,11 @@ import drawing from "./drawing.json";
 import programs from "./spm.json";
 import theory from "./theory.json";
 import type { WorkedSolution } from "./questions";
+import theoryAnswers from "./theory-answers.json";
+import answerTopics from "./answer-topics.json";
+
+const topicsById: Record<string, string[]> = answerTopics;
+const theoryById: Record<string, string> = theoryAnswers;
 
 export type Row = {
   id: string; title: string; unit: string; paper: string; number: number;
@@ -64,6 +69,7 @@ const drawingRows: Row[] = drawing.map((item, i) => {
 });
 
 function programmingTopic(topic: string) {
+  if (topic.startsWith("Unions,")) return "Structures and Unions";
   if (topic.startsWith("Arrays")) return "Arrays";
   if (topic.startsWith("Character")) return "Character arrays and strings";
   if (topic.startsWith("Introduction to Pointers")) return "Pointers";
@@ -85,12 +91,22 @@ for (const mod of theory) {
   mod.questions.forEach((title, index) => spmRows.push({
     id: "spm-theory-" + mod.number + "-" + (index+1), title, unit: "Module " + mod.number,
     paper: "", ref: "Q" + (index+1), topics: [mod.title], kind: "Theory",
-    number: spmRows.length + 1, solution: { steps: [], promptOnly: true },
+    number: spmRows.length + 1, solution: { steps: [], theory: theoryById["spm-theory-" + mod.number + "-" + (index+1)] },
   }));
 }
 
 function subject(path: string, name: string, title: string, rows: Row[], facet: string, source: string,
   papers = [...new Set(rows.map(row => row.paper).filter(Boolean))]): Subject {
+  if (path !== "/bee") {
+    rows = rows.map(row => ({
+      ...row,
+      topics: [...new Set([...row.topics, ...(topicsById[row.id] ?? [])])],
+      solution: {
+        ...row.solution,
+        pdf: row.solution.drawing?.pdf ?? `/answer-pdfs/${row.id}.pdf`,
+      },
+    }));
+  }
   return { path, name, title, rows, facet, source, papers };
 }
 export const subjects = [
