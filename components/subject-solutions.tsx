@@ -26,12 +26,12 @@ export function DrawingSolution({drawing}: {drawing: NonNullable<WorkedSolution[
       <pre>{getCommonAutocadSetup()}</pre>
     </details>
     {procedure && <><h3>{procedure.heading}</h3><div className="procedure">{procedure.instructions}</div></>}
-    {(/^[MPQR]-Q[45]$/.test(tag) || /^[AC]-Q4$/.test(tag)) &&
+    {(/^[MPQR]-Q[45]$/.test(tag) || /^[AC]-Q[45]$/.test(tag)) &&
       <p className="book-note">This drawing was reconstructed from a low-resolution figure. Verify dimensions against the original paper.</p>}
     {tag === "S3-Q2" && <p className="book-note">Use the dimensions in the prompt. The original sheet had different cylinder dimensions.</p>}
     <a className="drawing-preview" href={pdf} target="_blank" rel="noreferrer">
       <Image src={answer} unoptimized width={1100} height={800} alt={"Answer drawing for " + tag} />
-      Open answer PDF
+      View full-size drawing
     </a>
   </>;
 }

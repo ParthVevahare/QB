@@ -8,7 +8,7 @@ export type SolutionStep = {
   figure?: import("@/components/chemistry-figure").FigureId;
 };
 export type WorkedSolution = {
-  pages?: string[]; alternative?: WorkedSolution; program?: string; promptOnly?: boolean;
+  pages?: string[]; alternative?: WorkedSolution; program?: string; theory?: string; pdf?: string;
   drawing?: { tag: string; answer: string; pdf: string };
   steps: SolutionStep[]; final?: SolutionStep; note?: string };
 

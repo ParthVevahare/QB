@@ -26,9 +26,30 @@ function Explanation({ step }: { step: SolutionStep }) {
   );
 }
 
+function TheoryAnswer({ text }: { text: string }) {
+  const blocks: { code: boolean; text: string }[] = [];
+  for (const line of text.split("\n")) {
+    const last = blocks[blocks.length - 1];
+    if (line.startsWith(">")) {
+      if (last?.code) last.text += "\n" + line.slice(1);
+      else blocks.push({ code: true, text: line.slice(1) });
+    } else blocks.push({ code: false, text: line });
+  }
+  return blocks.map((block, i) => block.code
+    ? <pre className="study-code" key={i}><code>{block.text}</code></pre>
+    : <p key={i}>{block.text}</p>);
+}
+
 export function SolutionSteps({ solution }: { solution: WorkedSolution }) {
   return (
     <>
+      {solution.pdf && (
+        <div className="answer-pdf-links">
+          <a className="secondary-btn" href={solution.pdf} target="_blank" rel="noreferrer">Open answer PDF</a>
+          <a className="secondary-btn" href={solution.pdf} download>Download PDF</a>
+        </div>
+      )}
+      {solution.theory && <TheoryAnswer text={solution.theory} />}
       {solution.program && <ProgramSolution tag={solution.program} />}
       {solution.drawing && <DrawingSolution drawing={solution.drawing} />}
       {solution.note && <p className="book-note"><strong>Study note </strong>{solution.note}</p>}

@@ -9,7 +9,13 @@ The six subject tabs contain 824 distinct study entries. Chemistry remains the d
 | Engineering Physics | 69 | 65 syllabus-aligned entries and four explicitly labelled earlier-syllabus questions |
 | Basic Electrical Engineering | 460 | 469 source occurrences with nine repeated entries consolidated |
 | Engineering Drawing | 60 | Five sheets and six exam sets with drawing procedures and PDFs |
-| SPM | 150 | 123 C exercises with answers and 27 theory prompts without model answers |
+| SPM | 150 | 123 C exercises with answers and 27 worked theory answers |
+
+## Answer PDFs and topics
+
+Open a solution in practice or exam review to view or download its individual PDF. The 364 non-BEE entries use public/answer-pdfs. Drawing paths and previews are mapped in lib/drawing.json. Other filenames use the stable question ID. Supplementary filter topics in lib/answer-topics.json use the same IDs. Theory responses in lib/theory-answers.json use a leading > for preformatted lines.
+
+Run node tests/answers.cjs to verify coverage, topic filtering and PDF paths.
 
 ## Chemistry
 
